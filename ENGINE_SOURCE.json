@@ -49,6 +49,11 @@
       "sha256": "da4f6b80a717b1b1cdac2f083e6d99a5b70d245d88484132aae5fdb9c81e156a"
     },
     {
+      "bytes": 3454,
+      "path": "GLOSSARY.md",
+      "sha256": "205e78c0fd9dc60aa83eecba854a5e975ce1d02e43f49debae69f79270208721"
+    },
+    {
       "bytes": 54293,
       "path": "HARDWARE.md",
       "sha256": "2ed7a48ac8ce9d5cc89109f1107b0f78bd1fd2e26d7006fa55d84bd9aa3eb213"
@@ -59,9 +64,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "bytes": 2938,
+      "bytes": 3067,
       "path": "MODELS.md",
-      "sha256": "f5fb18c0745da1212664885bdfdc0f8f7cc9f9d0a5c287573f67d51440e75b97"
+      "sha256": "7d2540e077af2ef6c15ffe3a6aeae20ddf4c25fc421f4c120101441cb2fc13cd"
     },
     {
       "bytes": 467,
@@ -69,9 +74,9 @@
       "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
     },
     {
-      "bytes": 11757,
+      "bytes": 12123,
       "path": "README.md",
-      "sha256": "21cfd24d2e52ab8768dbf2b733add6bca5b9448eb3e18559edadeb693a3ebf6a"
+      "sha256": "ff979305fb22281983215374e8cbb9b0a843a596fc9d6e061c84dfa968bc4e4b"
     },
     {
       "bytes": 22208,

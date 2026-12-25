@@ -27,7 +27,9 @@ it is not presented as a new Lokai quantization of the original checkpoint.
 
 Model files, compiled execution support and a measured hardware result are
 different things. The library distinguishes an installable pack from an
-engineering artifact. Check the exact model version and device when comparing
+engineering artifact. Complete packs can be shared before an architecture is
+implemented or optimized, so contributors can start from indexed weights.
+Check the exact model version and device when comparing
 [measured throughput and context](https://lokai.io/performance.html).
 
 ## Bring Or Extend A Model

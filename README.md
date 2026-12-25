@@ -16,6 +16,12 @@ can keep its tensor identities for inspection while a backend groups work
 into fewer operations. You can check what actually ran instead of guessing
 from the name of a GPU or model.
 
+The shared execution machinery is the **Universal Stream Engine (USE)**.
+The **Aether Stream Router (ASR)** is the separate routing/control plane;
+the **Tensor Shard Engine (TSE)** names the experimental Phase-C sparsity path.
+See the [system glossary](GLOSSARY.md) and
+[public papers and evidence](https://github.com/Lokai-io/lokai.io/blob/main/papers/README.md).
+
 | I want to... | Start here |
 | --- | --- |
 | Get my first result | Run the two CPU commands below. The first tests the backend. The second measures a calculation. |
