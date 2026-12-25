@@ -1,0 +1,43 @@
+[package]
+name = "lokai_quant_dispatch"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Stable packed-matrix projection dispatch for Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+default = ["all-quant-providers"]
+all-quant-providers = [
+    "quant-iq4-nl",
+    "quant-iq4-xs",
+    "quant-q1",
+    "quant-ptq1",
+    "quant-q2",
+    "quant-q3-q5-k",
+    "quant-q4-k",
+    "quant-q6-k",
+    "quant-classic-q4-q5-q8",
+]
+quant-iq4-nl = ["dep:lokai_quant_iq4_nl"]
+quant-iq4-xs = ["dep:lokai_quant_iq4_xs"]
+quant-q1 = ["dep:lokai_quant_q1"]
+quant-ptq1 = ["dep:lokai_quant_ptq1"]
+quant-q2 = ["dep:lokai_quant_q2"]
+quant-q3-q5-k = ["dep:lokai_quant_q3_q5_k"]
+quant-q4-k = ["dep:lokai_quant_q4_k"]
+quant-q6-k = ["dep:lokai_quant_q6_k"]
+quant-classic-q4-q5-q8 = ["dep:lokai_quant_q4_q5_q8"]
+
+[dependencies]
+lokai_quant_iq4_nl = { path = "../lokai_quant_iq4_nl", optional = true }
+lokai_quant_iq4_xs = { path = "../lokai_quant_iq4_xs", optional = true }
+lokai_quant_q1 = { path = "../lokai_quant_q1", optional = true }
+lokai_quant_ptq1 = { path = "../lokai_quant_ptq1", optional = true }
+lokai_quant_q2 = { path = "../lokai_quant_q2", optional = true }
+lokai_quant_q3_q5_k = { path = "../lokai_quant_q3_q5_k", optional = true }
+lokai_quant_q4_k = { path = "../lokai_quant_q4_k", optional = true }
+lokai_quant_q4_q5_q8 = { path = "../lokai_quant_q4_q5_q8", optional = true }
+lokai_quant_q6_k = { path = "../lokai_quant_q6_k", optional = true }

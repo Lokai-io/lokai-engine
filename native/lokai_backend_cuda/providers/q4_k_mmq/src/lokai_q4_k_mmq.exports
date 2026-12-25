@@ -1,0 +1,14 @@
+LOKAI_Q4_K_MMQ_1 {
+  global:
+    lokai_q4_k_mmq_abi;
+    lokai_q4_k_mmq_init;
+    lokai_q4_k_mmq_run;
+    lokai_q_mmq_run_tab;
+    lokai_q_mmq_pointer_group_supports;
+    lokai_q_mmq_quantize;
+    lokai_q_mmq_quantize_scatter;
+    lokai_q_mmq_swiglu;
+    lokai_q_mmq_swiglu_split;
+  local:
+    *;
+};

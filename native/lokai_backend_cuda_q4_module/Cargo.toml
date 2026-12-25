@@ -1,0 +1,13 @@
+[package]
+name = "lokai_backend_cuda_q4_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Protected independently linked Q4/Q8 CUDA FFN component"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lokai_backend_cuda = { path = "../lokai_backend_cuda" }
+sha2 = "0.10"

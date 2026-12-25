@@ -1,0 +1,11 @@
+[package]
+name = "lokai_quant_iq4_nl"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Exact dependency-free IQ4_NL row decoding for Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]

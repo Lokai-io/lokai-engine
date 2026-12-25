@@ -1,0 +1,16 @@
+[package]
+name = "lokai_backend_cpu"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+description = "Shared CPU attention execution inside the caller's qualified worker pool"
+
+[features]
+grouped-heads-canary = []
+paired-gqa-prefill = ["grouped-heads-canary"]
+tiled-gqa-decode = ["grouped-heads-canary"]
+
+[dependencies]
+rayon = "=1.10.0"
+rayon-core = "=1.12.1"

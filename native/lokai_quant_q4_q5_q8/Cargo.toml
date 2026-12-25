@@ -1,0 +1,35 @@
+[package]
+name = "lokai_quant_q4_q5_q8"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Exact packed Q4_0, Q5_0, and Q8_0 decoding and projection primitives"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+default = []
+avx512-canary = []
+avxvnni-canary = []
+q8-packed-tiles = []
+q8-panel-reuse = ["q8-packed-tiles"]
+q4-panel-reuse = ["q8-panel-reuse"]
+q4-vnni-decode = []
+q8-offset-decode = []
+integer-decode-quad = []
+block-dot-prefill = ["q4-panel-reuse"]
+block-dot-weight-strips = ["block-dot-prefill"]
+paired-row-strips = ["ordered-block-dot"]
+blocked-weight-strips = ["ordered-block-dot"]
+ordered-block-dot = ["block-dot-weight-strips", "integer-decode-quad", "q4-vnni-decode", "q8-offset-decode"]
+
+[dependencies]
+# Keep the public runtime's Rust 1.75 baseline. rayon-core 1.13 requires
+# Rust 1.80 even when Cargo resolves it through an older Rayon release.
+rayon = "=1.10.0"
+rayon-core = "=1.12.1"
+
+[[example]]
+name = "q8_avxvnni_ffn_canary"
+required-features = ["avxvnni-canary"]

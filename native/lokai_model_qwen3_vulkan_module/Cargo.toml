@@ -1,0 +1,30 @@
+[package]
+name = "lokai_model_qwen3_vulkan_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Standard Qwen3 Vulkan whole-session candidate for the Lokai native host"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+q4 = []
+
+[dependencies]
+lokai_model_qwen3_vulkan = { path = "../lokai_model_qwen3_vulkan" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+lokai_prefill_engine = { path = "../lokai_prefill_engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+lokai_runtime_loader = { path = "../lokai_runtime_loader" }
+lokai_runtime_host = { path = "../lokai_runtime_host" }
+lokai_tokenizer = { path = "../lokai_tokenizer" }
+
+[build-dependencies]
+sha2 = "0.10"

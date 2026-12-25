@@ -1,0 +1,27 @@
+[package]
+name = "lokai_model_qwen4_exp_mlf"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Exact MLF source provider for the modular Qwen4Exp executor"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+vision-rows = ["lokai_backend_cuda/vision-rows"]
+
+[dependencies]
+lokai_conditional_memory = { path = "../lokai_conditional_memory" }
+lokai_model_qwen4_exp_core = { path = "../lokai_model_qwen4_exp_core" }
+lokai_quant_dispatch = { path = "../lokai_quant_dispatch" }
+lokai_quant_iq4_nl = { path = "../lokai_quant_iq4_nl" }
+lokai_quant_q3_q5_k = { path = "../lokai_quant_q3_q5_k" }
+lokai_quant_q4_q5_q8 = { path = "../lokai_quant_q4_q5_q8" }
+memmap2 = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+lokai_backend_cuda = { path = "../lokai_backend_cuda" }

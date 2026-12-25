@@ -1,0 +1,11 @@
+[package]
+name = "lokai_quant_ptq1"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Prism-compatible group-128 PTQ1 ternary projection primitives"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]

@@ -1,0 +1,25 @@
+[package]
+name = "lokai_backend_vulkan"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Protected Vulkan resource and execution-island lifecycle for Lokai native runtimes"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+ash = "=0.38.0"
+lokai_quant_q1 = { path = "../lokai_quant_q1" }
+lokai_quant_q4_q5_q8 = { path = "../lokai_quant_q4_q5_q8" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+rayon = "=1.10.0"
+serde_json = "1"
+sha2 = "0.10"
+
+[features]
+resident-graph = []
+q8-vnni-canary = ["lokai_quant_q4_q5_q8/avxvnni-canary"]
+
+[build-dependencies]
+naga = { version = "29", features = ["wgsl-in", "spv-out"] }

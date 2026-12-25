@@ -1,0 +1,16 @@
+[package]
+name = "lokai_runtime_loader"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Hash-first native loader for versioned Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+libloading = "0.8"
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+serde_json = "1.0"
+sha2 = "0.10"

@@ -1,0 +1,61 @@
+[package]
+name = "lokai_model_qwen3_cpu_module"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+description = "Mapped packed-quant CPU session for standard Qwen3 MLF packs"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["action-progress"]
+action-progress = ["lokai_prefill_engine/action-progress"]
+retained-session-canary = ["dep:lokai_model_qwen36_session"]
+shared-warden-canary = ["retained-session-canary"]
+governed-cpu-trial = ["shared-warden-canary", "action-progress"]
+parallel-attention-canary = []
+q8-packed-tiles = ["lokai_quant_q4_q5_q8/q8-packed-tiles"]
+q8-panel-reuse = ["q8-packed-tiles", "lokai_quant_q4_q5_q8/q8-panel-reuse"]
+q4-panel-reuse = ["q8-panel-reuse", "lokai_quant_q4_q5_q8/q4-panel-reuse"]
+q4-vnni-decode = ["lokai_quant_q4_q5_q8/q4-vnni-decode"]
+q8-offset-decode = ["lokai_quant_q4_q5_q8/q8-offset-decode"]
+integer-decode-quad = ["lokai_quant_q4_q5_q8/integer-decode-quad"]
+block-dot-prefill = ["q4-panel-reuse", "lokai_quant_q4_q5_q8/block-dot-prefill"]
+block-dot-weight-strips = ["block-dot-prefill", "lokai_quant_q4_q5_q8/block-dot-weight-strips"]
+ordered-block-dot = ["block-dot-weight-strips", "integer-decode-quad", "q4-vnni-decode", "q8-offset-decode", "lokai_quant_q4_q5_q8/ordered-block-dot"]
+cpu-ffn-panels = ["ordered-block-dot", "lokai_model_qwen3/cpu-ffn-panels"]
+paired-row-strips = ["ordered-block-dot", "lokai_quant_q4_q5_q8/paired-row-strips"]
+blocked-weight-strips = ["ordered-block-dot", "lokai_quant_q4_q5_q8/blocked-weight-strips"]
+grouped-heads-canary = ["parallel-attention-canary", "lokai_backend_cpu/grouped-heads-canary"]
+paired-gqa-prefill = ["grouped-heads-canary", "lokai_backend_cpu/paired-gqa-prefill"]
+tiled-gqa-decode = ["paired-gqa-prefill", "lokai_backend_cpu/tiled-gqa-decode"]
+head-major-kv = ["tiled-gqa-decode"]
+avxvnni-canary = [
+    "lokai_model_qwen3/avxvnni-canary",
+    "lokai_quant_q4_q5_q8/avxvnni-canary",
+]
+avx512-canary = [
+    "lokai_model_qwen3/avx512-canary",
+    "lokai_quant_q4_q5_q8/avx512-canary",
+]
+
+[dependencies]
+lokai_backend_cpu = { path = "../lokai_backend_cpu" }
+lokai_prefill_engine = { path = "../lokai_prefill_engine" }
+lokai_model_qwen3 = { path = "../lokai_model_qwen3", features = ["mapped-pack"] }
+lokai_model_qwen36_session = { path = "../lokai_model_qwen36_session", optional = true }
+lokai_quant_dispatch = { path = "../lokai_quant_dispatch", default-features = false, features = ["quant-classic-q4-q5-q8"] }
+lokai_quant_q4_q5_q8 = { path = "../lokai_quant_q4_q5_q8" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_cpu_pool = { path = "../lokai_runtime_cpu_pool" }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[build-dependencies]
+sha2 = "0.10"
+
+[[example]]
+name = "qwen3_cpu_projection_compare_canary"

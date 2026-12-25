@@ -1,0 +1,11 @@
+[package]
+name = "lokai_quant_q3_q5_k"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Exact dependency-free Q3_K and Q5_K decode and projection primitives"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]

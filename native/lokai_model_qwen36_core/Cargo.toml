@@ -1,0 +1,14 @@
+[package]
+name = "lokai_model_qwen36_core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Backend-free Qwen3.5-compatible architecture, activation, role, and Warden contracts"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+serde_json = "1.0"
+sha2 = "0.10"

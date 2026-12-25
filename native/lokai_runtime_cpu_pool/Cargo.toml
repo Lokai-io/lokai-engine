@@ -1,0 +1,15 @@
+[package]
+name = "lokai_runtime_cpu_pool"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+description = "Reusable dynamic CPU worker-pool selection for modular Lokai runtimes"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+# Keep the public runtime's Rust 1.75 baseline.
+rayon = "=1.10.0"
+rayon-core = "=1.12.1"

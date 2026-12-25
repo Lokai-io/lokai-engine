@@ -1,0 +1,28 @@
+[package]
+name = "lokai_backend_cuda"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Protected CUDA capacity and persistent lease lifecycle for Lokai native runtimes"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+default = []
+vision-rows = []
+q1-wide-row-set = []
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+libloading = "0.8"
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+libc = "0.2"
+lokai_quant_q2 = { path = "../lokai_quant_q2" }
+rayon = "=1.10.0"
+
+[dev-dependencies]
+lokai_quant_q4_q5_q8 = { path = "../lokai_quant_q4_q5_q8" }

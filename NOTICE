@@ -1,0 +1,9 @@
+Lokai Engine and Runtime
+
+The files in this source distribution, except for third-party material, are
+available under the Apache License, Version 2.0. See LICENSE. See
+THIRD_PARTY_NOTICES.txt for acknowledgments and the terms of the upstream
+projects identified in the source. Keep these notices with distributions.
+
+Model weights, system SDKs, separately built providers, applications, private
+map construction tools and signing services are not part of this grant.

@@ -1,0 +1,14 @@
+[package]
+name = "lokai_quant_dispatch_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Stable-ABI CPU packed projection provider for Lokai quant formats"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lokai_quant_dispatch = { path = "../lokai_quant_dispatch" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+sha2 = "0.10"

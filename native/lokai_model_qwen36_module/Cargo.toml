@@ -1,0 +1,35 @@
+[package]
+name = "lokai_model_qwen36_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Independently linked Qwen3.6-compatible Lokai model module"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = []
+row-set-runtime = []
+row-set-physical-8 = ["row-set-runtime"]
+row-set-group4-ffn = ["row-set-runtime"]
+
+[dependencies]
+lokai_model_qwen36_core = { path = "../lokai_model_qwen36_core" }
+lokai_model_qwen36_session = { path = "../lokai_model_qwen36_session" }
+lokai_quant_q1 = { path = "../lokai_quant_q1" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+rayon = "1.10"
+serde_json = "1.0"
+sha2 = "0.10"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+lokai_backend_cuda = { path = "../lokai_backend_cuda" }
+lokai_model_qwen36 = { path = "../lokai_model_qwen36" }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+lokai_tokenizer = { path = "../lokai_tokenizer" }
+
+[build-dependencies]
+sha2 = "0.10"

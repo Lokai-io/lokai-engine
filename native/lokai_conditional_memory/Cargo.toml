@@ -1,0 +1,11 @@
+[package]
+name = "lokai_conditional_memory"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Exact deterministic conditional-memory addressing and row gathering for Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]

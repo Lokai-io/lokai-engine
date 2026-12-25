@@ -1,0 +1,31 @@
+[package]
+name = "lokai_model_qwen4_exp_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Stable ABI coordinator for the exact Qwen3.8 Flash Next MLF runtime"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+vision-rows = ["lokai_model_qwen4_exp_mlf/vision-rows"]
+fast-sha256 = ["sha2/asm"]
+
+[dependencies]
+lokai_model_qwen4_exp_core = { path = "../lokai_model_qwen4_exp_core" }
+lokai_model_qwen4_exp_mlf = { path = "../lokai_model_qwen4_exp_mlf" }
+lokai_model_qwen36_session = { path = "../lokai_model_qwen36_session" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+lokai_prefill_engine = { path = "../lokai_prefill_engine" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[build-dependencies]
+sha2 = "0.10"
+
+[dev-dependencies]
+libloading = "0.8"

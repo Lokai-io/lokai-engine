@@ -1,0 +1,12 @@
+[package]
+license = "Apache-2.0"
+name = "lokai_runtime_mock_module"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lokai_runtime_abi = { path = ".." }

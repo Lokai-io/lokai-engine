@@ -1,0 +1,12 @@
+[package]
+name = "lokai_runtime_abi"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Stable public ABI types for governed Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+default = []

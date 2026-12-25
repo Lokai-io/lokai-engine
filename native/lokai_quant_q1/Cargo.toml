@@ -1,0 +1,12 @@
+[package]
+name = "lokai_quant_q1"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Minimal native packed Q1 projection primitive"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+rayon = "1.10"

@@ -1,0 +1,3284 @@
+{
+  "build_changes": [
+    {
+      "change": "explicit_cdylib_only",
+      "exported_sha256": "fd0a3abb2faae19418374d8dcb8ceebd5490496ca0a7f16b2d366dd473059d0d",
+      "path": "native/lokai_runtime_core/Cargo.toml",
+      "source_sha256": "61f73c5c23df5891a5ec975b94ef615d4cfc8f9c68e08047fdb03e3fbefaf0c7"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 30,
+      "path": ".cargo/config.toml",
+      "sha256": "b108f2392506a56f2f2dcc96e46b5b978ba25a3863045de88386a62594271c7a"
+    },
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 397,
+      "path": ".github/ISSUE_TEMPLATE/result.md",
+      "sha256": "e39eb8e2d3b25eb7e6d090f2d3ae6f610274c3ac774597180440767d3510499e"
+    },
+    {
+      "bytes": 545,
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "881128e309681dd1a1317fcf36e585955596c58d96e701ced1b54224097aa582"
+    },
+    {
+      "bytes": 42,
+      "path": ".gitignore",
+      "sha256": "94e3ac1c05cf320d8866c62cbcf4852ecf01811763961fb7c0d0185656146940"
+    },
+    {
+      "bytes": 1255,
+      "path": "AGENTS.md",
+      "sha256": "d2056354976fda151ef73be4b8126fa3296ae8359d72d11c03b7a2947537c348"
+    },
+    {
+      "bytes": 2328,
+      "path": "CONTRIBUTING.md",
+      "sha256": "cbcd47e19bd266f96bc4e24c89cb56d679fb2259ae4c5f9a3d0681bf446bc111"
+    },
+    {
+      "bytes": 2946,
+      "path": "EXTENDING.md",
+      "sha256": "da4f6b80a717b1b1cdac2f083e6d99a5b70d245d88484132aae5fdb9c81e156a"
+    },
+    {
+      "bytes": 54293,
+      "path": "HARDWARE.md",
+      "sha256": "2ed7a48ac8ce9d5cc89109f1107b0f78bd1fd2e26d7006fa55d84bd9aa3eb213"
+    },
+    {
+      "bytes": 11358,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 467,
+      "path": "NOTICE",
+      "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
+    },
+    {
+      "bytes": 11411,
+      "path": "README.md",
+      "sha256": "fc2c10f0a09f127007511549e0ef721a0e89e5597110e80541f176a0efdd5401"
+    },
+    {
+      "bytes": 22208,
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "sha256": "aeaa7b262c72aaa1e6acff261cd9e57131dbbdc4221e69941036aa5aaf1652a1"
+    },
+    {
+      "bytes": 2892,
+      "path": "check_bonsai_pack.py",
+      "sha256": "e74b128ba517c4444f919759d29aa962cc323bb3d42b2bf31510c2bd3ebe63d8"
+    },
+    {
+      "bytes": 14423,
+      "path": "compare_dispatch.py",
+      "sha256": "e4113a324bb4f322bc4e7b177aa5c866ad0f0d1bf5eeb582793d4a819b9a80ba"
+    },
+    {
+      "bytes": 2530,
+      "path": "cpu_callbacks.json",
+      "sha256": "09f3e89e7cf0f63070c30760c72eb7104da4e7dae50d75fc4b67028b04e81916"
+    },
+    {
+      "bytes": 7994,
+      "path": "cpu_callbacks_long.json",
+      "sha256": "f87b5c6d8f6995238f078c2d6b060935aa447ba6982160ea3237e528950163d8"
+    },
+    {
+      "bytes": 1582,
+      "path": "native/lokai_backend_cpu/Cargo.lock",
+      "sha256": "3e87ab783d9b873c76f23a1668c1954340c8656b07a2f82f3a3e687aef76211d"
+    },
+    {
+      "bytes": 391,
+      "path": "native/lokai_backend_cpu/Cargo.toml",
+      "sha256": "3ffe54c8c388e870aacf4c107dcbc4fd4cff3c9573ee1afbfe1ab09a787e29b4"
+    },
+    {
+      "bytes": 2247,
+      "path": "native/lokai_backend_cpu/examples/causal_gqa_compare.rs",
+      "sha256": "7aefb245e2cd518c2bfe60258898582b5d24afbd746289a1600fb3ee116d7fbb"
+    },
+    {
+      "bytes": 39415,
+      "path": "native/lokai_backend_cpu/src/causal_gqa.rs",
+      "sha256": "0b195c6b8269cafe2b5ae7d1477c6117653aff4e4b4600f362c627ae790b4bb9"
+    },
+    {
+      "bytes": 247,
+      "path": "native/lokai_backend_cpu/src/lib.rs",
+      "sha256": "6bb1fb0e8ad10ce282b449d1b9f7c92cca4e6e82bc2e005069cd46fa2c1e075d"
+    },
+    {
+      "bytes": 6993,
+      "path": "native/lokai_backend_cuda/Cargo.lock",
+      "sha256": "847757a0999784ddfe8c8bd0f54bff864ce30d14d481846e9ec0fd4ca72a7fa7"
+    },
+    {
+      "bytes": 641,
+      "path": "native/lokai_backend_cuda/Cargo.toml",
+      "sha256": "e06db31621ec2831b3a520a33c09ecdc7cf6737a98d3678126b950fed99d2f40"
+    },
+    {
+      "bytes": 3451,
+      "path": "native/lokai_backend_cuda/examples/classic_large_batch_parity.rs",
+      "sha256": "41edf8b950236472650f17a84b7196a34ffd3fb345141ff62d0e92f911fc5d19"
+    },
+    {
+      "bytes": 12203,
+      "path": "native/lokai_backend_cuda/examples/cuda_packed_linear_q2_mlf_pair_probe.rs",
+      "sha256": "0f19523011ac3fc584077edcf3f8d4c2fb02e86acb991d0ed43e777b48e6a068"
+    },
+    {
+      "bytes": 4905,
+      "path": "native/lokai_backend_cuda/examples/cuda_packed_linear_q2_probe.rs",
+      "sha256": "7212bfd7f1950407e9c3e29eeb3683a5902ae6b315acb31eccc74d532142cfcd"
+    },
+    {
+      "bytes": 11357,
+      "path": "native/lokai_backend_cuda/examples/cuda_packed_linear_q4_0_mlf_probe.rs",
+      "sha256": "51cc8a0e69a8ab50d42ba3b4a6cf0d6dbfb301794206b4a044fd270082981140"
+    },
+    {
+      "bytes": 10237,
+      "path": "native/lokai_backend_cuda/examples/cuda_packed_linear_q8_0_mlf_probe.rs",
+      "sha256": "3554988dcc7c55e0540e0a0201b5a5a3f12124d845329cbb89f68ef6070934df"
+    },
+    {
+      "bytes": 13777,
+      "path": "native/lokai_backend_cuda/examples/nemotron_h_bf16_component_probe.rs",
+      "sha256": "9c35b9360b6372b59c64a82a4b233881928fa1773dfba474f2b8d6c3ca0c80a6"
+    },
+    {
+      "bytes": 2693,
+      "path": "native/lokai_backend_cuda/examples/packed_linear_resource_probe.rs",
+      "sha256": "9c1e553f108b83ceb1eb9b934e1fbc0e2dec3316638e9ba1d62a27bca76a1286"
+    },
+    {
+      "bytes": 1972,
+      "path": "native/lokai_backend_cuda/examples/packed_module_residency_probe.rs",
+      "sha256": "3d85bcbf5c2d0a1d4511241bf30253084202ef004f1fb5a722588544d7847785"
+    },
+    {
+      "bytes": 6545,
+      "path": "native/lokai_backend_cuda/examples/packed_q4_prompt_compare.rs",
+      "sha256": "609ab2ae93add878df13ec68246372eb7a3d7d9e046ddf9ff20f7cdf6c483622"
+    },
+    {
+      "bytes": 26040,
+      "path": "native/lokai_backend_cuda/examples/q4_q8_flash_next_projection_probe.rs",
+      "sha256": "eb1e171614096d4735e7ca8bc52432b5fa046db7eb7e6161283e43f261cffa37"
+    },
+    {
+      "bytes": 3181,
+      "path": "native/lokai_backend_cuda/examples/qsa_streamed_score_parity.rs",
+      "sha256": "7c4c80be35d60ff552244d5a1e926a34c847aff61037128502f6f6e1f1610c67"
+    },
+    {
+      "bytes": 25027,
+      "path": "native/lokai_backend_cuda/examples/qwen36_linear_prefill_batch_probe.rs",
+      "sha256": "a621e7380fd5a158ab91edf48c307a26487cc528aef4a16ca69c431fecfdede6"
+    },
+    {
+      "bytes": 10395,
+      "path": "native/lokai_backend_cuda/examples/qwen4exp_cpu_miss_probe.rs",
+      "sha256": "24d67efce0f0dc85d1c5913c5753136c4ce8de52675384451705dbb72c492cb0"
+    },
+    {
+      "bytes": 8825,
+      "path": "native/lokai_backend_cuda/examples/qwen4exp_moe_row_batch_cuda_probe.rs",
+      "sha256": "6a5f3abe8b25e05d65ace390704375a6db10957185ad088c7693ab192b70be83"
+    },
+    {
+      "bytes": 6058,
+      "path": "native/lokai_backend_cuda/examples/qwen4exp_qsa_indexed_wmma_probe.rs",
+      "sha256": "cdf13220a49119e06e1f1c7d0d84b5732d3ac76d3afed76f940929f50fb46a20"
+    },
+    {
+      "bytes": 6376,
+      "path": "native/lokai_backend_cuda/examples/qwen4exp_qsa_reduction_reuse_probe.rs",
+      "sha256": "bc1547abb79e1a3fa6fdf6666c2b3f65bb45deeb6f0345cbb2b152aa0f45e361"
+    },
+    {
+      "bytes": 7212,
+      "path": "native/lokai_backend_cuda/examples/qwen4exp_sparse_indexed_attention_probe.rs",
+      "sha256": "23652f53c62885bcea8f1e8cc8ae6e3ae1d45ae1111ad59392a31fc5393e2c85"
+    },
+    {
+      "bytes": 11114,
+      "path": "native/lokai_backend_cuda/examples/standard_causal_gated_pb_equivalence_canary.rs",
+      "sha256": "7e32b392ad6bf9fd19b48313c2024231e3fbff6e328f22a4a1a81bd56eaaf231"
+    },
+    {
+      "bytes": 9654,
+      "path": "native/lokai_backend_cuda/examples/standard_causal_rows_canary.rs",
+      "sha256": "06776177eb70260f3d6458f2647a768afa1ef84591b826767ab447a1357ef252"
+    },
+    {
+      "bytes": 5449,
+      "path": "native/lokai_backend_cuda/experiments/q4_attention_grouped_q8_mmvq4x128.cu",
+      "sha256": "3dd772f5c32d2fb920a9fa91206212b1f4f9ea78604704bd68e33d318c2e9b8b"
+    },
+    {
+      "bytes": 5430,
+      "path": "native/lokai_backend_cuda/experiments/q4_batch_warp_specialized.cu",
+      "sha256": "c5e9424559a1bc14baa418e767236dc4686ec5be5aa95f9026b0e72cd5895a3a"
+    },
+    {
+      "bytes": 5764,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_packed_factors.cu",
+      "sha256": "60601983f470aae1dee58633fe30544a811fe91a52440930e47c713823fc399d"
+    },
+    {
+      "bytes": 7868,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_lane0_vector_headers.cu",
+      "sha256": "eabed7423a274836dcbe20993fafdf2ea9e5b9697fd6fba049e02c49745b4078"
+    },
+    {
+      "bytes": 8930,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128.cu",
+      "sha256": "0ee21e3aebb22b4106853e0c27492557613fd6b8bdd9a86b5db72bed3939f593"
+    },
+    {
+      "bytes": 10534,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_broadcast.cu",
+      "sha256": "32de49f81864546cfa2bf792c51de40dcc409384e128ae80d06fdcf4cfbe68c5"
+    },
+    {
+      "bytes": 7243,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_down_row_pair.cu",
+      "sha256": "7e8713978e8ebc137f6bf84079e42db5694038bce7881a731b10dd621a0e7a3a"
+    },
+    {
+      "bytes": 9013,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_factor_share.cu",
+      "sha256": "d35ffa0fbd4a93bad3c6402d91b05568f51e2677943423d7e3f8cbc562d25bcb"
+    },
+    {
+      "bytes": 8748,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_gate_rows2_shared.cu",
+      "sha256": "9e4463b15453769058bfda072b0bc9a0e4197c935430a813270a2467e91259f6"
+    },
+    {
+      "bytes": 8696,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_index32.cu",
+      "sha256": "9f7a8681ce9ed34464ec6038f57eca2a23d359397f4a18514a3e42e58d94342c"
+    },
+    {
+      "bytes": 9063,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq4x128_sequential_rows2.cu",
+      "sha256": "7509c1bd138f75c388446288d83d3386377f41b3e80f773129769f5b902ce384"
+    },
+    {
+      "bytes": 8862,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_mmvq8x256.cu",
+      "sha256": "28cc3cb700181f25984b79ecaba9b7e8c89886c205c1486efc754f0f062cbce4"
+    },
+    {
+      "bytes": 13496,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_multiwarp_row.cu",
+      "sha256": "d1a4f0340a437ebef7368a45cacbb5f1fea0896ae0dc4aa4d8f08e916e5ed1d6"
+    },
+    {
+      "bytes": 5853,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_prompt_lanes.cu",
+      "sha256": "00d1db64ad4b070b8c0554eefed3f3c8b64ad4e52823e52f48b20888a0ba6afe"
+    },
+    {
+      "bytes": 12773,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_row_pair.cu",
+      "sha256": "0b311ad68f23488f85eb56205f98833af8110a5c37d621146d40afd74fc6d42a"
+    },
+    {
+      "bytes": 5887,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_tiled.cu",
+      "sha256": "b02df525971b8fda0f49775cc7858f254861a28bf27a6490f7c5d9ce84c81118"
+    },
+    {
+      "bytes": 6386,
+      "path": "native/lokai_backend_cuda/experiments/q4_ffn_q8_vector_headers.cu",
+      "sha256": "2daabf6d1b0735af212a87d53752be0e54dc0981d4bcf2720ec7d79187791625"
+    },
+    {
+      "bytes": 5892,
+      "path": "native/lokai_backend_cuda/experiments/q4_gate_up_q8_compact_factors.cu",
+      "sha256": "c1226b5ab1e8750f9d33d838d2eaa9d5f3e7705c2bc275adfc3568fb90fab53c"
+    },
+    {
+      "bytes": 21302,
+      "path": "native/lokai_backend_cuda/experiments/q4_k_mmq_reference_probe.cu",
+      "sha256": "4b732eb96b0131cef405b4aeee279af48f628f99882f17a32417ebbe86815b1f"
+    },
+    {
+      "bytes": 633,
+      "path": "native/lokai_backend_cuda/experiments/q4_mixer_q8_mmvq4x128.cu",
+      "sha256": "773c53256e7a706ca8d8946192a2dc3a6fc92655b425bb551e6334d2fc17fc72"
+    },
+    {
+      "bytes": 619,
+      "path": "native/lokai_backend_cuda/experiments/q4_mixer_q8_mmvq4x128_index32.cu",
+      "sha256": "83ae314e6f27eb8f60711a3e241d1698c869706936c1e1e1f04c835d88f8576b"
+    },
+    {
+      "bytes": 1561,
+      "path": "native/lokai_backend_cuda/experiments/q4_mmvq_branchless_factors.cu",
+      "sha256": "13fe6ec4e8dc0066f2bc78d4427ea83e08396b4d225e520d28833706a790f156"
+    },
+    {
+      "bytes": 1584,
+      "path": "native/lokai_backend_cuda/experiments/q4_mmvq_narrow_header.cu",
+      "sha256": "095980859db16aa73092058c1f61b2d1268c947cfa782071af9a22b5d8bca10d"
+    },
+    {
+      "bytes": 2388,
+      "path": "native/lokai_backend_cuda/experiments/q4_q8_compact_partial_sums.cu",
+      "sha256": "d57cd23638f704b25ac152a90ecd7f5140f874a4dc8447cc138e6f17b8257840"
+    },
+    {
+      "bytes": 10430,
+      "path": "native/lokai_backend_cuda/experiments/q4_q8_flash_next_projection_bench.cu",
+      "sha256": "baa9b8679b7337d39543ccbcdaa67e3ca825df7e637098de95f162aa15ee8dd7"
+    },
+    {
+      "bytes": 8753,
+      "path": "native/lokai_backend_cuda/experiments/q4_q8_grouped_attention_probe.cu",
+      "sha256": "914afbe809f5bc928756c297a5763333640b516c85291c138532a817d7013e71"
+    },
+    {
+      "bytes": 2009,
+      "path": "native/lokai_backend_cuda/experiments/q4_q8_precomputed_partial_sums.cu",
+      "sha256": "080f5b6d45ff9785e64bbec282da32766522085b426de86ed6e32692a2a9414b"
+    },
+    {
+      "bytes": 34904,
+      "path": "native/lokai_backend_cuda/experiments/q4_q8_projection_probe.cu",
+      "sha256": "9f674af7fe69194a45f4626a2804a7ab1f829fd3181b2dcb0b7d5644b5687d0a"
+    },
+    {
+      "bytes": 7445,
+      "path": "native/lokai_backend_cuda/experiments/qwen35_chunk_delta.cu",
+      "sha256": "f2d80f696bbf74f9c05ccd29bfbad0d0b5114b0c81221406cd8cf641b82b9d25"
+    },
+    {
+      "bytes": 6837,
+      "path": "native/lokai_backend_cuda/experiments/qwen35_chunk_delta_tensor.cu",
+      "sha256": "0f109e893fc774afd62f912e525c590465c0896b61d6b5fa9b3500ca0a1e030e"
+    },
+    {
+      "bytes": 10536,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_append_source_order_fused.cu",
+      "sha256": "a5bd907563db09b21e6fb5dcf81d846b483ddf6d1631429a06d6fc5d13051088"
+    },
+    {
+      "bytes": 9698,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_decode_batched_bf16_gemm.cu",
+      "sha256": "312c70a57e0c27e01fe748b79d09b90e137ab1950a8507bdf3466a345c74bba8"
+    },
+    {
+      "bytes": 6850,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_gqa6_segmented24.cu",
+      "sha256": "fd26165e970ff8f4bee69b88a66451896aa0f9435949beab2f0c53a10210bd89"
+    },
+    {
+      "bytes": 8814,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_gqa6_segmented24_tiled_kv.cu",
+      "sha256": "4b7f3bcba5256ca7afab7721cc9f5c91efca3d712fe3ecaa9743727619ed688a"
+    },
+    {
+      "bytes": 40931,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_segmented_online_gqa.cu",
+      "sha256": "3c76a3719df01bdd96edf9e714ac8f8097f741f6269980f7e148e68145478fdf"
+    },
+    {
+      "bytes": 10287,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_segmented_online_warp8.cu",
+      "sha256": "11599e6fbcefb4a26db782335b4155a5d9e9c280d6a09ace002df0be5af8cb34"
+    },
+    {
+      "bytes": 10024,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_source_order_parallel_query.cu",
+      "sha256": "5c952af063276ccba2c8a9149d863459e93693d8323a36f0e4667e27e97ebf32"
+    },
+    {
+      "bytes": 15939,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_split_head.cu",
+      "sha256": "6a722e2c4c049963ab7646ab9770af298294235e16ab0b1c72780c757780d0d4"
+    },
+    {
+      "bytes": 8031,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_full_attention_tiled_bf16_gemm_probe.cu",
+      "sha256": "4a4a3d535683353d44f4a09e14bb383e06dcb0da5d29ebbf975389e675a81880"
+    },
+    {
+      "bytes": 7289,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_linear_recurrent_rows_control.cu",
+      "sha256": "638ba77d3148296c0711e7c3e4853a2d66bbc266d20eeb5912da16bdc2fa8fa9"
+    },
+    {
+      "bytes": 8111,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_linear_recurrent_rows_parallel_norm_ilp4.cu",
+      "sha256": "b048d32d81a8e1e178000578526b260cb234b18566a986a9c82be623538bfba5"
+    },
+    {
+      "bytes": 47321,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_linear_recurrent_rows_tiled_key_slices.cu",
+      "sha256": "41cc584d309d165c4408c962321606331f03bdc9d7a32d0261f4068154faf04e"
+    },
+    {
+      "bytes": 13872,
+      "path": "native/lokai_backend_cuda/experiments/qwen3_5_linear_recurrent_rows_tiled_raw_output.cu",
+      "sha256": "27d306bd1ad599ef4ea6d529d41dd8f63573572a8f06cd19a175822c200cd723"
+    },
+    {
+      "bytes": 743,
+      "path": "native/lokai_backend_cuda/kernels/device_f32_validation.cu",
+      "sha256": "166b3b444924d8de272530170c00c3801c362be72ec1cb1735f172fce2c18c4f"
+    },
+    {
+      "bytes": 6956,
+      "path": "native/lokai_backend_cuda/kernels/hyper_bf16_subwarp.cu",
+      "sha256": "dcb3639dd599a9be8576fa62ab8106600153d27c9d7b576ef0383458b145c5b3"
+    },
+    {
+      "bytes": 879,
+      "path": "native/lokai_backend_cuda/kernels/kv_cache_bf16_codec.cu",
+      "sha256": "dda0c2b034d51e3dcfc2c8c755dea4d8eac920d5f1ffbcfb9e326e000f0b042f"
+    },
+    {
+      "bytes": 3568,
+      "path": "native/lokai_backend_cuda/kernels/packed_q4_0_640_pb1.cu",
+      "sha256": "6725a607274873d95f4495873c2b8eceb86814d0fc780b8eeee55db7b6e26254"
+    },
+    {
+      "bytes": 10886,
+      "path": "native/lokai_backend_cuda/kernels/packed_q4_k_grouped_ffn.cu",
+      "sha256": "dc825beaf15eaada351d3f8a6b62875db8aefb7f4a7bb00f50f27decf72eb7d8"
+    },
+    {
+      "bytes": 5430,
+      "path": "native/lokai_backend_cuda/kernels/q4_batch_warp_active.cu",
+      "sha256": "c5e9424559a1bc14baa418e767236dc4686ec5be5aa95f9026b0e72cd5895a3a"
+    },
+    {
+      "bytes": 7296,
+      "path": "native/lokai_backend_cuda/kernels/q4_gate_up_q8_projection.cu",
+      "sha256": "ea5731ad70c69f6f8b73953ed41cb8b18046c051d20bede0e06a9c70c81fea9d"
+    },
+    {
+      "bytes": 16254,
+      "path": "native/lokai_backend_cuda/kernels/q4_k_dequant_rows_f32.cu",
+      "sha256": "7f0409cbb7dd57803229e7f616d81fcd9b4c8a1daf42a029efe1d2f9bd6194c1"
+    },
+    {
+      "bytes": 2334,
+      "path": "native/lokai_backend_cuda/kernels/q4_k_prepared_metadata.cu",
+      "sha256": "105cd93eea390ca7cd59ce469eb2e3f41c51a7f3ae9c0a1f7e30775f30617ff6"
+    },
+    {
+      "bytes": 1284,
+      "path": "native/lokai_backend_cuda/kernels/q4_k_q8_paired_output.cu",
+      "sha256": "a718424ae88e8d271e8c80c3ccb46cd44a6af78bc595d05a6614c7b8caa852cb"
+    },
+    {
+      "bytes": 63110,
+      "path": "native/lokai_backend_cuda/kernels/q4_q6_projection.cu",
+      "sha256": "8b9e408c60a1dd0ccb2e7d81aef1499ed0eed76b339a7768a609629b0bef2dad"
+    },
+    {
+      "bytes": 11060,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_cooperative_ffn_island.cu",
+      "sha256": "9ae940ba18a94d95bd86096b2ecf3c89334403e09b25d0a03dd62b31fb80a469"
+    },
+    {
+      "bytes": 9901,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_gate_up_output_quant.cu",
+      "sha256": "cfa57d1e233bca06f0f9768da96f365ceb92e8f426ac1fa9f7eb8d0d0abf899d"
+    },
+    {
+      "bytes": 242,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_half.cuh",
+      "sha256": "33416dd2860eda3f3cf0c2b640c8b9c1e6e75f0d94c5ee5b8beb016879d256f5"
+    },
+    {
+      "bytes": 13192,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_pb1_vector_headers.cu",
+      "sha256": "8040ea4d4a7d2bbc320148c399725289af414e2427a5996811001d3419c0fc62"
+    },
+    {
+      "bytes": 4646,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_gate_up_role_parallel4.cu",
+      "sha256": "72bc21e3fc227cff03df0c682d52a843c2f91e56183618016dfc3f81a880da56"
+    },
+    {
+      "bytes": 11875,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_row_parallel4.cu",
+      "sha256": "5b55d80df440fe5c421182c218873f32f78ddde620ed86d016e4b9b617365d8a"
+    },
+    {
+      "bytes": 7217,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_shared_tile8.cu",
+      "sha256": "62192a203cacc2c9b023907ccf2652ee04b41725ea0a2929632dcd9c40d9577e"
+    },
+    {
+      "bytes": 7576,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_source_row_tile8.cu",
+      "sha256": "d0e221961897bad3034f1a79a545c45e6952711d59f54530968fdb1488241174"
+    },
+    {
+      "bytes": 6648,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_tile8.cu",
+      "sha256": "17a707c673e7d8b8b9badc16c20fdb091cbeeb59569ea9c14badec4fa4a24947"
+    },
+    {
+      "bytes": 12313,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_prompt_vector_tile4.cu",
+      "sha256": "0bef026360693d935693ea1480df782e139b9af3d8c4a1294615bd271c8aca9a"
+    },
+    {
+      "bytes": 7042,
+      "path": "native/lokai_backend_cuda/kernels/q4_q8_tiled_active.cu",
+      "sha256": "1f39b9207363d94cae7ef71d0516ef7b94640ac1028d839507a645c6a9638e99"
+    },
+    {
+      "bytes": 3158,
+      "path": "native/lokai_backend_cuda/kernels/q8_cell_geometry_probe.cu",
+      "sha256": "07aa9136483f06df060ed3d630b4b22847b89fa048ff41402d70263e87913878"
+    },
+    {
+      "bytes": 9622,
+      "path": "native/lokai_backend_cuda/kernels/qwen35_online_direct_bf16.cu",
+      "sha256": "f671033962fbecf32dd6ae63cc2d9b2ab66e7d5b892afb8aa90f7da063ca08b6"
+    },
+    {
+      "bytes": 24417,
+      "path": "native/lokai_backend_cuda/kernels/qwen3_5_full_attention_segmented_online_warp16.cu",
+      "sha256": "f7739fe1b4a6de9a40840f3658ec480bd7ab7d71e5ea30bf365b8c04072771bc"
+    },
+    {
+      "bytes": 25303,
+      "path": "native/lokai_backend_cuda/kernels/qwen3_5_full_attention_segmented_online_warp24.cu",
+      "sha256": "e278abb4198ae58056dc0ddc7c61a1709a0a0592ab336bfc59f4b67724cc8bf7"
+    },
+    {
+      "bytes": 17863,
+      "path": "native/lokai_backend_cuda/kernels/qwen3_5_full_attention_tiled_bf16_gemm.cu",
+      "sha256": "a5bf6ed26edff914bb0d046492a89939bb5742c8a106b5db6fe319247fbdc624"
+    },
+    {
+      "bytes": 2437,
+      "path": "native/lokai_backend_cuda/kernels/qwen4exp_file_stage.cu",
+      "sha256": "5ea0ff378e7484af62c42a173a5592ba9f4c09d6ec1830d1c84ec96ee0593315"
+    },
+    {
+      "bytes": 1322,
+      "path": "native/lokai_backend_cuda/kernels/qwen4exp_hyper_bf16_cooperative.cu",
+      "sha256": "5dd81b1857f787bce63181451ac0c55ed6fe34898c2b3c6f37daf5dc7b6dbb52"
+    },
+    {
+      "bytes": 4615,
+      "path": "native/lokai_backend_cuda/kernels/qwen4exp_native_cpu_miss.cu",
+      "sha256": "ad4a06286eb66aefc817d2a7975f84a82ba3a0c9f90a37f22c0eaf20f4486ac6"
+    },
+    {
+      "bytes": 3176,
+      "path": "native/lokai_backend_cuda/kernels/selected_expert_cache_compact_copy.cu",
+      "sha256": "726b8867c46cd74587f66c71272d2b2db15903478b7be0d883989c8dc8148cb2"
+    },
+    {
+      "bytes": 7517,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/CMakeLists.txt",
+      "sha256": "9dbca38fdeb90f346159aeda1c18a75124b604d21b89d6986ba1157c46d128ad"
+    },
+    {
+      "bytes": 1575,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/include/lokai_q4_k_mmq_abi.h",
+      "sha256": "6db5d0174e248586d2bdc95652f3cbde1aee060f7969124c0423f9e509af7357"
+    },
+    {
+      "bytes": 3787,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/src/ggml_cuda_host.cu",
+      "sha256": "833e0ef6c22f34af120b867411b6babf5555be4a6276c1a29ba518a7c27f9bf0"
+    },
+    {
+      "bytes": 663,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/src/lokai_q2_mmq_tab_instance.cu",
+      "sha256": "eee8f1e7c0710a4e2573f1d5d6dc7f8282b03260ae24413889bd8401f76f869c"
+    },
+    {
+      "bytes": 300,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/src/lokai_q4_k_mmq.exports",
+      "sha256": "dca23162b7b84e88e4e7ae5b5e72f6869e7a35443017c1faf1e677ed49246ced"
+    },
+    {
+      "bytes": 9112,
+      "path": "native/lokai_backend_cuda/providers/q4_k_mmq/src/lokai_q4_k_mmq_provider.cu",
+      "sha256": "6f55e481bed980a2e17f70e62675b96c03517eff42cdd18bd902f8d804615be4"
+    },
+    {
+      "bytes": 9006,
+      "path": "native/lokai_backend_cuda/src/bf16_linear_attention_component_contract.rs",
+      "sha256": "e79e58252b03d3e4aa1c3efd99f097f056b090cf57fbb51a2f02af81b611b4d4"
+    },
+    {
+      "bytes": 9419,
+      "path": "native/lokai_backend_cuda/src/bf16_linear_attention_prefill_batch_component_contract.rs",
+      "sha256": "0d866f59f0dd2dce9a1a61c724530e90c0393232f0841c80480a65965acb4c11"
+    },
+    {
+      "bytes": 11689,
+      "path": "native/lokai_backend_cuda/src/bf16_projection_component_contract.rs",
+      "sha256": "032c1c729c1be09e5648496b3356c9620d257a79c440355f46bd2ab544314426"
+    },
+    {
+      "bytes": 24067,
+      "path": "native/lokai_backend_cuda/src/bf16_projection_component_loader.rs",
+      "sha256": "c104fafd0d61732fbc04ed3272dc64c723996caf8b1297742849bf69672df39f"
+    },
+    {
+      "bytes": 39764,
+      "path": "native/lokai_backend_cuda/src/bf16_projection_runtime.rs",
+      "sha256": "258fa4500fc311cd0acff473a910666bc692704b5f5d08c68c7ed8b8205dea33"
+    },
+    {
+      "bytes": 15555,
+      "path": "native/lokai_backend_cuda/src/bf16_prompt_plan.rs",
+      "sha256": "f9ec069401d2d5b9bdc44e29e81ec38264ff81f8efacff7b8211ce5fc748e234"
+    },
+    {
+      "bytes": 3130,
+      "path": "native/lokai_backend_cuda/src/bin/emit_q1_q8_ffn_source_pack.rs",
+      "sha256": "bf8665e3ff152059b1964ab3a0d2c6d5f4e5ce521ebe3a8369af35299624dc88"
+    },
+    {
+      "bytes": 3557,
+      "path": "native/lokai_backend_cuda/src/bin/emit_q4_projection_source_pack.rs",
+      "sha256": "02b1d3e1a3328ac26c568e5eb862d0363cdc2d54f9dbdeb2f0f8dfdffcf9207d"
+    },
+    {
+      "bytes": 17048,
+      "path": "native/lokai_backend_cuda/src/bin/probe_bf16_projection_session_component.rs",
+      "sha256": "a10979cd93e290385c786f531eef8c425c081a0b92c8cc1b7af72bbc49107771"
+    },
+    {
+      "bytes": 7365,
+      "path": "native/lokai_backend_cuda/src/bin/probe_cuda_batch_memcpy.rs",
+      "sha256": "007ca189b4243e67cdb884f59bb63c3b25b5c618db231af05cb88f6b73f18d78"
+    },
+    {
+      "bytes": 16209,
+      "path": "native/lokai_backend_cuda/src/bin/probe_flux_bf16_projection_component.rs",
+      "sha256": "bb83f8f8a4b893b9798ffef52996fb4ffe8cbbbd495e9479bb31f1b0ddeb25c8"
+    },
+    {
+      "bytes": 37401,
+      "path": "native/lokai_backend_cuda/src/bin/probe_flux_ffn_component.rs",
+      "sha256": "5292367e458bf889e94be45fcfe57e7a484eb42b477d914f39f90a363826480f"
+    },
+    {
+      "bytes": 5334,
+      "path": "native/lokai_backend_cuda/src/bin/probe_flux_joint_body_component.rs",
+      "sha256": "7c6e552732e7cf1b5e4bd4f053566a589fde2e6ae29d2e02191e7cedc20b44c6"
+    },
+    {
+      "bytes": 1072,
+      "path": "native/lokai_backend_cuda/src/bin/probe_kv_backing_read.rs",
+      "sha256": "b0a312ed420b237e045d02e3aa190614400319ccc481e84ca98e3ee4503f7c2c"
+    },
+    {
+      "bytes": 2146,
+      "path": "native/lokai_backend_cuda/src/bin/probe_q1_q8_ffn_component.rs",
+      "sha256": "242e19a37e25007e2189a208ff42bb0211dbc4540ab418b417c20a349d71f125"
+    },
+    {
+      "bytes": 9242,
+      "path": "native/lokai_backend_cuda/src/bin/probe_q1_q8_grouped_projection.rs",
+      "sha256": "d1bd912163e4c1b18001e1953b727ff22dd3d6e5d1da53db9a2f71e6d4ec6c46"
+    },
+    {
+      "bytes": 82369,
+      "path": "native/lokai_backend_cuda/src/bin/probe_qwen35_gqa2_bf16_kv.rs",
+      "sha256": "01baf479717f6afaeba1dee8cf9f9d392620e9e067f0c2469ec1105a35635f81"
+    },
+    {
+      "bytes": 18621,
+      "path": "native/lokai_backend_cuda/src/completion_queue.rs",
+      "sha256": "54db201aa81a7760c54cc3941d00393f0c54d106d55eb6824f4b61520afbb47a"
+    },
+    {
+      "bytes": 25608,
+      "path": "native/lokai_backend_cuda/src/cuda_batch_memcpy.rs",
+      "sha256": "3b9b207297ff8a35bcd57c1262dcec136539f285bfadfb7c8c3bf876e1e18b10"
+    },
+    {
+      "bytes": 7119,
+      "path": "native/lokai_backend_cuda/src/cuda_device_timeline.rs",
+      "sha256": "424ae8de4743203e3399524a501359a73b6e810ef5f6a3d603117832586c7f80"
+    },
+    {
+      "bytes": 23761,
+      "path": "native/lokai_backend_cuda/src/cuda_nvrtc_module.rs",
+      "sha256": "4807b35bf7ca136ec72119b28cf42e542f0e6ed9b02b22761ff93acd7bff3c4b"
+    },
+    {
+      "bytes": 622701,
+      "path": "native/lokai_backend_cuda/src/cuda_packed_linear.cu",
+      "sha256": "cd9b4f030f963ed9e64458294af475ca49806436ee5982033a474e5463d8d2af"
+    },
+    {
+      "bytes": 2127948,
+      "path": "native/lokai_backend_cuda/src/cuda_packed_linear_runtime.rs",
+      "sha256": "2dea4d1626a9101cba43a088c622732ec8f77ddf5b71270ec68f8d569b3ebdb1"
+    },
+    {
+      "bytes": 8468,
+      "path": "native/lokai_backend_cuda/src/cuda_resident_source_arena.rs",
+      "sha256": "95400ed1f4fffc57eda582a1626d18b5bcdd1eddc3c32d20d7647c64c258a09d"
+    },
+    {
+      "bytes": 24048,
+      "path": "native/lokai_backend_cuda/src/cuda_session_stream.rs",
+      "sha256": "3e8aadf3ae99ee62c184415fd06a92eb43fd44a5934175ebe7512afeb36c17d6"
+    },
+    {
+      "bytes": 2942,
+      "path": "native/lokai_backend_cuda/src/device_f32_validation.rs",
+      "sha256": "0113eebad566adad0234c30140a6642db7eed39de1b4eccda0566075f4a2678d"
+    },
+    {
+      "bytes": 36882,
+      "path": "native/lokai_backend_cuda/src/exact_device_source.rs",
+      "sha256": "a4f14ce895c6f95a332caabdd35136e21afa6e523d6136bf6e41a81f2fdfe6f0"
+    },
+    {
+      "bytes": 51875,
+      "path": "native/lokai_backend_cuda/src/exact_source_pipeline.rs",
+      "sha256": "fb057dcd3d738edd9c6594de8fb4203cbafbb685022e23a4033c6d553aca77a8"
+    },
+    {
+      "bytes": 11592,
+      "path": "native/lokai_backend_cuda/src/execution.rs",
+      "sha256": "3af76f8bf72b79ece8040f2345bea11730c438c3ef9f435c169d96073868e168"
+    },
+    {
+      "bytes": 11330,
+      "path": "native/lokai_backend_cuda/src/execution_lease_port.rs",
+      "sha256": "25122f7d55d4c27fb117994b1803e90fa09c99db4d0aa76c34f12ff33f051fa4"
+    },
+    {
+      "bytes": 25306,
+      "path": "native/lokai_backend_cuda/src/f32_source_cache_contract.rs",
+      "sha256": "10c9477e6a466d15a72659cc7246abda5519315397efdcf6b46a54222107fcd6"
+    },
+    {
+      "bytes": 14272,
+      "path": "native/lokai_backend_cuda/src/flux_joint_attention_kernels.cu",
+      "sha256": "a6ed8ab5cfca8dfbcafabf0f888d74d3ab2c410513d9438e7d15fb6346248ca7"
+    },
+    {
+      "bytes": 38503,
+      "path": "native/lokai_backend_cuda/src/flux_joint_attention_runtime.rs",
+      "sha256": "7b3ecbc73527586c988feadff641727dd342b6f9a9537b568aae7345cdf8c7bb"
+    },
+    {
+      "bytes": 32304,
+      "path": "native/lokai_backend_cuda/src/flux_joint_body_component_loader.rs",
+      "sha256": "8160b637f5f221bc8cc32401c9e87ed942dd4fede359840db42e16c8e46a83cc"
+    },
+    {
+      "bytes": 78804,
+      "path": "native/lokai_backend_cuda/src/flux_joint_body_contract.rs",
+      "sha256": "c0b76a6d33ccd2f43c7d79aad65780538214e5c12b83942ea630cca5c6a10a14"
+    },
+    {
+      "bytes": 24757,
+      "path": "native/lokai_backend_cuda/src/flux_joint_ffn_pointwise_runtime.rs",
+      "sha256": "4bb75987566bd33da0670baca247b1ea745ce379e218a1d49ce7584fa8af1daf"
+    },
+    {
+      "bytes": 16233,
+      "path": "native/lokai_backend_cuda/src/graph_runtime.rs",
+      "sha256": "62e0ac70a4f9120d3238657f149123fc5b0ece12235ef164ae1b79e1309823c1"
+    },
+    {
+      "bytes": 1540,
+      "path": "native/lokai_backend_cuda/src/hyper_bf16_geometry.rs",
+      "sha256": "d2391b5dc921b11d763fb8519921bdf58c768dce556b3755428d25b805eba1e4"
+    },
+    {
+      "bytes": 9974,
+      "path": "native/lokai_backend_cuda/src/hyper_bf16_geometry_probe.rs",
+      "sha256": "175ce2dd25534a68401dbf39b630d2d6e943acb771b6d1f084027fd33dd98203"
+    },
+    {
+      "bytes": 1366,
+      "path": "native/lokai_backend_cuda/src/image_rotary.cuh",
+      "sha256": "2f242335acb4e41d38c5d1b5e81cf82d3012c30f91249eb280576a3cc38f42d8"
+    },
+    {
+      "bytes": 6266,
+      "path": "native/lokai_backend_cuda/src/kv_cache_codec.rs",
+      "sha256": "16b09008f0bda25ed2de7e7217d25e37bc6bfa92b50462ebfec785f0bba0b361"
+    },
+    {
+      "bytes": 1582,
+      "path": "native/lokai_backend_cuda/src/kv_cache_dtype.rs",
+      "sha256": "4665eec2df3c41828cfa3c5d7ed0699df518633eb64f765e42d3c61eb47439e5"
+    },
+    {
+      "bytes": 2058,
+      "path": "native/lokai_backend_cuda/src/kv_cache_storage_source.rs",
+      "sha256": "56fb4706264334b46068ab468e0e530d5c861aa79a9f7608a93fecc7eb523e58"
+    },
+    {
+      "bytes": 152786,
+      "path": "native/lokai_backend_cuda/src/lib.rs",
+      "sha256": "d035de5e2f5b0e0c6376cb4ed4747e92602b763cf89ae56f7f10ae127a20b04f"
+    },
+    {
+      "bytes": 7902,
+      "path": "native/lokai_backend_cuda/src/native_event_runtime.rs",
+      "sha256": "11f1849938560b3e63813e55d32d5215045a4f09b076b67199c0f5102989d6c1"
+    },
+    {
+      "bytes": 7810,
+      "path": "native/lokai_backend_cuda/src/noncausal_attention_component_contract.rs",
+      "sha256": "b67298429a44a90f07daf91049dc7e6664f818f75468946e134f9a69455c86b2"
+    },
+    {
+      "bytes": 8250,
+      "path": "native/lokai_backend_cuda/src/noncausal_attention_component_loader.rs",
+      "sha256": "54fa5deb2f1d53f46362cce7be284ceb99ff76b49bb4bd68cf29e3b0cbe37e80"
+    },
+    {
+      "bytes": 6585,
+      "path": "native/lokai_backend_cuda/src/noncausal_attention_kernels.cu",
+      "sha256": "29ae30ae80539d35aef0ebcc4aebe40bf405c66cc7f4153b2e32936fd4eee2d3"
+    },
+    {
+      "bytes": 7801,
+      "path": "native/lokai_backend_cuda/src/noncausal_attention_runtime.rs",
+      "sha256": "910f4c68f91ad4a0525c63c927895a399998974c50a8c46b40a54778fef3b774"
+    },
+    {
+      "bytes": 11004,
+      "path": "native/lokai_backend_cuda/src/nvrtc_ptx_cache.rs",
+      "sha256": "4c936782ef7f32debedeee76135595ab43297b4d3654f7dc27b05d7411e73bfa"
+    },
+    {
+      "bytes": 4760,
+      "path": "native/lokai_backend_cuda/src/output_residency.rs",
+      "sha256": "621bfebbcf23ee6cd5142ab5c2d144aea810a636dbc26500960e8403e10dd4cc"
+    },
+    {
+      "bytes": 20116,
+      "path": "native/lokai_backend_cuda/src/phase_c_virtual_ffn_contract.rs",
+      "sha256": "6c21c54d9b3199493453a3a1a0e4262ab6ce54320bbd771b939181af26143af9"
+    },
+    {
+      "bytes": 33320,
+      "path": "native/lokai_backend_cuda/src/phase_c_virtual_ffn_runtime.cu",
+      "sha256": "eaa96c250781230d54c012f438ee4a2a7a78d2997fce61065dbef1e4b6a42325"
+    },
+    {
+      "bytes": 20616,
+      "path": "native/lokai_backend_cuda/src/phase_c_virtual_ffn_runtime.rs",
+      "sha256": "36433050b8e09cc06db297701b5330d5d412031ceaed37b8359a20dee2a9e0e9"
+    },
+    {
+      "bytes": 60067,
+      "path": "native/lokai_backend_cuda/src/pointwise_runtime.rs",
+      "sha256": "4a9563be7bce48b6e155efef90c2b74b89b00c2c5d0165b5e2cc1bdc3cc1c548"
+    },
+    {
+      "bytes": 7853,
+      "path": "native/lokai_backend_cuda/src/projection_source_pack.rs",
+      "sha256": "aaf183afd566a17189b0a7455ceda8ec9f5411a342793cf48cd6d39c4c37bf44"
+    },
+    {
+      "bytes": 2198,
+      "path": "native/lokai_backend_cuda/src/prompt_phase_scratch.rs",
+      "sha256": "d639d6b951e6d6c28bedd7e58559204cce31f77c570e71c7d4b29d542925c968"
+    },
+    {
+      "bytes": 52711,
+      "path": "native/lokai_backend_cuda/src/q1_full_attention_kv_set.rs",
+      "sha256": "21c1a33a11194150f0e0b43eb847bd17138bfbd41dc70ee2dad5effd9c6e09cb"
+    },
+    {
+      "bytes": 61457,
+      "path": "native/lokai_backend_cuda/src/q1_full_attention_runtime.cu",
+      "sha256": "1587591d4ea8b31464cb326523137653d01352f0d4dedf00c066514574a51e0e"
+    },
+    {
+      "bytes": 10217,
+      "path": "native/lokai_backend_cuda/src/q1_full_block_contract.rs",
+      "sha256": "9be4027d22003c8e049027f13282893d816ff7934205e0135d2ac0b94b657099"
+    },
+    {
+      "bytes": 31903,
+      "path": "native/lokai_backend_cuda/src/q1_linear_attention_component_loader.rs",
+      "sha256": "51466b2e26b6462a28cd606c52c37f7b8830cdfe1783bed4b05612e06a967846"
+    },
+    {
+      "bytes": 11162,
+      "path": "native/lokai_backend_cuda/src/q1_linear_attention_contract.rs",
+      "sha256": "e1cc04bb1965b5cd9f0031b5413e7258f6404b44beb7db65b6f3d819cb691a88"
+    },
+    {
+      "bytes": 7228,
+      "path": "native/lokai_backend_cuda/src/q1_linear_block_contract.rs",
+      "sha256": "36e4e1832ccaa3110d3917fac486ca2027aba2a6e31a8743e6c20ac837dda84e"
+    },
+    {
+      "bytes": 66638,
+      "path": "native/lokai_backend_cuda/src/q1_linear_state_set.rs",
+      "sha256": "6df1880166c7fa065d73d3420857365dea33f719590075df7b465d9a92be010a"
+    },
+    {
+      "bytes": 7120,
+      "path": "native/lokai_backend_cuda/src/q1_projection_component_loader.rs",
+      "sha256": "e397ad34bcf1cbbaa7fa97ac40519f37bd8eb8c437eb9f16df869f9cd25bc1d8"
+    },
+    {
+      "bytes": 5274,
+      "path": "native/lokai_backend_cuda/src/q1_projection_contract.rs",
+      "sha256": "d926c2229ea032f144447af165fafb69b9c4b16443ebf24ec1e8960e36de2968"
+    },
+    {
+      "bytes": 9426,
+      "path": "native/lokai_backend_cuda/src/q1_prompt_bf16.rs",
+      "sha256": "abd07177911633f2a11c08a517c6cfe5c90dfdd79ae30f5da2e81a408c9d58c0"
+    },
+    {
+      "bytes": 2103,
+      "path": "native/lokai_backend_cuda/src/q1_prompt_embedding_contract.rs",
+      "sha256": "f2dcb64faa507102c894ef8b1eb972eb97a15ac71744d920904a8c63eb9bc0b5"
+    },
+    {
+      "bytes": 3085,
+      "path": "native/lokai_backend_cuda/src/q1_prompt_prefill_contract.rs",
+      "sha256": "2bfa3079543f39828a6aaaf42a43351816dd28be7f7608c11a6b6af9603f6e17"
+    },
+    {
+      "bytes": 8633,
+      "path": "native/lokai_backend_cuda/src/q1_q8_ffn_component_loader.rs",
+      "sha256": "7266d7331be613fa54601cdb87155ed9dc400990ea5030e578d9f545cae2c824"
+    },
+    {
+      "bytes": 16764,
+      "path": "native/lokai_backend_cuda/src/q1_q8_ffn_contract.rs",
+      "sha256": "215f1156c9c2c9bc02044b40210f530f06435a252f5d0961ef345e0ea731172b"
+    },
+    {
+      "bytes": 277235,
+      "path": "native/lokai_backend_cuda/src/q1_q8_ffn_runtime.cu",
+      "sha256": "32ec7ea98e24c3a3c689be774cc2b60621f61fa8511a7feca1f17e591104ad45"
+    },
+    {
+      "bytes": 582093,
+      "path": "native/lokai_backend_cuda/src/q1_q8_ffn_runtime.rs",
+      "sha256": "defdc7bbf3bc650e7bdc52cbe3bdddb4102381e1ec2ca1d3fd962758ee9f62ed"
+    },
+    {
+      "bytes": 5673,
+      "path": "native/lokai_backend_cuda/src/q1_q8_ffn_source_pack.rs",
+      "sha256": "e5396b71ec9fe258b682d80e5135f43e5ba1bd3ce114688446ad70020ba4c466"
+    },
+    {
+      "bytes": 7814,
+      "path": "native/lokai_backend_cuda/src/q1_row_set_body_contract.rs",
+      "sha256": "e95533a7b73a9a0194e20fda8f25e46820a89d5a8c4c66958e0958f1dfe87f5e"
+    },
+    {
+      "bytes": 12171,
+      "path": "native/lokai_backend_cuda/src/q1_token_body_contract.rs",
+      "sha256": "3da671a0fa877d5f3b5d6460341e734d4a80bc6f86b9c5e038a4922c61650660"
+    },
+    {
+      "bytes": 68057,
+      "path": "native/lokai_backend_cuda/src/q1_token_body_session.rs",
+      "sha256": "735a38ab0f91bc63ab592f6d217f6175df3f959b072bab1020cb1ea527307b9f"
+    },
+    {
+      "bytes": 11976,
+      "path": "native/lokai_backend_cuda/src/q1_token_chain_contract.rs",
+      "sha256": "4aa4fce658b2a9b09d50e12403739e8ad7f7755a123cffa30eb2ff0b782cfc77"
+    },
+    {
+      "bytes": 7732,
+      "path": "native/lokai_backend_cuda/src/q1_token_chain_profile_contract.rs",
+      "sha256": "1941269458dedc3c79a2bdd023b1f5ee28f6e86b7da19a8ef77cedb50eddd3e1"
+    },
+    {
+      "bytes": 9755,
+      "path": "native/lokai_backend_cuda/src/q1_token_execution_contract.rs",
+      "sha256": "6f8422cb951fe8161059a3e06d1454a0fbcbe58d8ab32726d1a7a9e8133b5a44"
+    },
+    {
+      "bytes": 59116,
+      "path": "native/lokai_backend_cuda/src/q1_token_io_session.rs",
+      "sha256": "269fdbdb53c3bdd9c48bb83d28b309b0e76bdeb2672c67715d561a2334ff0753"
+    },
+    {
+      "bytes": 6936,
+      "path": "native/lokai_backend_cuda/src/q4_block_tail_component_loader.rs",
+      "sha256": "e58051ba390f45738f673ae6d21654d2b488c0152b7dd73bf10fa5cf005aa2cf"
+    },
+    {
+      "bytes": 9255,
+      "path": "native/lokai_backend_cuda/src/q4_block_tail_contract.rs",
+      "sha256": "5d3c9034c8d1225881ec31c68292ed5f20a8867f9669055eac82d95a6ae33a6a"
+    },
+    {
+      "bytes": 8506,
+      "path": "native/lokai_backend_cuda/src/q4_block_tail_session_component_loader.rs",
+      "sha256": "dac8f63a6d3a29111c0282a04a36f1aeb27bb7fc7aea87f39399521074e7ba61"
+    },
+    {
+      "bytes": 12707,
+      "path": "native/lokai_backend_cuda/src/q4_block_tail_session_contract.rs",
+      "sha256": "28876a94ba345d8c4f335888c821f542782077da0c97c7debaf8668673f71617"
+    },
+    {
+      "bytes": 8581,
+      "path": "native/lokai_backend_cuda/src/q4_cooperative_ffn_runtime.rs",
+      "sha256": "966ea331f9e49c29d04e750dc2ee28774329c9a9387e769018f8e758d08f1c39"
+    },
+    {
+      "bytes": 6883,
+      "path": "native/lokai_backend_cuda/src/q4_ffn_body_component_loader.rs",
+      "sha256": "65bb13ac8e8a43fefbf219796867aaa0ba75e7aad664fe99b2aee91e6add5ae3"
+    },
+    {
+      "bytes": 8694,
+      "path": "native/lokai_backend_cuda/src/q4_ffn_body_contract.rs",
+      "sha256": "fa509e25ab3c55cc78d29563acc3125d933beb3333ae76967aba9d45e41edf08"
+    },
+    {
+      "bytes": 13957,
+      "path": "native/lokai_backend_cuda/src/q4_ffn_body_runtime.rs",
+      "sha256": "e303a0797918adaebe53f606f867a2db9bd35eff133c01e2667ebf4b4a26c408"
+    },
+    {
+      "bytes": 8626,
+      "path": "native/lokai_backend_cuda/src/q4_full_block_session_component_loader.rs",
+      "sha256": "247f78a8ed0a4d3a31a4cc6c7f55ced6cdfab224ff86bc5896efcfb258d9346a"
+    },
+    {
+      "bytes": 18134,
+      "path": "native/lokai_backend_cuda/src/q4_full_block_session_contract.rs",
+      "sha256": "b3276b5839d5a32a2aa2e8ab7802bb1d522aa0b3fefc3e1a5939787bb199acec"
+    },
+    {
+      "bytes": 7153,
+      "path": "native/lokai_backend_cuda/src/q4_gate_up_output_quant_runtime.rs",
+      "sha256": "b8d0efe475b138d2097c46ecad470ffabae069cfd86656e6fc28ffbb08cc8f5c"
+    },
+    {
+      "bytes": 21624,
+      "path": "native/lokai_backend_cuda/src/q4_gate_up_runtime.rs",
+      "sha256": "f89e6bb65eca46e06b981cb767d038cc2fff42fe13348bf96cfa10b1b0c80aa2"
+    },
+    {
+      "bytes": 5600,
+      "path": "native/lokai_backend_cuda/src/q4_k_flat_metadata_probe.rs",
+      "sha256": "7c12b5a4286953177e38e4dd049280e823386032d989e583b0ac4a8882b15c7e"
+    },
+    {
+      "bytes": 49748,
+      "path": "native/lokai_backend_cuda/src/q4_k_mmq_reference_provider.rs",
+      "sha256": "8bbdef73e5920062bf2c4cc5194113ad189fc0c88783b72815f485a56a3a6d2a"
+    },
+    {
+      "bytes": 3854,
+      "path": "native/lokai_backend_cuda/src/q4_k_prepared_metadata.rs",
+      "sha256": "a4e47eb9e8cbe2c091c64f34f1f0085f3f3e47a53e80e09b4ab74ca9df3c30f8"
+    },
+    {
+      "bytes": 8906,
+      "path": "native/lokai_backend_cuda/src/q4_k_prepared_metadata_probe.rs",
+      "sha256": "fc330b943eed95ebd9b14260b78b77e20901e26dd9ede5f9895178bb22b0a6f7"
+    },
+    {
+      "bytes": 68405,
+      "path": "native/lokai_backend_cuda/src/q4_large_batch_projection.rs",
+      "sha256": "167bf6356c9aca944219f99781273e0920298c375913f3ed11daeb0bcc041605"
+    },
+    {
+      "bytes": 8729,
+      "path": "native/lokai_backend_cuda/src/q4_linear_block_session_component_loader.rs",
+      "sha256": "588abf9f7aacc668ede9916e246fe7d98de7ba7dae245bff9b5b7fb71d391506"
+    },
+    {
+      "bytes": 17456,
+      "path": "native/lokai_backend_cuda/src/q4_linear_block_session_contract.rs",
+      "sha256": "bb1d981705980059f9980ded31bda91923a82d5570605ce1ce0e296241190d34"
+    },
+    {
+      "bytes": 21826,
+      "path": "native/lokai_backend_cuda/src/q4_projection_module_runtime.rs",
+      "sha256": "2bd17ba6fa98a16b552b37be717097066a62bb4860b9c4d2e2ccde837784e05d"
+    },
+    {
+      "bytes": 8560,
+      "path": "native/lokai_backend_cuda/src/q4_prompt_batch_contract.rs",
+      "sha256": "40150f1028fdf32ccb41b3d21241256828946df1f1ba09d7a4a30df4d4b96a86"
+    },
+    {
+      "bytes": 14012,
+      "path": "native/lokai_backend_cuda/src/q4_prompt_body_component_loader.rs",
+      "sha256": "e02ab722baf238789bbdd91f2a588b18e8bfc7a38f26daa5324354902a898d32"
+    },
+    {
+      "bytes": 32126,
+      "path": "native/lokai_backend_cuda/src/q4_prompt_body_contract.rs",
+      "sha256": "7120e645f4598b5764ade817ec4c18690c2396f6aa97fe369d90210cb4b3c241"
+    },
+    {
+      "bytes": 10775,
+      "path": "native/lokai_backend_cuda/src/q4_prompt_stream.rs",
+      "sha256": "3f426ea6eeec914ae256cbe5e3bff3db19d4e6db4faaa420b28474f306125d09"
+    },
+    {
+      "bytes": 161483,
+      "path": "native/lokai_backend_cuda/src/q4_q8_body_source.rs",
+      "sha256": "e08f9a99a86a76670ddf1f01b1b299cde087d8aa23b5812b0ab71d55010b1eb3"
+    },
+    {
+      "bytes": 7131,
+      "path": "native/lokai_backend_cuda/src/q4_row_set_body_component_loader.rs",
+      "sha256": "1c4cca502c930e3c4eab0079b3aaedc19daf4e74ec73a7526ef05ebb8138e440"
+    },
+    {
+      "bytes": 11033,
+      "path": "native/lokai_backend_cuda/src/q4_row_set_body_contract.rs",
+      "sha256": "28e1d906b28446a11f720d698082bc5bb98aab48743372ff06f2948611df68a8"
+    },
+    {
+      "bytes": 7749,
+      "path": "native/lokai_backend_cuda/src/q4_token_body_component_loader.rs",
+      "sha256": "4c56c241c0c2edc8ac7984054f24b017c397f22d8f4a1ecbbf5e87f6e6d84598"
+    },
+    {
+      "bytes": 18693,
+      "path": "native/lokai_backend_cuda/src/q4_token_body_contract.rs",
+      "sha256": "1446d27b8769787a182e1f453b1fac63b67a148190e2abf895d0c6df75a72a5b"
+    },
+    {
+      "bytes": 93631,
+      "path": "native/lokai_backend_cuda/src/q4_token_body_session.rs",
+      "sha256": "2ba9fcebf305c135938848d6d375262d3f1f0c011ec9b726cad1297e7f61162b"
+    },
+    {
+      "bytes": 5408,
+      "path": "native/lokai_backend_cuda/src/q4_token_io_runtime.cu",
+      "sha256": "7177f5474fb25ee2d032dce9c34a4214352dd547605405ba1413ca5f0a663990"
+    },
+    {
+      "bytes": 9474,
+      "path": "native/lokai_backend_cuda/src/q4_token_io_runtime.rs",
+      "sha256": "996d003ceb6a440ee68b0894a97ce0b339c49cf349dfbc2c5b644b2ad6c5f69d"
+    },
+    {
+      "bytes": 51638,
+      "path": "native/lokai_backend_cuda/src/q4_token_io_session.rs",
+      "sha256": "f4a29a766199ea934c43c64a48c27129b1ee3f47690ad9529f957349b72283fe"
+    },
+    {
+      "bytes": 7158,
+      "path": "native/lokai_backend_cuda/src/q8_cell_geometry_probe.rs",
+      "sha256": "7f10ebd34ccff121c7109f03a0eb8ec69e88a47519345814312a0ddb7a893b0e"
+    },
+    {
+      "bytes": 25481,
+      "path": "native/lokai_backend_cuda/src/qwen35_attention_lease_runtime.rs",
+      "sha256": "f3c23b2c1e639a0baf73f3baf341fe9ef4bb9665b63cbbaa84b4182c0ebddaa8"
+    },
+    {
+      "bytes": 34579,
+      "path": "native/lokai_backend_cuda/src/qwen35_block_tail_runtime.rs",
+      "sha256": "8c50f6f8704fc116ec5f2862bc3ae8df26d97465f09d8d53dc86c3a017322f55"
+    },
+    {
+      "bytes": 19952,
+      "path": "native/lokai_backend_cuda/src/qwen35_chunk_delta_runtime.rs",
+      "sha256": "77cf973ca298169f9de3e97a4709ad961d69364ded153b56f68baa1158524617"
+    },
+    {
+      "bytes": 24948,
+      "path": "native/lokai_backend_cuda/src/qwen35_decode_bf16_gemm_attention_runtime.rs",
+      "sha256": "016e758390ff3eabaf9f353bb60febc9501a148c2d1fa9606233cd55890d4603"
+    },
+    {
+      "bytes": 6950,
+      "path": "native/lokai_backend_cuda/src/qwen35_execution_resources.rs",
+      "sha256": "9ead4adcc03ea8b209fa883a1a8c4c0ae036e28c8dd1fd3d774d7d22a7c43765"
+    },
+    {
+      "bytes": 1044,
+      "path": "native/lokai_backend_cuda/src/qwen35_ffn_compatibility_runtime.cu",
+      "sha256": "4170e7391b8f8b9291f00f2c085566981fdfa0c455457f96d52645b4578e13eb"
+    },
+    {
+      "bytes": 54752,
+      "path": "native/lokai_backend_cuda/src/qwen35_full_attention_exact_runtime.cu",
+      "sha256": "c26267649341fe911e7f42ae533f93463fbebe7cbefca94d78f8905b77de2557"
+    },
+    {
+      "bytes": 14834,
+      "path": "native/lokai_backend_cuda/src/qwen35_full_attention_rows4_runtime.cu",
+      "sha256": "decff9d4939ba4eabf737a2c9a263ea613cb4da5edb3d37b245f6502732eb0b6"
+    },
+    {
+      "bytes": 54720,
+      "path": "native/lokai_backend_cuda/src/qwen35_full_attention_runtime.rs",
+      "sha256": "32eec0f0788f2fa216ad724f916cdb5050937581115c74fd3ddce57cbf6602ad"
+    },
+    {
+      "bytes": 58882,
+      "path": "native/lokai_backend_cuda/src/qwen35_linear_attention_runtime.rs",
+      "sha256": "d2f55f5844d791b77d9f40d65f370292016972f8536b672a3c4122d9d12ec670"
+    },
+    {
+      "bytes": 21532,
+      "path": "native/lokai_backend_cuda/src/qwen35_norm_runtime.rs",
+      "sha256": "65f9609720a66d8f010bc1fcdb02f153cfdb9e6b5511933f4554c8ca473a99d4"
+    },
+    {
+      "bytes": 28036,
+      "path": "native/lokai_backend_cuda/src/qwen35_pointwise_exact_runtime.cu",
+      "sha256": "d5d81e1ceeb6664fecb9804909ad76759638f129766afd06d2a264c0c057dbf8"
+    },
+    {
+      "bytes": 5500,
+      "path": "native/lokai_backend_cuda/src/qwen35_projection_scratch.rs",
+      "sha256": "0e67aba7029003d5f9d0b58542cbeb7ba36b1c8e1bedf020955ddb9ac70da2e5"
+    },
+    {
+      "bytes": 43073,
+      "path": "native/lokai_backend_cuda/src/qwen35_resident_chunk_runtime.rs",
+      "sha256": "d64afb264c22f2857593bc696fc8451981435ff0faf98ca3675ac15c1fb1eff4"
+    },
+    {
+      "bytes": 33850,
+      "path": "native/lokai_backend_cuda/src/qwen35_shared_kernel_module_runtime.rs",
+      "sha256": "1d4d41d0a61492efddfe0453cf3ee23dbb91ed3898bae3dc57c1cbd9f8fb9e9b"
+    },
+    {
+      "bytes": 54945,
+      "path": "native/lokai_backend_cuda/src/qwen35_tiled_bf16_gemm_attention_runtime.rs",
+      "sha256": "91f4e94316594a728df7ae1955e8309aa82c6466e9b622c7ef57d033ddfdfcee"
+    },
+    {
+      "bytes": 49237,
+      "path": "native/lokai_backend_cuda/src/qwen35_tiled_recurrent_runtime.rs",
+      "sha256": "50ecf6a325e9c7a53b2c1c517b9739cc57b367459be8bc6aa2fb2ba0db9e96b7"
+    },
+    {
+      "bytes": 67080,
+      "path": "native/lokai_backend_cuda/src/qwen36_dense_ffn_upload.rs",
+      "sha256": "7e8524b5e3e9c41652defd742ad5986d365540da96a9fc7ad063b86c0a11df59"
+    },
+    {
+      "bytes": 20372,
+      "path": "native/lokai_backend_cuda/src/qwen36_ffn_prepare_pipeline.rs",
+      "sha256": "f1301baac161f4ea869a73d9890206a00ab5db7449e4fa1e513e206fc1564343"
+    },
+    {
+      "bytes": 106036,
+      "path": "native/lokai_backend_cuda/src/qwen36_output_runtime.rs",
+      "sha256": "736dbb44cdf32e476f0684ad0083688b0413fc6eddfe67dc80b7fa38cd1b1667"
+    },
+    {
+      "bytes": 5114,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_compact_copy_probe.rs",
+      "sha256": "00c440450d5b80498f22db2021cdeb1392796dda3ecbb6ddb7eadc10c665419a"
+    },
+    {
+      "bytes": 19510,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_file_catalog.rs",
+      "sha256": "dec164b02c50b3a347fb2f5cda87a5c05696e6c979c881087ca52dc0fea327bb"
+    },
+    {
+      "bytes": 17162,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_file_stage.rs",
+      "sha256": "65015fe0730da542e7e79c4dc85f69ad5c45a32ee8f98684eac6ce1a95260444"
+    },
+    {
+      "bytes": 59961,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_linear_attention_runtime.rs",
+      "sha256": "eea8c220f87ad70e80e17a89e3cba011a5aa37c69c1d5585ca746b68a61b460c"
+    },
+    {
+      "bytes": 8248,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_moe_row_batch.rs",
+      "sha256": "81c7355950d345a6e52576c5ed94cac5f172d1a6f15150c4a44f554e768bcd0c"
+    },
+    {
+      "bytes": 25752,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_native_cpu_miss.rs",
+      "sha256": "03933d149fb66737aa080d2b4181e5d716a0d46b1e14c7cf4939e49396642390"
+    },
+    {
+      "bytes": 5634,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_native_cpu_miss_policy.rs",
+      "sha256": "6ddb31b176d58dee48e265f09cb2256832e971b3bd13d734f05a8ef8c47828c2"
+    },
+    {
+      "bytes": 2528,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_paired_output_probe.rs",
+      "sha256": "ab80c65e786af04eb45c2abab336fa637d8e79d42e18ec2d8463b3c24c89a07e"
+    },
+    {
+      "bytes": 85855,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_attention_runtime.cu",
+      "sha256": "6c11546913bb43e80f4f40e1cbee96cb2589f6cf7af983c9e4f1d0e3a5c1c9f2"
+    },
+    {
+      "bytes": 111900,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_attention_runtime.rs",
+      "sha256": "65e8c7c0d97bbaa31e212210c821c2d9140542b0bb076ba5561dd88f7d4cc36c"
+    },
+    {
+      "bytes": 84371,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_bf16_gemm_runtime.cu",
+      "sha256": "8faa4d6e23c1b751fd96c0d92227438937418a23ef5a1b4d47daa82beb1aa43a"
+    },
+    {
+      "bytes": 173061,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_bf16_gemm_runtime.rs",
+      "sha256": "342fcb97845cb80a43380552a200ff2b31242b446667e69b63370720871c5685"
+    },
+    {
+      "bytes": 17280,
+      "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_online_attention.cu",
+      "sha256": "c0a74f071da3b42de2618891aad663f64054ad38184cc1ef75fd0b567021d1c3"
+    },
+    {
+      "bytes": 51225,
+      "path": "native/lokai_backend_cuda/src/raw_quant_projection_runtime.rs",
+      "sha256": "1550626244ad705ea4238713ca570a7823d828ccad5ba9438a980bc0049a96f7"
+    },
+    {
+      "bytes": 72088,
+      "path": "native/lokai_backend_cuda/src/standard_causal_attention_runtime.cu",
+      "sha256": "058bf76308f16e8ad515672534ba2f365273548aa07327ed5a05b60adae885b7"
+    },
+    {
+      "bytes": 84087,
+      "path": "native/lokai_backend_cuda/src/standard_causal_attention_runtime.rs",
+      "sha256": "1c99d064580091ca8c06bf259727db769b5cde0055ccc7224efa957a61f328d7"
+    },
+    {
+      "bytes": 8074,
+      "path": "native/lokai_backend_cuda/src/tensor_ops_component_contract.rs",
+      "sha256": "3274131ced8947485276774c134a18dd119a602f9e3f666f5cf40d311603b581"
+    },
+    {
+      "bytes": 7670,
+      "path": "native/lokai_backend_cuda/src/tensor_ops_component_loader.rs",
+      "sha256": "1dd9cc23a3c5fd7d30bc4179f8b28ebbbc12b30da8cd06cf42db588491a3e300"
+    },
+    {
+      "bytes": 5908,
+      "path": "native/lokai_backend_cuda/src/tensor_ops_kernels.cu",
+      "sha256": "8e323259d082073f1f1a3f7f98a21b2f858fd6cf35c52715fb5cd5caf8db90e3"
+    },
+    {
+      "bytes": 16328,
+      "path": "native/lokai_backend_cuda/src/tensor_ops_runtime.rs",
+      "sha256": "721374fd94191ed1395d9263fc398e4d734e98ab736eb62d2f2e195bd60bc553"
+    },
+    {
+      "bytes": 6981,
+      "path": "native/lokai_backend_cuda_q4_module/Cargo.lock",
+      "sha256": "b1ffe901734cbb9e26d5e97193ae3179c6260b044bff2602a95bc51234be9a8e"
+    },
+    {
+      "bytes": 295,
+      "path": "native/lokai_backend_cuda_q4_module/Cargo.toml",
+      "sha256": "2a7225c4e57d2e3d5ffb42d501201bab99ae54c7bbb34c6379c706c8c514e532"
+    },
+    {
+      "bytes": 546634,
+      "path": "native/lokai_backend_cuda_q4_module/src/lib.rs",
+      "sha256": "33465b7943f2e93aa21b175ff7591487a48331ac56d8af74f2e33fdbf72d6ab0"
+    },
+    {
+      "bytes": 2228,
+      "path": "native/lokai_backend_cuda_q4_module/src/session_resources.rs",
+      "sha256": "7d7c3f3b276b0ff1736e3011b9e04acfd5275a63a214c66e248681660bb6ed4b"
+    },
+    {
+      "bytes": 16331,
+      "path": "native/lokai_backend_vulkan/Cargo.lock",
+      "sha256": "4718c3f59b043d8865365ac22d998d32e0e1d2c84ac9c3539288d7aa55e9567e"
+    },
+    {
+      "bytes": 643,
+      "path": "native/lokai_backend_vulkan/Cargo.toml",
+      "sha256": "4fe435e656c2d64ea1e5791d606022824faa2df7ef0eb3741db752774db1c932"
+    },
+    {
+      "bytes": 9890,
+      "path": "native/lokai_backend_vulkan/build.rs",
+      "sha256": "28150f667ebdb35077af3c179fd10792837c232ea4c8af82ba09c02a5f27e296"
+    },
+    {
+      "bytes": 3598,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_rowdot.comp.wgsl",
+      "sha256": "4fc8d3f20c31c5ad4ccdaed5da82a41b407fe1d253af7ca6787d4744df4ab08f"
+    },
+    {
+      "bytes": 4013,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_rowdot_cooperative.comp.wgsl",
+      "sha256": "c99e0a42f7a14cd372a20e348db7f78eb0a989c29523c3dff6e1475a210eb85b"
+    },
+    {
+      "bytes": 5363,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_rowdot_packed_words.comp.wgsl",
+      "sha256": "856ce71a36b58e1027496bda84f4ed3b2a0928d0e0227e93d72d815a37095df6"
+    },
+    {
+      "bytes": 6126,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_rowdot_packed_words_row_tile.comp.wgsl",
+      "sha256": "1b046b0f796de12354252643e144e4fef455abd3e373e15c467ce24fd014fd56"
+    },
+    {
+      "bytes": 7945,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_swiglu_gate_up_row_tile4.comp.wgsl",
+      "sha256": "316cdc5f37259d091d74e70fbf244ff6284cdebb36ee48c82629f66ca0a663d8"
+    },
+    {
+      "bytes": 9135,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_q8_swiglu_gate_up_shared_activation_row_tile4.comp.wgsl",
+      "sha256": "b5a06905ac0c5f873f6cbbaf743cedd07d308433473d3e638a2f8e1c50e2a56c"
+    },
+    {
+      "bytes": 3065,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q1_rowdot.comp.wgsl",
+      "sha256": "6a1ebccdc40acb45acf63c598b6e735943984762fc020195fb4583fb720aa7dd"
+    },
+    {
+      "bytes": 2713,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q8_q8_cooperative.comp.wgsl",
+      "sha256": "ceb26651492325b1ec52aaeaf985b41e4c7d88daf9b1677f45b950b19ed609c2"
+    },
+    {
+      "bytes": 3320,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q8_q8_rowdot_packed_words.comp.wgsl",
+      "sha256": "38ea3090f6f2fd62f9b2c0d4154d85be0d2af0d35143c270a0edf4653b7f59a6"
+    },
+    {
+      "bytes": 4077,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q8_q8_rowdot_packed_words_row_tile4.comp.wgsl",
+      "sha256": "9a2614e31c241a2d43f7239e0d4bd547a36510834f93c353ec3f417315954288"
+    },
+    {
+      "bytes": 1726,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_q8_quantize.comp.wgsl",
+      "sha256": "cce8f272651ea83eeb0b177d386416bb0e66979ae2ae1ed91114d2db01695177"
+    },
+    {
+      "bytes": 999,
+      "path": "native/lokai_backend_vulkan/shaders/vulkan_swiglu_activation.comp.wgsl",
+      "sha256": "39b0c3e4ab4117dbb615da22bea55b144fe5df67acef38906412e90e1b15ff2e"
+    },
+    {
+      "bytes": 1615,
+      "path": "native/lokai_backend_vulkan/src/bin/audit_vulkan_device.rs",
+      "sha256": "699a9c2a0ae705b9b46dc3087246f4ddf9218e1bf6472e579f9bd3f408c97f59"
+    },
+    {
+      "bytes": 3741,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_linear.rs",
+      "sha256": "daa3980e794dd6aba6d4cccfd92b6cd38bcddef1f8e0e3011a882cdad0b67805"
+    },
+    {
+      "bytes": 10428,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_q1_mlf_projection.rs",
+      "sha256": "f46049f9bf61507c4c93985e3c8e9563f65fec4698a02dd3c9526732fe31d30b"
+    },
+    {
+      "bytes": 19636,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_q1_q8_mlf_ffn.rs",
+      "sha256": "3f381e3b444fde558b1ea2c895ebf7cbce8a116877494e2d3cfbf854f7024b1b"
+    },
+    {
+      "bytes": 15192,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_q1_q8_mlf_group.rs",
+      "sha256": "26a022cc1a30eec12358185582611786c5963bb381c1a86d70f239e60f3604c0"
+    },
+    {
+      "bytes": 12566,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_q1_q8_mlf_projection.rs",
+      "sha256": "d8563d3e787107a943204859c3f124cd0a1128b00840a30dc2cf9ac074283013"
+    },
+    {
+      "bytes": 24418,
+      "path": "native/lokai_backend_vulkan/src/bin/canary_vulkan_q8_q8_mlf_ffn.rs",
+      "sha256": "fed72ae32fe3618063cfae3a0d7ec4e26d55124e39e0c1eac99007dd3f97a1cd"
+    },
+    {
+      "bytes": 7399,
+      "path": "native/lokai_backend_vulkan/src/capacity.rs",
+      "sha256": "f9a19f335af12a640daa94a50572039970b1fa9f1458cec4b403e93305d2b10c"
+    },
+    {
+      "bytes": 6464,
+      "path": "native/lokai_backend_vulkan/src/device_selection.rs",
+      "sha256": "d02916a3d419f91700fa33577498d1c84cb1376a794f449b6ca5631c1ed7d870"
+    },
+    {
+      "bytes": 18918,
+      "path": "native/lokai_backend_vulkan/src/execution.rs",
+      "sha256": "3d77a339626ed61b8109a7a429c0e64a7de02fbe9566f88e519bf953c71ed1e3"
+    },
+    {
+      "bytes": 442,
+      "path": "native/lokai_backend_vulkan/src/lib.rs",
+      "sha256": "2b1fc4e6ea65716626d252fd92346d272ddaf4471d522612db3b16cf8da1ff1d"
+    },
+    {
+      "bytes": 30458,
+      "path": "native/lokai_backend_vulkan/src/pixel_compute.rs",
+      "sha256": "4f410e3bc6a70dfa9b5ad2c0bb9fc963183794a5c70743e1ecb3cad17669d81a"
+    },
+    {
+      "bytes": 28301,
+      "path": "native/lokai_backend_vulkan/src/pixel_compute/resident.rs",
+      "sha256": "606a6208f9b36a9ea374501f91836f87ece022edd0f43235b1d0e0dc5797b616"
+    },
+    {
+      "bytes": 10265,
+      "path": "native/lokai_backend_vulkan/src/q1_compute.rs",
+      "sha256": "0fcb2673b8fc5f645cbfc616f9a0dbfce5d34bc6fae9f090f864af1f64d93f17"
+    },
+    {
+      "bytes": 18611,
+      "path": "native/lokai_backend_vulkan/src/q1_q8_compute.rs",
+      "sha256": "6e68769997d7865ff3e74a0d5ac9109aec9f9ad5fc40823fe4a2faaa2b10c331"
+    },
+    {
+      "bytes": 34706,
+      "path": "native/lokai_backend_vulkan/src/q1_q8_ffn_compute.rs",
+      "sha256": "ba2b9cb364570eb4a54160fc7430741d55221e0f91b464f969ca547525faa300"
+    },
+    {
+      "bytes": 25452,
+      "path": "native/lokai_backend_vulkan/src/q8_q8_ffn_compute.rs",
+      "sha256": "00cb538ab5bdc4ccae8f9fd32fe681fbdf1e8a1f1c07538ccec1bb7c6af47a4c"
+    },
+    {
+      "bytes": 10753,
+      "path": "native/lokai_backend_vulkan/src/source_queue.rs",
+      "sha256": "e9c4f07455545c79e21edde26c884a3339854a31a4afca6a71f393c2ce48eed2"
+    },
+    {
+      "bytes": 168,
+      "path": "native/lokai_conditional_memory/Cargo.lock",
+      "sha256": "ad7e6e2f5eb3a25566cdc19e1796bd573649f972abb1c12a723289f7c5b03370"
+    },
+    {
+      "bytes": 257,
+      "path": "native/lokai_conditional_memory/Cargo.toml",
+      "sha256": "cb5d2edd109f6f8d4a02b6cfb43df59363f25ecf22c0a98b97ec2552907e3db2"
+    },
+    {
+      "bytes": 4650,
+      "path": "native/lokai_conditional_memory/examples/qwen38_address_scaling.rs",
+      "sha256": "3b96b56702293f741088b1b8ac79c852f34df611b43aa5fb70cf2c42fa16e923"
+    },
+    {
+      "bytes": 2601,
+      "path": "native/lokai_conditional_memory/examples/qwen38_flash_next_row_probe.rs",
+      "sha256": "3da0c8af4710cfd8a4ee626e6f6727af28d292389ef6b13d00c906a2baa170aa"
+    },
+    {
+      "bytes": 54228,
+      "path": "native/lokai_conditional_memory/src/lib.rs",
+      "sha256": "6e695aa3ec912ee841c6f7c8ed14023a4288cdc30efe3e3ed54cfe4d1b0c2ba6"
+    },
+    {
+      "bytes": 6763,
+      "path": "native/lokai_model_qwen3/Cargo.lock",
+      "sha256": "53d49f02086306c80450a385c553e75266a98861a0f87f2277455c48c9774dcc"
+    },
+    {
+      "bytes": 805,
+      "path": "native/lokai_model_qwen3/Cargo.toml",
+      "sha256": "f19bce6d49100a63843b3a1e950685e270bcfb958b09287f0f445a310edaa8de"
+    },
+    {
+      "bytes": 3915,
+      "path": "native/lokai_model_qwen3/examples/qwen3_q8_ffn_probe.rs",
+      "sha256": "9c8ad9a50c9ab35e11eaf27e44b816321f81e6cd7ce5e255f815e8ef15d0910d"
+    },
+    {
+      "bytes": 14559,
+      "path": "native/lokai_model_qwen3/src/bf16_block_contract.rs",
+      "sha256": "b32f03dcf6fc39b9fe92517536820077845f89b6ed99943165d01632b04c7f54"
+    },
+    {
+      "bytes": 8538,
+      "path": "native/lokai_model_qwen3/src/bf16_terminal_contract.rs",
+      "sha256": "e6e9856d29c043df9779a53769b217321c812a76169b3bc894c2cd468003764c"
+    },
+    {
+      "bytes": 3361,
+      "path": "native/lokai_model_qwen3/src/bin/audit_qwen3_dense_pack.rs",
+      "sha256": "5de0b4b64bba3a9c9de00de286c3d4b255f8543b1126d15f79bb3e4ecd6e3aa7"
+    },
+    {
+      "bytes": 10890,
+      "path": "native/lokai_model_qwen3/src/ffn_panels.rs",
+      "sha256": "2ed4bbf86c9ed69034d1951b7fc869c0e9176706e260a6abf3b9a4443fcff3a5"
+    },
+    {
+      "bytes": 31448,
+      "path": "native/lokai_model_qwen3/src/lib.rs",
+      "sha256": "7167834f5022e033a951b652532a65d374aaa3bc702371d3dfcfd0cff3845f8e"
+    },
+    {
+      "bytes": 18550,
+      "path": "native/lokai_model_qwen3/src/mlf_catalog.rs",
+      "sha256": "a9750003331ffa84ab5f82ba4828010349cf99db8c63c7c2292d5bf7ca284844"
+    },
+    {
+      "bytes": 62499,
+      "path": "native/lokai_model_qwen3/src/packed_ffn.rs",
+      "sha256": "243c69e51a10814db1d06bc865b4e69d9df41293ada0d31485ac75eda001df95"
+    },
+    {
+      "bytes": 25645,
+      "path": "native/lokai_model_qwen3/src/source_pack.rs",
+      "sha256": "d03aa2ba2f2289b88419c7b97e2917e1b7c10240ae05cb740d0f581264fa076c"
+    },
+    {
+      "bytes": 16988,
+      "path": "native/lokai_model_qwen36/Cargo.lock",
+      "sha256": "eb2ee0f45de6dd091ae04138e4762d99f0543f4acf8fab67483c0f154191d617"
+    },
+    {
+      "bytes": 739,
+      "path": "native/lokai_model_qwen36/Cargo.toml",
+      "sha256": "5aecd4d5262fb704cd81d2029a83937ae708dc36573bdf3bc4081f8d8fdd103f"
+    },
+    {
+      "bytes": 16026,
+      "path": "native/lokai_model_qwen36/src/bf16_complete_block_source.rs",
+      "sha256": "b2dd98f342eb23ab0746c2c9c144c6e01dcb8b277bf4583730d2c74bc6210161"
+    },
+    {
+      "bytes": 9616,
+      "path": "native/lokai_model_qwen36/src/bf16_ffn_block_contract.rs",
+      "sha256": "af89250627b0d87f18c59bdb718b9f0d5a1fb2bcdce90c694cf3d5b8ee4e0126"
+    },
+    {
+      "bytes": 8422,
+      "path": "native/lokai_model_qwen36/src/bf16_ffn_block_loader.rs",
+      "sha256": "6d5261e9ad0db441d0d19729c9ce078035ef17c08cd34334c4229fcb7df34447"
+    },
+    {
+      "bytes": 8486,
+      "path": "native/lokai_model_qwen36/src/bf16_ffn_block_source.rs",
+      "sha256": "0650a807fac47dbf4d08e6633e0797d07e1186f58c8b08007ce152fb57870c5c"
+    },
+    {
+      "bytes": 12477,
+      "path": "native/lokai_model_qwen36/src/bf16_full_attention_block_contract.rs",
+      "sha256": "3bd83346e73c210820a1bf54c3bebdc3eaccdc0ec45cb41cfb7fc73b5135a147"
+    },
+    {
+      "bytes": 9208,
+      "path": "native/lokai_model_qwen36/src/bf16_full_attention_block_loader.rs",
+      "sha256": "4bca18ffa5b85b06049f8ad8e67342af8065efdb5382d037c9e5999302213706"
+    },
+    {
+      "bytes": 13765,
+      "path": "native/lokai_model_qwen36/src/bf16_full_attention_block_source.rs",
+      "sha256": "fea053d44188caefe3339593ba7b0fdfdf41657d1ccfd060f42b5b7ffa0a178c"
+    },
+    {
+      "bytes": 14258,
+      "path": "native/lokai_model_qwen36/src/bf16_full_block_contract.rs",
+      "sha256": "dc45cb3711557cadc2670daa1a847a2d5933cea9c415f6bdf0f3b3ad8c3c46f7"
+    },
+    {
+      "bytes": 8345,
+      "path": "native/lokai_model_qwen36/src/bf16_full_block_loader.rs",
+      "sha256": "0aafe7be31ae08d4d1fba4eab1017842cd7732fe2c011de0907b8c85bc7fd330"
+    },
+    {
+      "bytes": 12189,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_block_contract.rs",
+      "sha256": "d54daf0665034a62a534ecd95ea73f715dec0913ee19cf429c7bf07de9c511e1"
+    },
+    {
+      "bytes": 8623,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_block_loader.rs",
+      "sha256": "3b6171b3cf18973961d0f1794fd917f8b1fd1ded6c582a27125d7a5e9f2d27c4"
+    },
+    {
+      "bytes": 13975,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_block_source.rs",
+      "sha256": "d4d873f4958905631fbfd4cc4ce8d5ca656df99fb61ab50aef89274b54e0fcf6"
+    },
+    {
+      "bytes": 15781,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_full_block_contract.rs",
+      "sha256": "a9756809114233bb6026cfe26de18a413b4aa311a22cb17e5be4f094f5eaff58"
+    },
+    {
+      "bytes": 8897,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_full_block_loader.rs",
+      "sha256": "bffd0b177940e0c82cd2aacd6a68ebc004c6d33b883f567e9b4686265cecbbbf"
+    },
+    {
+      "bytes": 11943,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_row_core_contract.rs",
+      "sha256": "8b79000407d0d58fbc59f536993985608ff0058bd56f8f0d59cda6c81d1b034e"
+    },
+    {
+      "bytes": 8309,
+      "path": "native/lokai_model_qwen36/src/bf16_linear_row_core_loader.rs",
+      "sha256": "fa5b30c78cd00bb76a55009f21ef1f9a268a6ed67abf4a970fef1e4e6e3329c5"
+    },
+    {
+      "bytes": 13100,
+      "path": "native/lokai_model_qwen36/src/bf16_session_plan.rs",
+      "sha256": "7af7d2ff1efe27c3206881431f46f3cfa5d2bb19708690767c384497d46decb7"
+    },
+    {
+      "bytes": 12065,
+      "path": "native/lokai_model_qwen36/src/bf16_terminal_contract.rs",
+      "sha256": "560411c30ade180cb33a0d02bb89b57eb9189282665eb706e345a495edefbc05"
+    },
+    {
+      "bytes": 9460,
+      "path": "native/lokai_model_qwen36/src/bf16_terminal_loader.rs",
+      "sha256": "79c61f5455bf89db5781cc63465bde434cda810feb9997a896745463a0fbf483"
+    },
+    {
+      "bytes": 14320,
+      "path": "native/lokai_model_qwen36/src/bin/audit_bf16_session_plan.rs",
+      "sha256": "7bf71e553ed482f5beb01db9d9594546a7ae928726654d960809ed67d6737398"
+    },
+    {
+      "bytes": 6258,
+      "path": "native/lokai_model_qwen36/src/bin/audit_dense_role_plan.rs",
+      "sha256": "f65099fe00c594a95ffdd6be3a81e2de192154da58b8091576f194b110308317"
+    },
+    {
+      "bytes": 3646,
+      "path": "native/lokai_model_qwen36/src/bin/audit_host_q1_avx2_projection.rs",
+      "sha256": "7496eda880c83c9a82d68325cebefdc28b68d6f0cc4d785c1833731de4b7b4ab"
+    },
+    {
+      "bytes": 6053,
+      "path": "native/lokai_model_qwen36/src/bin/audit_host_q1_avx512_ffn.rs",
+      "sha256": "34fa182a67346dc0550d30cd768e70fb53b9a38270a78e8f6d075efe73d3a2f8"
+    },
+    {
+      "bytes": 3042,
+      "path": "native/lokai_model_qwen36/src/bin/audit_host_q1_avx512_group.rs",
+      "sha256": "ee74c5d6d2e0d87efb7e507b455b0d0f29e59ff5500c11a2580faf2ebd52cdcc"
+    },
+    {
+      "bytes": 4525,
+      "path": "native/lokai_model_qwen36/src/bin/audit_host_q1_avx512_projection.rs",
+      "sha256": "c93291fb68e4eef018fe661b2baed9a2fecefa2fe4f3ff1688d3defef5f7cdb4"
+    },
+    {
+      "bytes": 6173,
+      "path": "native/lokai_model_qwen36/src/bin/audit_host_q1_projection.rs",
+      "sha256": "98fc1a5fead9b926c6e9fb73d25f5fed43399b27dc706fc62c1ab7e292924329"
+    },
+    {
+      "bytes": 6050,
+      "path": "native/lokai_model_qwen36/src/bin/audit_linear_recurrent_avx512.rs",
+      "sha256": "2cb54a402f176032d80e55cabf34998886144ec36140d8fa0a2caec5deb087bd"
+    },
+    {
+      "bytes": 5260,
+      "path": "native/lokai_model_qwen36/src/bin/audit_qwen36_multimodal_prompt.rs",
+      "sha256": "9938d853ececac578c71207007589b2cc7e14ead4d605410b73aa16309f2027d"
+    },
+    {
+      "bytes": 6185,
+      "path": "native/lokai_model_qwen36/src/bin/audit_vulkan_session_plan.rs",
+      "sha256": "fb3a75b5a0092e9c8d1bec016b92bd9b865c07e9d5f08682a3d591d749169c27"
+    },
+    {
+      "bytes": 16164,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_complete_block_mlf_sources.rs",
+      "sha256": "a2532aed1e7cf501729c60b9f9abdc8bf7e41a0c77b7f34e84f6b69868f520c9"
+    },
+    {
+      "bytes": 13948,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_ffn_block_component.rs",
+      "sha256": "45b004d10349beb3ba0c0d8245e2c69311de0945358506c038cc7a91b61631bd"
+    },
+    {
+      "bytes": 24619,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_ffn_block_mlf_execution.rs",
+      "sha256": "0ef27585f3f773192e693ece33e581f91149f11ddafc1abbf12ec15dfd96884e"
+    },
+    {
+      "bytes": 18743,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_full_attention_block_component.rs",
+      "sha256": "11512bcec3b0d19f4996ada4cc26637aa72e996dd987889d865c74c8ea481301"
+    },
+    {
+      "bytes": 30016,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_full_attention_block_mlf_execution.rs",
+      "sha256": "9502624df557ced8c07dd0d69661230bf8c04bed52ce1a2a27f9d7c0fa3e0940"
+    },
+    {
+      "bytes": 15900,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_full_block_component.rs",
+      "sha256": "bfcc7041a456405cd625cc5bf7d575bc2e87753182e721c9b6628d294be9e8ec"
+    },
+    {
+      "bytes": 20829,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_linear_block_component.rs",
+      "sha256": "826b266017ecc17486340a77f977a7e08ce4c4b8029af3b64e36ee46f61a57d2"
+    },
+    {
+      "bytes": 30720,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_linear_block_mlf_execution.rs",
+      "sha256": "24449f897db9c21d3809c047569cfe5a294e1bf2fe5f27886aef5e2947300f5a"
+    },
+    {
+      "bytes": 15890,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_linear_block_mlf_sources.rs",
+      "sha256": "cc2a7a43bb3ae914d8b288a61a907c9b32cb245fd5d3f6a8fb1b7ab5dfc51785"
+    },
+    {
+      "bytes": 23540,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_linear_full_block_component.rs",
+      "sha256": "1f3c8deb6545f1cfd95488fd1b4c43c21182c5fb1458974c4a9620927580336e"
+    },
+    {
+      "bytes": 14459,
+      "path": "native/lokai_model_qwen36/src/bin/probe_bf16_terminal_component.rs",
+      "sha256": "9d59f4cfbffa2ca7f07eb1f111b14e6e54195c8184fe68d3b3eb70b84e684176"
+    },
+    {
+      "bytes": 149920,
+      "path": "native/lokai_model_qwen36/src/bin/probe_qwen36_vision_patch_embedding.rs",
+      "sha256": "e0d9e774ebbf89d2818b1d34c96c243e191d9fb3ff349cc1792f774853711a4a"
+    },
+    {
+      "bytes": 15314,
+      "path": "native/lokai_model_qwen36/src/bin/q1_row_set_canary.rs",
+      "sha256": "9cd2ff5284c2ac07c1b4bb60e191c72f732310773b445a8aaaf837e8c883ac98"
+    },
+    {
+      "bytes": 18122,
+      "path": "native/lokai_model_qwen36/src/bin/q1_row_set_session_canary.rs",
+      "sha256": "a08cb91be9b9f4434cbc46a718c79c34c9f9c0031a4a8a82e69ef3ab1ee6564d"
+    },
+    {
+      "bytes": 26684,
+      "path": "native/lokai_model_qwen36/src/bin/q4_cached_chunk_canary.rs",
+      "sha256": "b56234b156bebe3ae1a49109e78d21db76e91aa487fc479b37182914973ffe2f"
+    },
+    {
+      "bytes": 119597,
+      "path": "native/lokai_model_qwen36/src/bin/q4_mtp_prefc_canary.rs",
+      "sha256": "5f1b205b64ec468892fbac0aef71a8eaa462e4495c7eff15729205e8099fb417"
+    },
+    {
+      "bytes": 14531,
+      "path": "native/lokai_model_qwen36/src/bin/q4_ngram_speculative_canary.rs",
+      "sha256": "53447add701dc83962ead432fd858344f6f233253e83343a66ee434b5c442722"
+    },
+    {
+      "bytes": 20260,
+      "path": "native/lokai_model_qwen36/src/bin/q4_portable_prefix_canary.rs",
+      "sha256": "383d7f5e58b4c30abdc60be11e2dfe16f3e1547e9818b903c219f0df69a1e384"
+    },
+    {
+      "bytes": 11839,
+      "path": "native/lokai_model_qwen36/src/bin/q4_row_set_canary.rs",
+      "sha256": "97968e97433c4488cbf493b784ad1fdc4106cb818fa7d62a90a2d00576530c7e"
+    },
+    {
+      "bytes": 13610,
+      "path": "native/lokai_model_qwen36/src/bin/q4_tiled_prompt_batch_canary.rs",
+      "sha256": "a26898d4b05f6037b4dd195bab3b3f62d7149d71152cadd39a9c7eb6061fd2f8"
+    },
+    {
+      "bytes": 12421,
+      "path": "native/lokai_model_qwen36/src/device_chain.rs",
+      "sha256": "b43be75d2c73789b6e692f5e95db64fc79d23176b660d4eb96c1568c35feea19"
+    },
+    {
+      "bytes": 10952,
+      "path": "native/lokai_model_qwen36/src/exact_source_lifecycle.rs",
+      "sha256": "ff934a3d83c8bbcb37354db7062d890cc81e9363190c6a4c01582adecda6300a"
+    },
+    {
+      "bytes": 17586,
+      "path": "native/lokai_model_qwen36/src/executor.rs",
+      "sha256": "ac4a09223f3684986c4ad174afd278538328c5f7d955f112a9bf1ac7e2db8e88"
+    },
+    {
+      "bytes": 35919,
+      "path": "native/lokai_model_qwen36/src/executor_vulkan.rs",
+      "sha256": "4328db3222769b5eb5862eba4bc63d8a940b7ac38acc4cddc74190020ebf8887"
+    },
+    {
+      "bytes": 81976,
+      "path": "native/lokai_model_qwen36/src/lib.rs",
+      "sha256": "c7b5bb069a79f419480514a83546e3623a36d862c9d0354e01024a39435ff31f"
+    },
+    {
+      "bytes": 11598,
+      "path": "native/lokai_model_qwen36/src/linear_attention.rs",
+      "sha256": "71d73d729b9b480d2541f8702881b8969e9b72fc21d342e445d4c5eea9686e21"
+    },
+    {
+      "bytes": 12262,
+      "path": "native/lokai_model_qwen36/src/low_residency.rs",
+      "sha256": "aeec1622dc2c80330c55fa335e0c022c47198f527fd0a6c83107222d968bca33"
+    },
+    {
+      "bytes": 6724,
+      "path": "native/lokai_model_qwen36/src/module.rs",
+      "sha256": "d4f476fde9769f77eee3052f346c641441caea54c4b9d1e9b778e4e4e42c93ab"
+    },
+    {
+      "bytes": 83621,
+      "path": "native/lokai_model_qwen36/src/mtp_body.rs",
+      "sha256": "6042039e6269f1eeaa9b78c9aad3e0f4f381d5589ec2813c86b92694e22aebe5"
+    },
+    {
+      "bytes": 23602,
+      "path": "native/lokai_model_qwen36/src/mtp_prefc.rs",
+      "sha256": "e6a6ba07eebca65bc6fa7e473559c859b2c1194157a90eeea398b0c5c8e999a1"
+    },
+    {
+      "bytes": 21674,
+      "path": "native/lokai_model_qwen36/src/mtp_warden.rs",
+      "sha256": "f0afe9ce26857a1fd7d97c1639f03feb558f7dbca8beaeaed19d7aa8d4a19cc9"
+    },
+    {
+      "bytes": 22433,
+      "path": "native/lokai_model_qwen36/src/multimodal_prompt.rs",
+      "sha256": "7f211d70fc071e114caa7248640e5c99f1366e1850475cd6eb1857f7f49e9b54"
+    },
+    {
+      "bytes": 5230,
+      "path": "native/lokai_model_qwen36/src/ngram_drafter.rs",
+      "sha256": "209e4250da2b623a55a8b810c0c5a2455245105cc9df9d041f5b6f82e59f53b2"
+    },
+    {
+      "bytes": 23795,
+      "path": "native/lokai_model_qwen36/src/q1_body_capture.rs",
+      "sha256": "3cec8b89de83228b661802d114e15a02712727bf755370838aec5c19201989e5"
+    },
+    {
+      "bytes": 116099,
+      "path": "native/lokai_model_qwen36/src/q1_body_runtime.rs",
+      "sha256": "deeed2da7b13df027da37432cea48255d9f0090a9baade108588e1b09f27a942"
+    },
+    {
+      "bytes": 40948,
+      "path": "native/lokai_model_qwen36/src/q1_row_set_body.rs",
+      "sha256": "2a0aff42f624dcc4c9ab6d524c60e03cf0ac361f6bba546fdfacca6a85c445e9"
+    },
+    {
+      "bytes": 34294,
+      "path": "native/lokai_model_qwen36/src/q1_row_set_runtime.rs",
+      "sha256": "3e464cb5979314aebd61c1e68c12b69fe71fff971db892f613eb0acff2c1aba4"
+    },
+    {
+      "bytes": 14926,
+      "path": "native/lokai_model_qwen36/src/q4_backend_runtime.rs",
+      "sha256": "ccafc690123c2a881bdfa51c3925fe80a7751d1729dcfa25da4847098812ab23"
+    },
+    {
+      "bytes": 207154,
+      "path": "native/lokai_model_qwen36/src/q4_body_runtime.rs",
+      "sha256": "1733b007aee45e47caccce1a60d2f3b0e111c979439c04d5d5c3648f2cfbe006"
+    },
+    {
+      "bytes": 29847,
+      "path": "native/lokai_model_qwen36/src/q4_native_runtime.rs",
+      "sha256": "c4b020097fe819be29316a3c706e3d00cebfca74c76a8ad1ad4c559937f837f0"
+    },
+    {
+      "bytes": 6224,
+      "path": "native/lokai_model_qwen36/src/q4_prefill_plan.rs",
+      "sha256": "b9dba02b31f4a380d52c6294c8b44dd84cd979a093695c8c74dd93c8e3c445fd"
+    },
+    {
+      "bytes": 21011,
+      "path": "native/lokai_model_qwen36/src/q4_row_set.rs",
+      "sha256": "214ef98a19c9b3581f528a7627d7f32151921ff5681dead3ac6a4204d25b1ee1"
+    },
+    {
+      "bytes": 40001,
+      "path": "native/lokai_model_qwen36/src/q4_row_set_body.rs",
+      "sha256": "ad1fec1195f4a77f21d0f78438ea83bd0c3102957031e970524b3da572d11c50"
+    },
+    {
+      "bytes": 77087,
+      "path": "native/lokai_model_qwen36/src/q4_row_set_runtime.rs",
+      "sha256": "47a2a694b188109f6f2f46ccb9235f99d293cf43bc8674692ba26c24e3c22e97"
+    },
+    {
+      "bytes": 136331,
+      "path": "native/lokai_model_qwen36/src/q4_session_runtime.rs",
+      "sha256": "1afa3ad62a1d5f07f13918a2dca355a5b0b3cc61295b7682c318b922ac9494ae"
+    },
+    {
+      "bytes": 14842,
+      "path": "native/lokai_model_qwen36/src/residency.rs",
+      "sha256": "df07b88e7b5081f05d6e90149f1c45775385c8d691ebad3b43585513bff99bdf"
+    },
+    {
+      "bytes": 25136,
+      "path": "native/lokai_model_qwen36/src/roles.rs",
+      "sha256": "79f21b642ef3fc56cbc479d93a9a6915ef9f2a07b946b18910490dae5e17e54a"
+    },
+    {
+      "bytes": 8295,
+      "path": "native/lokai_model_qwen36/src/runtime_session.rs",
+      "sha256": "cd529af85bb356efad14f782bc02c8f777b16ddb6e971f762465cfaec295a7d2"
+    },
+    {
+      "bytes": 21098,
+      "path": "native/lokai_model_qwen36/src/session.rs",
+      "sha256": "60ae4ba12027bf8d2674317ff8aa1aab3769039e15130c474aa33b635595494e"
+    },
+    {
+      "bytes": 54084,
+      "path": "native/lokai_model_qwen36/src/vision_source.rs",
+      "sha256": "bb02260d919a5eb7726023e7aac19b3a4900704012d67d337fe3dbc86b25f119"
+    },
+    {
+      "bytes": 14924,
+      "path": "native/lokai_model_qwen36/src/vulkan_output.rs",
+      "sha256": "bd14258eaee2fa35c603386110440ff1cff12900b9b9591c31485efb82d6d326"
+    },
+    {
+      "bytes": 17542,
+      "path": "native/lokai_model_qwen36/src/vulkan_session.rs",
+      "sha256": "4acf42bab76651b47f50b7e0b8edc29d160837f2988f47f5c10470e9e486f5b1"
+    },
+    {
+      "bytes": 3945,
+      "path": "native/lokai_model_qwen36/tests/q4_context_capacity.rs",
+      "sha256": "e5b129a6b9d63237830448c75ff80d1883a769d2942feff34ef5daf38517354e"
+    },
+    {
+      "bytes": 7945,
+      "path": "native/lokai_model_qwen36_core/Cargo.lock",
+      "sha256": "fef766f6033a4fcde822e5cf0431fc332ef0f280915fd42ffb66bb8e3541e76b"
+    },
+    {
+      "bytes": 336,
+      "path": "native/lokai_model_qwen36_core/Cargo.toml",
+      "sha256": "eedae0e4e2968a80dfd0ec2be1c68bc7b3779f068b00d36425b53fc9b16c42d3"
+    },
+    {
+      "bytes": 4111,
+      "path": "native/lokai_model_qwen36_core/examples/warden_recurrent_span_probe.rs",
+      "sha256": "bc936a91baaa3e5fb6bcb49505f3b6c73373647efd2b2647776903fc195d1410"
+    },
+    {
+      "bytes": 933,
+      "path": "native/lokai_model_qwen36_core/src/cache.rs",
+      "sha256": "2f49aef420741473454a7b3fcbffce1812f125c4e56210eb1e77315fb72cd76f"
+    },
+    {
+      "bytes": 3847,
+      "path": "native/lokai_model_qwen36_core/src/lib.rs",
+      "sha256": "cd1c6e15511d8e722f732bfe78b646227c1073dbd107fa0425407ccca83f4497"
+    },
+    {
+      "bytes": 14048,
+      "path": "native/lokai_model_qwen36_core/src/linear_row_core.rs",
+      "sha256": "590c35d1cf448fa4be43ce6eb4880f9abeb79d20c163a079aa843678e4bfa2ec"
+    },
+    {
+      "bytes": 14031,
+      "path": "native/lokai_model_qwen36_core/src/mtp_sidecar.rs",
+      "sha256": "8c53e937fbd9b1da1f18fd6c677efcdae25eb72dc7c169bdb8e2e8a323f525f7"
+    },
+    {
+      "bytes": 55007,
+      "path": "native/lokai_model_qwen36_core/src/roles.rs",
+      "sha256": "493908cbbfba07cef00cf73e52a7ac62ea3ebd8da3b7127b92cd65a16bdf8e13"
+    },
+    {
+      "bytes": 92984,
+      "path": "native/lokai_model_qwen36_core/src/runtime_activation.rs",
+      "sha256": "ad58de4e8e7329fad146e7bdf2a877137c0d1a750a33d15beb95168e30c64598"
+    },
+    {
+      "bytes": 7611,
+      "path": "native/lokai_model_qwen36_core/src/tensor_touch.rs",
+      "sha256": "e216e9fc8868ab15d7d11a25a78d20b6d14c3e90524efecf7f10ff196d28151b"
+    },
+    {
+      "bytes": 38128,
+      "path": "native/lokai_model_qwen36_core/src/warden.rs",
+      "sha256": "b9d32ff9ed8c3f480d4f3bac7237bed2a7f7886f53dbbbf4df7a331d5b1d5c49"
+    },
+    {
+      "bytes": 4080,
+      "path": "native/lokai_model_qwen36_core/tests/numeric_literal_completion.rs",
+      "sha256": "31cd6c3719da3787d3e835cb04040efc1e60dd33b15af0c557e81e8f91fa3505"
+    },
+    {
+      "bytes": 17397,
+      "path": "native/lokai_model_qwen36_module/Cargo.lock",
+      "sha256": "0114fe0c355de3ff82a82a17246868c76f279d64222127c74f5f342925fafa4f"
+    },
+    {
+      "bytes": 999,
+      "path": "native/lokai_model_qwen36_module/Cargo.toml",
+      "sha256": "82e7b9572697687a72aa3ac04f8f8562a3d1c450d1f4d3737cc2267e3e2a7db2"
+    },
+    {
+      "bytes": 3925,
+      "path": "native/lokai_model_qwen36_module/build.rs",
+      "sha256": "091f1fa4ecc2244cf47bcbcf780e904f5a505a078baa0249c3ad42aea678a817"
+    },
+    {
+      "bytes": 2127,
+      "path": "native/lokai_model_qwen36_module/dispatch-sm86.toml",
+      "sha256": "5a16af37fa945f9d75246a76fce93a2808a293df507b414831d420b96222f409"
+    },
+    {
+      "bytes": 36185,
+      "path": "native/lokai_model_qwen36_module/src/dispatch_preview.rs",
+      "sha256": "874725a3dad5dde21a204740ac1534fe6faeeffe88a57e87d5d3f1249ce25eee"
+    },
+    {
+      "bytes": 27829,
+      "path": "native/lokai_model_qwen36_module/src/lib.rs",
+      "sha256": "e18d559da8b11f5771520a63d66922e91be05831a16193250fe53378467a7fb1"
+    },
+    {
+      "bytes": 201940,
+      "path": "native/lokai_model_qwen36_module/src/runtime.rs",
+      "sha256": "631c73bcb174a7b12d8ff654bf67d5c8a88fef7305255d7ba5dd4e7238c7d574"
+    },
+    {
+      "bytes": 64167,
+      "path": "native/lokai_model_qwen36_module/src/runtime_row_set.rs",
+      "sha256": "03fbad3e950e04b8111745ed0f7a260ec5b927a17f5e616b1e9f3918676a6949"
+    },
+    {
+      "bytes": 198,
+      "path": "native/lokai_model_qwen36_module/src/tensor_touch.rs",
+      "sha256": "438b00707118141234306cb3038453b29d29cc4265bfef29f9e68e51674a8799"
+    },
+    {
+      "bytes": 17191,
+      "path": "native/lokai_model_qwen36_q4_module/Cargo.lock",
+      "sha256": "0b60f004d93bbaebfcbcb78a1b0d0284c4ac61fe5467cb57912bb50c4dda64e2"
+    },
+    {
+      "bytes": 643,
+      "path": "native/lokai_model_qwen36_q4_module/Cargo.toml",
+      "sha256": "6326f71e8415cf132c70ef40850e45032a02223dbba148bf00e963a3073ddbcc"
+    },
+    {
+      "bytes": 11096,
+      "path": "native/lokai_model_qwen36_q4_module/build.rs",
+      "sha256": "d4326211c2f355df19509031d87fea32c95f3c37e01f16d467efc59cc726390c"
+    },
+    {
+      "bytes": 609,
+      "path": "native/lokai_model_qwen36_q4_module/src/lib.rs",
+      "sha256": "f4d6a499086b0eff5d306d02112d0db13fcc0335619f0149a54cece9ce94db19"
+    },
+    {
+      "bytes": 166303,
+      "path": "native/lokai_model_qwen36_q4_module/src/runtime.rs",
+      "sha256": "ffcf775cb4ab527d784cb3816f8ce1d6cb236912ad6f9b330c223857e9e5de74"
+    },
+    {
+      "bytes": 2656,
+      "path": "native/lokai_model_qwen36_session/Cargo.lock",
+      "sha256": "9e8caf4b390b07f52957a440ece01e715b821a85121a4b224c0ffe08f4ed0d82"
+    },
+    {
+      "bytes": 264,
+      "path": "native/lokai_model_qwen36_session/Cargo.toml",
+      "sha256": "4706b4256ed6a48720c0714794c1e85ed7507b0ec9a85ae4012009ef02f00f31"
+    },
+    {
+      "bytes": 28355,
+      "path": "native/lokai_model_qwen36_session/src/lib.rs",
+      "sha256": "967d671fc89b8ad8dc551fb9fa369299ad253ba8d55966ad677af3884252ebf8"
+    },
+    {
+      "bytes": 9961,
+      "path": "native/lokai_model_qwen3_cpu/Cargo.lock",
+      "sha256": "29bcd096c17927e9ea09be773d18025af1e66114ccbf41c25efa272f2f9b2bcc"
+    },
+    {
+      "bytes": 2780,
+      "path": "native/lokai_model_qwen3_cpu/Cargo.toml",
+      "sha256": "19511ccb93e1da4e52dbfbab0028bd79ceb74321848928e315d1b68318afda89"
+    },
+    {
+      "bytes": 14150,
+      "path": "native/lokai_model_qwen3_cpu/build.rs",
+      "sha256": "31425a95feaffb4f65a92890e4224dea2c35b84e99d7bdc8cad6fd62e9649836"
+    },
+    {
+      "bytes": 22683,
+      "path": "native/lokai_model_qwen3_cpu/examples/qwen3_cpu_abi_session_canary.rs",
+      "sha256": "9fa3c1ef9635ebdffb7d349e86f7050972c0a4a790594e816a39df455ae36316"
+    },
+    {
+      "bytes": 10632,
+      "path": "native/lokai_model_qwen3_cpu/examples/qwen3_cpu_blockwise_prefill_canary.rs",
+      "sha256": "7818dc27522f72c1220cab2a7d7c3aea329b7f28c9451edb02e5c96199ae18c7"
+    },
+    {
+      "bytes": 5195,
+      "path": "native/lokai_model_qwen3_cpu/examples/qwen3_cpu_ids_canary.rs",
+      "sha256": "92febc98761c31ac9a4fc21858fee87fb445c73e8f90631c776e44cf1622edcf"
+    },
+    {
+      "bytes": 15513,
+      "path": "native/lokai_model_qwen3_cpu/examples/qwen3_cpu_projection_compare_canary.rs",
+      "sha256": "fcf2f43e9ecddf2f3b4399131041ddf7fd67f46b435f4f0af368238aac0f31f6"
+    },
+    {
+      "bytes": 3723,
+      "path": "native/lokai_model_qwen3_cpu/examples/qwen3_cpu_token_canary.rs",
+      "sha256": "a45171c0f4fa3ed824222c78b561b4dc942e832f54edcea8b02f93471f0b413e"
+    },
+    {
+      "bytes": 11684,
+      "path": "native/lokai_model_qwen3_cpu/src/execution_trace.rs",
+      "sha256": "a87438a70a13f149e74d4f018c873159dc61afbdc47e81f0507aac9e76462cb3"
+    },
+    {
+      "bytes": 1327,
+      "path": "native/lokai_model_qwen3_cpu/src/lib.rs",
+      "sha256": "ee3b1b5c5f39b38835bb8e1a551627204dfb8ac492e8bfba792032fccbd4170d"
+    },
+    {
+      "bytes": 6893,
+      "path": "native/lokai_model_qwen3_cpu/src/retained.rs",
+      "sha256": "1433639c78a25c424d9792013f5fc6657faa70446e163678243c9159bf2d05d7"
+    },
+    {
+      "bytes": 47193,
+      "path": "native/lokai_model_qwen3_cpu/src/runtime_module.rs",
+      "sha256": "a4b0497930de6931d6b127342c19838f405b8dd23ecf0290215bf09bc8f0391f"
+    },
+    {
+      "bytes": 90017,
+      "path": "native/lokai_model_qwen3_cpu/src/session.rs",
+      "sha256": "4198be3898dcfc6edcc176e1841adf4617ba92bb9fc2592e731efe17f683e1f8"
+    },
+    {
+      "bytes": 6770,
+      "path": "native/lokai_model_qwen3_cpu/src/warden.rs",
+      "sha256": "c86e903ae6fadb9b6252a8a151b10b0021bc52a660b558e5cf38a4adb0db2c21"
+    },
+    {
+      "bytes": 17188,
+      "path": "native/lokai_model_qwen3_vulkan/Cargo.lock",
+      "sha256": "c8edb0e5b423070cd5d4f5030d565f26b03591f05085fd9db9624dc50efd6383"
+    },
+    {
+      "bytes": 724,
+      "path": "native/lokai_model_qwen3_vulkan/Cargo.toml",
+      "sha256": "325f67c51fc2e6c52d87c167de1795585a496f2442f04b934f5fd221af0c5b61"
+    },
+    {
+      "bytes": 398,
+      "path": "native/lokai_model_qwen3_vulkan/examples/attention_check.rs",
+      "sha256": "b687054acf4773688ce9f62c3d90a6968ab79a5d675f1dfd4192cfabd60073c6"
+    },
+    {
+      "bytes": 20343,
+      "path": "native/lokai_model_qwen3_vulkan/examples/runner/mod.rs",
+      "sha256": "5729bba55ddb170f978403cd70453fa76a00242cf7d2be9d2e2659eff57e1ed4"
+    },
+    {
+      "bytes": 1291,
+      "path": "native/lokai_model_qwen3_vulkan/examples/runner/template.rs",
+      "sha256": "5f2bea4fe9209d048182290f85c353504e35acb8166671e7cb2dde1102eb3366"
+    },
+    {
+      "bytes": 238,
+      "path": "native/lokai_model_qwen3_vulkan/examples/vulkan_chat.rs",
+      "sha256": "12e4b2ecec88bf6cf3f2b60e7d02ea7c63f8cae75c4f6dc1cb9574623bd4b377"
+    },
+    {
+      "bytes": 6963,
+      "path": "native/lokai_model_qwen3_vulkan/src/attention_check.rs",
+      "sha256": "8b00211b639ed1d83b43d9ad130dd52ddf430c0978cc1c225f34535d67ae9194"
+    },
+    {
+      "bytes": 9298,
+      "path": "native/lokai_model_qwen3_vulkan/src/conversation.rs",
+      "sha256": "3dee5f16917f3786766c299e4198a1a09b08241b1978fe0ebe86d942eebd058b"
+    },
+    {
+      "bytes": 55720,
+      "path": "native/lokai_model_qwen3_vulkan/src/lib.rs",
+      "sha256": "752f9ea209ad14238d1ea600f90fc2800809b6e99413767902df8419630c12d2"
+    },
+    {
+      "bytes": 14241,
+      "path": "native/lokai_model_qwen3_vulkan/src/verified.rs",
+      "sha256": "8972e4da61d06cd73e79d7744abdf1f04dd01ebe44efdfd85dbbdebfc7cc8f11"
+    },
+    {
+      "bytes": 1133,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/argmax.wgsl",
+      "sha256": "7c57d0842c22506b43e112590e3367c1de4218378cd998c99c404f8966e9c88c"
+    },
+    {
+      "bytes": 1910,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/attention.wgsl",
+      "sha256": "5e633b268db58fdb14a50811691413a9690bf3dcb886ae3076f82c47107526cc"
+    },
+    {
+      "bytes": 998,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/combine.wgsl",
+      "sha256": "4d8c97356446c4967625e6866fe836a93bd5298b63ffea5647cb71d7b3c4a505"
+    },
+    {
+      "bytes": 685,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/embed.wgsl",
+      "sha256": "232c72463c30b4797ca0362fe780c54331566a11f738904f0bab84487b5a57c2"
+    },
+    {
+      "bytes": 1992,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/grouped.wgsl",
+      "sha256": "5bb4ea2ce3a9e14ee70b43a360baf204b4e390456065c114fc4fdad10dffb605"
+    },
+    {
+      "bytes": 356,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/keys_f16.wgsl",
+      "sha256": "dbe69c87c1faf11f6b9bdc7bbcbb4944580a4e1f8eb783a04c65fc68cdb9c905"
+    },
+    {
+      "bytes": 919,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/norm.wgsl",
+      "sha256": "fe6342c9e710ae68be64bb8f866c6947daa5e37a855248c8ca37b0c4daab7b7a"
+    },
+    {
+      "bytes": 1390,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/rope.wgsl",
+      "sha256": "a82fd32e8985858951534ccf64237ee0b9a857d596ecc68715c7374ed2cff446"
+    },
+    {
+      "bytes": 476,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/silu.wgsl",
+      "sha256": "fb80a40c743d5351c72075d6beef152ffd436dfe8e1b68d7a0e09d768e092bdd"
+    },
+    {
+      "bytes": 1226,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/split.wgsl",
+      "sha256": "d1e7ba4652c18c9fdd75ecc3788ad07928b3d1a79318ac8bf577efdbe9d6da68"
+    },
+    {
+      "bytes": 450,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/write_f16.wgsl",
+      "sha256": "627a9b5d167ee018cf847a0c2f6ddd7c5a308bb1ad79e7757d99a0ae657bd170"
+    },
+    {
+      "bytes": 1127,
+      "path": "native/lokai_model_qwen3_vulkan/src/vulkan/write_q8.wgsl",
+      "sha256": "20377dd8027b7835eeacaaf55134f5b260bf5718512031ed87b90c5524d1c864"
+    },
+    {
+      "bytes": 17796,
+      "path": "native/lokai_model_qwen3_vulkan_module/Cargo.lock",
+      "sha256": "8880888313fb78df9e993a8f78807dc5ae8785c37452ecde7f6135e8603e136f"
+    },
+    {
+      "bytes": 825,
+      "path": "native/lokai_model_qwen3_vulkan_module/Cargo.toml",
+      "sha256": "9951da4d2d67799adbc21cf6f3ec19da4bed59dd76cdb74ab10b37ee4dedc1e4"
+    },
+    {
+      "bytes": 2631,
+      "path": "native/lokai_model_qwen3_vulkan_module/build.rs",
+      "sha256": "9e20f4b38277f3deb9da70ed4829c994a8ad9370766ceaab7ed7d669004d9a59"
+    },
+    {
+      "bytes": 17274,
+      "path": "native/lokai_model_qwen3_vulkan_module/examples/spine_chat.rs",
+      "sha256": "691cec8a3b9d3f47fd7ea1a4af69dc256f1a584a31f6960f63d53fc0f901482a"
+    },
+    {
+      "bytes": 4589,
+      "path": "native/lokai_model_qwen3_vulkan_module/src/authority.rs",
+      "sha256": "6e7022eb1cf88acf8e9e708bb5f2db6580fc6e18f5921e2e0ae9db0760242c91"
+    },
+    {
+      "bytes": 3236,
+      "path": "native/lokai_model_qwen3_vulkan_module/src/lib.rs",
+      "sha256": "4c56540256a5838204ad995079d973d919c104028dd43e27f923f1b3973fd920"
+    },
+    {
+      "bytes": 11056,
+      "path": "native/lokai_model_qwen3_vulkan_module/src/route.rs",
+      "sha256": "c9c1f4e4d3eeac61ccff3cc644a8e195856a09b304144d06fdb4318f1b82632c"
+    },
+    {
+      "bytes": 21465,
+      "path": "native/lokai_model_qwen3_vulkan_module/src/runtime.rs",
+      "sha256": "5b095ad7789a6e67703d4fbb52b4d70f75e72e5c1efe4e6014197893f74378f7"
+    },
+    {
+      "bytes": 2591,
+      "path": "native/lokai_model_qwen4_exp_core/Cargo.lock",
+      "sha256": "878c17507aef6b10eec02988ffbf8a0b27ede4d9408b107f3c7b339166545be3"
+    },
+    {
+      "bytes": 482,
+      "path": "native/lokai_model_qwen4_exp_core/Cargo.toml",
+      "sha256": "976e6576ac6b551c345bda48197e7a963f661e3ccf0c7ef259a0d4a4fb188f3d"
+    },
+    {
+      "bytes": 2518,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_attention_entry_probe.rs",
+      "sha256": "3e8d4a9abfc42d6b65860b60a85a0e20596af99bc9ee165c98afa99694afa279"
+    },
+    {
+      "bytes": 2030,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_attention_scatter_probe.rs",
+      "sha256": "2658c6bd188ba4325cc234e72412b76cdedd7443207fdeaa8b02cf7502eb27bc"
+    },
+    {
+      "bytes": 3456,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_full_attention_body_probe.rs",
+      "sha256": "b88b53e006b1b168007ee082298fa2464a7ff0fbbd16cafeee372dd85f63c72f"
+    },
+    {
+      "bytes": 2629,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_full_attention_input_probe.rs",
+      "sha256": "0a0eca6933318b5f2c33cff9d957ae2cf05d7a8c6aca8d9ad15cdb4cba86d6cf"
+    },
+    {
+      "bytes": 1772,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_full_attention_output_probe.rs",
+      "sha256": "f1b578fd5415938642a88f96994dc1caf74d2399364557d411bd711026d9151f"
+    },
+    {
+      "bytes": 2437,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_inventory_probe.rs",
+      "sha256": "5d435f2dd1301bca2b8ee8780a089f293dc11a77920cbe606e3596e736c738db"
+    },
+    {
+      "bytes": 2441,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_linear_body_probe.rs",
+      "sha256": "4c80c8349a8468eb24c4c1c5131726d35a6743657eeee28e950bbb2b54cf73ec"
+    },
+    {
+      "bytes": 2300,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_linear_input_probe.rs",
+      "sha256": "2d2756f7832addd4c8066ef59280f2f731f08a370c1c37231b0483cbb50eb3f3"
+    },
+    {
+      "bytes": 1930,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_linear_output_probe.rs",
+      "sha256": "d3a350bb6cb9b52ead6a871cb660ee6b1d6b3d24a5f3c99f5581945ebe2827cb"
+    },
+    {
+      "bytes": 3513,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_ple_component_probe.rs",
+      "sha256": "b60c1066f759bc96312ba7f64b3fc250231339a070969179066d14bfc1b49c3d"
+    },
+    {
+      "bytes": 4008,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_sparse_moe_probe.rs",
+      "sha256": "9005089acf8a336b175893bf7da3b7cd4e2e39e8c7ee76707147dbd1f250ad79"
+    },
+    {
+      "bytes": 2569,
+      "path": "native/lokai_model_qwen4_exp_core/examples/qwen38_sparse_router_probe.rs",
+      "sha256": "b4762ed714bac30b09f6d47c691e1c63bea9a5f9cf697595c394c761dde9b811"
+    },
+    {
+      "bytes": 184215,
+      "path": "native/lokai_model_qwen4_exp_core/src/executor.rs",
+      "sha256": "1fc53fbe00dc8404a720a7767c76206f74a365964e9464f9007f6b5f74f7a545"
+    },
+    {
+      "bytes": 7142,
+      "path": "native/lokai_model_qwen4_exp_core/src/image_prompt.rs",
+      "sha256": "43c8ccc26be9f66aaa6cec68e694df9ba9501fb8e01cddf3793851884411c0a3"
+    },
+    {
+      "bytes": 195630,
+      "path": "native/lokai_model_qwen4_exp_core/src/lib.rs",
+      "sha256": "8c386a9bb6ff21f0b5076d0b69f538ace71e265d415b4b7255fcc496722dc454"
+    },
+    {
+      "bytes": 8469,
+      "path": "native/lokai_model_qwen4_exp_mlf/Cargo.lock",
+      "sha256": "26544959d6f68a24eab24bc28d109c1d71ed99f57f9f0c3c8166d26d776a150c"
+    },
+    {
+      "bytes": 865,
+      "path": "native/lokai_model_qwen4_exp_mlf/Cargo.toml",
+      "sha256": "eb232a404b60b5ba7cc542daaa107a3a2ee2a4018ddad411ffdb39aa9e76f0b6"
+    },
+    {
+      "bytes": 55544,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_cached_mlf_routing_probe.rs",
+      "sha256": "755e0cbe85a3cd2d55730bb40adf43c73aa48725c6e89a7f6928b054fb4f04dc"
+    },
+    {
+      "bytes": 3089,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_mlf_output_head_probe.rs",
+      "sha256": "3c966ef645d91a282014c1f6d062be7c6ddd13b6fbba8481754384d122a1a648"
+    },
+    {
+      "bytes": 15031,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_moe_row_batch_device_component_probe.rs",
+      "sha256": "ab7920eedf932016e8cb9843d707a249fddb522c65bae3996df7ba8a733d5cfc"
+    },
+    {
+      "bytes": 20986,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_moe_row_batch_real_pack_probe.rs",
+      "sha256": "0032e839d29348448eebffb20c6756755568297276cb26383a9199a7d32e0cf2"
+    },
+    {
+      "bytes": 74018,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_mtp_sidecar_canary.rs",
+      "sha256": "d9cc45f25ae8b84d9ff93939b6b2b00420106e6c711da9ab7664a4b667eb3883"
+    },
+    {
+      "bytes": 3294,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_ple_prompt_sweep.rs",
+      "sha256": "a81a9abcf6174ec75c789054dcf2c26ab2dd606b1e635fe41538fbe53c1680cf"
+    },
+    {
+      "bytes": 4798,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_ple_row_cache_probe.rs",
+      "sha256": "d95863a9911b84daa415619013270b2e3719539f3a4c43d15467bb5664a6e7ea"
+    },
+    {
+      "bytes": 20084,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_prompt_chunk_parity_probe.rs",
+      "sha256": "1ec57964bf2320c47e9b13e5655c30c0c9dc962cf1882a8123502d68a7e999d2"
+    },
+    {
+      "bytes": 2626,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_real_mlf_probe.rs",
+      "sha256": "5ca7644c478c8cdf78ee475676095378222bd99e36f8f946e106976b809e712d"
+    },
+    {
+      "bytes": 4437,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_real_mlf_routing_probe.rs",
+      "sha256": "3a5f6840977e9366308bcd711793e74361a4ac46e3bcfab0aadaadf55de7573b"
+    },
+    {
+      "bytes": 5274,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_reference_sequence_probe.rs",
+      "sha256": "3a86b5bb3503d97e741f096426c323df151cb44633b7f404c8a3900ca56c11e7"
+    },
+    {
+      "bytes": 10855,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen38_target_window_canary.rs",
+      "sha256": "abc4f1dcddb5497c88ae240b9a3a20560d99aa4daa4d2e53b339288ddabf435d"
+    },
+    {
+      "bytes": 1839,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen4_mlf_admission_probe.rs",
+      "sha256": "4d918f45bea1f7b1c38d47a391182bd85b23efa9c2fa246a04ffc7e1af740746"
+    },
+    {
+      "bytes": 1154,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen4_source_inventory_plan.rs",
+      "sha256": "38dd26fc9d84b746e0b97c7f6beed840e392598456d14d2361dccbc121cd5dbe"
+    },
+    {
+      "bytes": 10068,
+      "path": "native/lokai_model_qwen4_exp_mlf/examples/qwen4exp_history_projection_probe.rs",
+      "sha256": "7e878f7790c62ef170afa3e5a672894d94a85181e3868866312ff83b4dd56976"
+    },
+    {
+      "bytes": 20458,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/cross_layer_predictor.rs",
+      "sha256": "286d614ed474936d3cce95a51205d3812508d94d605c7c6fe0b0f958d18b936e"
+    },
+    {
+      "bytes": 1029535,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/cuda_packed_linear_bridge.rs",
+      "sha256": "3200d4111d9b589bf814c34d610bd38d378bae1e687d0246eb3c1f4140649714"
+    },
+    {
+      "bytes": 117292,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/lib.rs",
+      "sha256": "ce43f092faf542dca7e2657fdc62ca3ae96b8b5cb6d7174994c9b29126b15caf"
+    },
+    {
+      "bytes": 906,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/q4_graph_admission.rs",
+      "sha256": "96410490ea0f87eba03e36131cbfb2bfbe7c7c5dba38558c626a9a94a66e6d89"
+    },
+    {
+      "bytes": 72488,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/row_exact_prefill_provider.rs",
+      "sha256": "795efcf2c9a1190aa94a98d8eb027845d0d8bce95808e087ad4f04ce85ee9d5d"
+    },
+    {
+      "bytes": 11906,
+      "path": "native/lokai_model_qwen4_exp_mlf/src/source_config.rs",
+      "sha256": "4ccf750a0be3b1bd3e38f203f33799b430f6489190eb5cfb62031ffdd4014267"
+    },
+    {
+      "bytes": 12758,
+      "path": "native/lokai_model_qwen4_exp_module/Cargo.lock",
+      "sha256": "e286e5c9a7027e4b60bc8ee3dc872fafaa74f64e1f8803d4c71680fbeb7c125c"
+    },
+    {
+      "bytes": 902,
+      "path": "native/lokai_model_qwen4_exp_module/Cargo.toml",
+      "sha256": "cded1266c403671b6d16bc772b81e42415eff4117f680df74f340189d8fcaf6b"
+    },
+    {
+      "bytes": 2939,
+      "path": "native/lokai_model_qwen4_exp_module/build.rs",
+      "sha256": "234d8a910824954cd8e88a08b66c78cc4f7eb4548a1a43d5819e914613287c5b"
+    },
+    {
+      "bytes": 31680,
+      "path": "native/lokai_model_qwen4_exp_module/examples/qwen4exp_abi_session_canary.rs",
+      "sha256": "35bbb7b12749ab61ffee58a942bfdd6ea8e76dcbbb13d686dba1ddd0c2587391"
+    },
+    {
+      "bytes": 121,
+      "path": "native/lokai_model_qwen4_exp_module/src/action_progress.rs",
+      "sha256": "600ed39b2a1582ddd7bd6e75b61c8ca915e84d26775992f7d05bd757a3492b34"
+    },
+    {
+      "bytes": 4320,
+      "path": "native/lokai_model_qwen4_exp_module/src/image_work.rs",
+      "sha256": "1fc6c122f613f5bc767c5af1271137987728f8f5aee72a05798702436dd808bd"
+    },
+    {
+      "bytes": 307,
+      "path": "native/lokai_model_qwen4_exp_module/src/lib.rs",
+      "sha256": "fce0665d4e052f599b7e5eca0fa8f76f2587e11e5536c2cc62ff231d76142db2"
+    },
+    {
+      "bytes": 12778,
+      "path": "native/lokai_model_qwen4_exp_module/src/routing_evidence.rs",
+      "sha256": "093693686ef249a81a19987a6ab6205099be55e8ffee54ea9934325a904ebefb"
+    },
+    {
+      "bytes": 218538,
+      "path": "native/lokai_model_qwen4_exp_module/src/runtime.rs",
+      "sha256": "020298243862048ba965a1550f4ef7730f4c94841ae2e357a039d59d8643ccbb"
+    },
+    {
+      "bytes": 7302,
+      "path": "native/lokai_prefill_engine/Cargo.lock",
+      "sha256": "89740db23830fb1372c7af30d36a78c4bcc37411716e235697470a198930931a"
+    },
+    {
+      "bytes": 463,
+      "path": "native/lokai_prefill_engine/Cargo.toml",
+      "sha256": "ea3e9820017a36f21e03b1a0777d33b6596453c5cee198bd0c7197894033c351"
+    },
+    {
+      "bytes": 16100,
+      "path": "native/lokai_prefill_engine/src/action_progress.rs",
+      "sha256": "2e8ccd8f67e908ff9220491d99e0b6b4a8021076b245b5a243f159bcf6eb9425"
+    },
+    {
+      "bytes": 53093,
+      "path": "native/lokai_prefill_engine/src/adaptive_completion.rs",
+      "sha256": "b58ea7d70ee8b11473fb3b68d994b29945c29b90902ab7a67cfc65cde84a9824"
+    },
+    {
+      "bytes": 33963,
+      "path": "native/lokai_prefill_engine/src/lib.rs",
+      "sha256": "c59cf695858da5f55bc5a7610dfeb7a06e0f1674084d60ced37924dae9170169"
+    },
+    {
+      "bytes": 1509,
+      "path": "native/lokai_prefill_engine/src/literal_repetition.rs",
+      "sha256": "de6947045720034b190ad111a026e39987d09c2dae6432e229638983736933fd"
+    },
+    {
+      "bytes": 4390,
+      "path": "native/lokai_prefill_engine/src/workspace.rs",
+      "sha256": "66a7f3ef6df482c3e56c7c771269db792b11e02b04a24e77a8fbce1315cb05d2"
+    },
+    {
+      "bytes": 168,
+      "path": "native/lokai_quant_block_scaled/Cargo.lock",
+      "sha256": "a014630aeaa83c16b7a9e83b9489b6713cb21c8396a01181d393833802597329"
+    },
+    {
+      "bytes": 244,
+      "path": "native/lokai_quant_block_scaled/Cargo.toml",
+      "sha256": "23339e850da08be9c7f65d0e39a9f8df576bb2f9b497aca14c837bc7c7c071d7"
+    },
+    {
+      "bytes": 11891,
+      "path": "native/lokai_quant_block_scaled/src/lib.rs",
+      "sha256": "27c381ad126759f3dd7d6eb833af5f49ec07f5eeaa0ca6738f410e44e0762f5a"
+    },
+    {
+      "bytes": 2393,
+      "path": "native/lokai_quant_dispatch/Cargo.lock",
+      "sha256": "12a02f06787c8975d08532f33eb5cbea7c38b58a0bfe9abd67ca2fbaef454861"
+    },
+    {
+      "bytes": 1474,
+      "path": "native/lokai_quant_dispatch/Cargo.toml",
+      "sha256": "6c83406bbc4303bc8516247cf2f8089a94e71c7721e5ad5cd98f3ae09dc4f86b"
+    },
+    {
+      "bytes": 2457,
+      "path": "native/lokai_quant_dispatch/examples/packed_projection_probe.rs",
+      "sha256": "d5b1bfef0543551863770a5a3c0d4f3c4b96925f2c62e73569a9ad3389bcb141"
+    },
+    {
+      "bytes": 25162,
+      "path": "native/lokai_quant_dispatch/src/lib.rs",
+      "sha256": "1e64cf9ffe5c816c4eed8d6a778d7a8e7337e4fe592d3a66f40f675e4122bb0b"
+    },
+    {
+      "bytes": 4805,
+      "path": "native/lokai_quant_dispatch_module/Cargo.lock",
+      "sha256": "25a3efe83707c28df3fb17deb20294b9c6895ff0d21f7dc86955a9b126b89d53"
+    },
+    {
+      "bytes": 362,
+      "path": "native/lokai_quant_dispatch_module/Cargo.toml",
+      "sha256": "3663a56629875c48be2a80974e26d261038fe120be772b376be4feadfea827ca"
+    },
+    {
+      "bytes": 9656,
+      "path": "native/lokai_quant_dispatch_module/src/lib.rs",
+      "sha256": "7bc5009bf8f8cf89b0c69a26bda05f8d7da32aeb9859504e12a3016d6bdfec2f"
+    },
+    {
+      "bytes": 162,
+      "path": "native/lokai_quant_iq4_nl/Cargo.lock",
+      "sha256": "67235773efb3ce0cecdabc6ddf6383fafaf5ccce81c02807827f4939838f7383"
+    },
+    {
+      "bytes": 225,
+      "path": "native/lokai_quant_iq4_nl/Cargo.toml",
+      "sha256": "90b20cddbe82f56b3ed2146a4d4131b1b08c593f0768853d9dbbcd38f4c955eb"
+    },
+    {
+      "bytes": 1325,
+      "path": "native/lokai_quant_iq4_nl/examples/iq4_nl_decode_probe.rs",
+      "sha256": "d9f739cabe2a7433cb42b21e1df8ce0d451a14df2646e0e542d17dd8207bae3c"
+    },
+    {
+      "bytes": 12667,
+      "path": "native/lokai_quant_iq4_nl/src/lib.rs",
+      "sha256": "bf7108e76ae0c5313b6f45c1b917587697e14f7fa94d39128668f995ccd07cb0"
+    },
+    {
+      "bytes": 162,
+      "path": "native/lokai_quant_iq4_xs/Cargo.lock",
+      "sha256": "5e3bee00d7947f524c4932962fe5ee35eca3ccad1a31a3e1199bd811b3cd2d41"
+    },
+    {
+      "bytes": 123,
+      "path": "native/lokai_quant_iq4_xs/Cargo.toml",
+      "sha256": "a28be7014f06dad64f79304cbf3125ae64d7cdefa8332ebf24f33568d2b5affb"
+    },
+    {
+      "bytes": 1062,
+      "path": "native/lokai_quant_iq4_xs/examples/iq4_xs_decode_probe.rs",
+      "sha256": "480cbeaceae7415404f39f8610354a41230c433b019aec9d5cad9a78b2d15271"
+    },
+    {
+      "bytes": 6932,
+      "path": "native/lokai_quant_iq4_xs/src/lib.rs",
+      "sha256": "f71873457eb33530ec1fa79458165022c226feb91fdefa701f06835cf03fdacf"
+    },
+    {
+      "bytes": 160,
+      "path": "native/lokai_quant_ptq1/Cargo.lock",
+      "sha256": "46e29cc11639a1b140ba0232334261927dbdaa50fa65dc418d58034884268b15"
+    },
+    {
+      "bytes": 217,
+      "path": "native/lokai_quant_ptq1/Cargo.toml",
+      "sha256": "9def2fce34041807081bba33710a4dd3f09c9caefcf77e00764a88dd77ac5467"
+    },
+    {
+      "bytes": 440,
+      "path": "native/lokai_quant_ptq1/examples/ptq1_projection_probe.rs",
+      "sha256": "b9dd6eb0f1bf59c1c1192136200ae04df05c42592754fab9162a6514351d0020"
+    },
+    {
+      "bytes": 11509,
+      "path": "native/lokai_quant_ptq1/src/lib.rs",
+      "sha256": "069f46e6eed328f5a4cc06a6513d048a69a842e9e8c78fc489d12f5ad4554c44"
+    },
+    {
+      "bytes": 1564,
+      "path": "native/lokai_quant_q1/Cargo.lock",
+      "sha256": "0f25cbae648e397546037ed377484b5b1e7b1a84bc79f9787ad82453b3252592"
+    },
+    {
+      "bytes": 214,
+      "path": "native/lokai_quant_q1/Cargo.toml",
+      "sha256": "d7826b9a510fa43ee6aba4169b7a7fa45459012d39e32e40c64a1f89b5fd0a8f"
+    },
+    {
+      "bytes": 586,
+      "path": "native/lokai_quant_q1/examples/q1_projection_probe.rs",
+      "sha256": "436ff3a818d0497f6dbd0a80216f0f228dbd3a3fcbcac4dbfe98cb91b8270327"
+    },
+    {
+      "bytes": 260934,
+      "path": "native/lokai_quant_q1/src/lib.rs",
+      "sha256": "3f0ec64015611f31c3114adaf58a7a1bdcf4e137424ac488e9a4cf728c22c541"
+    },
+    {
+      "bytes": 1579,
+      "path": "native/lokai_quant_q2/Cargo.lock",
+      "sha256": "ed4b5d51e0c6f900f91ade9117c5e45252005fd76048fb58909e5b5614698875"
+    },
+    {
+      "bytes": 263,
+      "path": "native/lokai_quant_q2/Cargo.toml",
+      "sha256": "7304abedf5120ba7227962b06f7e03d0ff8bd11da323c763498d71f0c002cff9"
+    },
+    {
+      "bytes": 2635,
+      "path": "native/lokai_quant_q2/examples/q2_avx2_expert_bench.rs",
+      "sha256": "e76ac7f16ab6d7aaf831331927a3053204395a68d6727314b08640c3694942ef"
+    },
+    {
+      "bytes": 1075,
+      "path": "native/lokai_quant_q2/examples/q2_decode_probe.rs",
+      "sha256": "af9cf3ab4e3aad78b536d95b68a4dc9774bb7128ec66af6badd1d8190aa07de0"
+    },
+    {
+      "bytes": 53269,
+      "path": "native/lokai_quant_q2/src/lib.rs",
+      "sha256": "70ff8093d457d50c69bbdb32f1ad1f8265d0e533ca19d3a92f2b2ea1ca22309e"
+    },
+    {
+      "bytes": 163,
+      "path": "native/lokai_quant_q3_q5_k/Cargo.lock",
+      "sha256": "18f3040c39bcfcfeab79e2a5d103402bb087b38125861ce5ca084dc0c4f935b7"
+    },
+    {
+      "bytes": 227,
+      "path": "native/lokai_quant_q3_q5_k/Cargo.toml",
+      "sha256": "bc3ec893c7ce78c4f8ee240c61bdb0a5bc6ccaa00df522e1e272b891bc67cc57"
+    },
+    {
+      "bytes": 1432,
+      "path": "native/lokai_quant_q3_q5_k/examples/k_quant_decode_probe.rs",
+      "sha256": "4615d16aa6046cd2a0dc9eef93437bbff164defecaf563ddb3516a5f5561832d"
+    },
+    {
+      "bytes": 11959,
+      "path": "native/lokai_quant_q3_q5_k/src/lib.rs",
+      "sha256": "a857da8450b17f9fcb51cbd7f82c2bb9b6ed1ca2fe03d18432bb6eb7d8cd8817"
+    },
+    {
+      "bytes": 160,
+      "path": "native/lokai_quant_q4_k/Cargo.lock",
+      "sha256": "08bcc63fb6825bef6b67e2b86043e23a2e1a95095ba7f0b502bd0523a5cd384b"
+    },
+    {
+      "bytes": 215,
+      "path": "native/lokai_quant_q4_k/Cargo.toml",
+      "sha256": "d38de351571a1cbd139e202ef8fa4c205228cbb903701cccef405d1e92cb2cec"
+    },
+    {
+      "bytes": 1082,
+      "path": "native/lokai_quant_q4_k/examples/q4_k_decode_probe.rs",
+      "sha256": "a1716a5b19645089ba99ce750f0d7d9f3587776f9bf67b213c9841748ce5e6af"
+    },
+    {
+      "bytes": 7878,
+      "path": "native/lokai_quant_q4_k/src/lib.rs",
+      "sha256": "559a86ebda922b455c94e220db4e4a03141e87252019347c77a0476fe487b1bc"
+    },
+    {
+      "bytes": 1585,
+      "path": "native/lokai_quant_q4_q5_q8/Cargo.lock",
+      "sha256": "2e35a3d11fdb3d5c2d35b452d426afd23fbbac0bf72f50e9bdc79d46b80013d7"
+    },
+    {
+      "bytes": 1006,
+      "path": "native/lokai_quant_q4_q5_q8/Cargo.toml",
+      "sha256": "3b194a6ef29390d7aee0300e47a7c89d26d7f0a7e66fa00ae619fc16214dc91c"
+    },
+    {
+      "bytes": 1487,
+      "path": "native/lokai_quant_q4_q5_q8/examples/classic_quant_decode_probe.rs",
+      "sha256": "f70d8e965b20fa6442464f018ceb43356d35147d690f4b967a5609bf8e545117"
+    },
+    {
+      "bytes": 5711,
+      "path": "native/lokai_quant_q4_q5_q8/examples/q8_avxvnni_ffn_canary.rs",
+      "sha256": "63eb96163b862803db8e2979eba6fcb029ee5b163ab76e0d47562bfcc5d38f6f"
+    },
+    {
+      "bytes": 12045,
+      "path": "native/lokai_quant_q4_q5_q8/src/arm_integer.rs",
+      "sha256": "49e79f6aa1465102059cf9fbdbb5e69d8ca59e7b9f9d8066f141b85595c91661"
+    },
+    {
+      "bytes": 179135,
+      "path": "native/lokai_quant_q4_q5_q8/src/lib.rs",
+      "sha256": "6202f4d7ff9e1b73b8098acbf7ad94445f984b3868164bb9a08c1987d028c41f"
+    },
+    {
+      "bytes": 18447,
+      "path": "native/lokai_quant_q4_q5_q8/src/output_panels.rs",
+      "sha256": "bea95b8958c7d93f1b554c5a056d79da0342f0600cfc8cedce8e84a29c5ed037"
+    },
+    {
+      "bytes": 160,
+      "path": "native/lokai_quant_q6_k/Cargo.lock",
+      "sha256": "2b536bf06df2e189afc1be175120ab42443d7c70827cf772843e5f412246bd64"
+    },
+    {
+      "bytes": 219,
+      "path": "native/lokai_quant_q6_k/Cargo.toml",
+      "sha256": "c7839f92599fcac7c907cfe1ae63f7d445f2b3c97f2f6c5625a2829e6ace9e3c"
+    },
+    {
+      "bytes": 1051,
+      "path": "native/lokai_quant_q6_k/examples/q6_k_decode_probe.rs",
+      "sha256": "a3e58f672bd838a4ce452bc11010e50cd91608de122aa04193d1b786e298c897"
+    },
+    {
+      "bytes": 7659,
+      "path": "native/lokai_quant_q6_k/src/lib.rs",
+      "sha256": "259bbf0a2270e427a2049aabb85b255d5e5c4e5a5829906c8e90cbe9b0e13fce"
+    },
+    {
+      "bytes": 161,
+      "path": "native/lokai_runtime_abi/Cargo.lock",
+      "sha256": "baf41fb1c7a44bb712b6aee70c4a52b1a1094611cf05e8662789f613591011e8"
+    },
+    {
+      "bytes": 224,
+      "path": "native/lokai_runtime_abi/Cargo.toml",
+      "sha256": "943322978ebc7148c039a24c38b14bdb8a0a0a5730055d0da5e18a8af8c27f82"
+    },
+    {
+      "bytes": 12952,
+      "path": "native/lokai_runtime_abi/include/lokai_runtime_abi.h",
+      "sha256": "3dda8450b508d95f9f226c449d58336b137effc5e00d3fecec84cf91e2e22c04"
+    },
+    {
+      "bytes": 268,
+      "path": "native/lokai_runtime_abi/mock_module/Cargo.lock",
+      "sha256": "d54f3b263c6f029cf96ab84b052fd603c99ca6eddb3060d1031f3bfdb2f342b0"
+    },
+    {
+      "bytes": 202,
+      "path": "native/lokai_runtime_abi/mock_module/Cargo.toml",
+      "sha256": "95a7f0c635febf4822f4768f12aa5815852d45a5b4b084b08c2c8d6e79327652"
+    },
+    {
+      "bytes": 6570,
+      "path": "native/lokai_runtime_abi/mock_module/src/lib.rs",
+      "sha256": "fafc087fbfe2964e7802b7c407a0f22a423b698f7a5eaca6437d40dcdaef6a38"
+    },
+    {
+      "bytes": 7001,
+      "path": "native/lokai_runtime_abi/primitive_c_example/lokai_f32_linear_provider.c",
+      "sha256": "d7fe17efcc9523b9d595fd29dacdaf016ae938a00ce7e8ed06ef7792e994dde1"
+    },
+    {
+      "bytes": 17621,
+      "path": "native/lokai_runtime_abi/primitive_cuda_example/lokai_cuda_f32_linear_provider.c",
+      "sha256": "7f4908154d20ff7060b98271937654d987634ec4f24abdd5c1babcbd07965895"
+    },
+    {
+      "bytes": 270,
+      "path": "native/lokai_runtime_abi/primitive_mock_module/Cargo.lock",
+      "sha256": "0b0ee84b89be1472c61d855c993682a886bd406ab5ade4eba8e8fbbb57fea56b"
+    },
+    {
+      "bytes": 204,
+      "path": "native/lokai_runtime_abi/primitive_mock_module/Cargo.toml",
+      "sha256": "c8874ccec069ab815ac70bca6bb6570e2d491548e888ed8a59b5e702c7bf224f"
+    },
+    {
+      "bytes": 6719,
+      "path": "native/lokai_runtime_abi/primitive_mock_module/src/lib.rs",
+      "sha256": "9e9e3ef0d15826dd71abcbd6607cfb9698e10022f08a8f7ecf61ba9dd04d6663"
+    },
+    {
+      "bytes": 52735,
+      "path": "native/lokai_runtime_abi/src/lib.rs",
+      "sha256": "92ff99e5f7fef89d2eaa0c5fefc3e690986275bf84b65f7cb788b456a15c6714"
+    },
+    {
+      "bytes": 7836,
+      "path": "native/lokai_runtime_core/Cargo.lock",
+      "sha256": "af85384db428cf7695cc359e27e4f83e27ea526b8370bab4b7fedefc51efaca4"
+    },
+    {
+      "bytes": 557,
+      "path": "native/lokai_runtime_core/Cargo.toml",
+      "sha256": "fd0a3abb2faae19418374d8dcb8ceebd5490496ca0a7f16b2d366dd473059d0d"
+    },
+    {
+      "bytes": 1836,
+      "path": "native/lokai_runtime_core/examples/warden_replay.rs",
+      "sha256": "968969de186802639724b54978f661254d01ae77ead07c6f7436fb33141c8742"
+    },
+    {
+      "bytes": 132,
+      "path": "native/lokai_runtime_core/src/action_progress.rs",
+      "sha256": "bee2bb65316ceabe3ce6506ccba364354f86986dbb3a2126ab90a963c54913ce"
+    },
+    {
+      "bytes": 12938,
+      "path": "native/lokai_runtime_core/src/activation_range.rs",
+      "sha256": "98c1a4be8b62f58114965f08c45140970aa5d5b5fd653dc82213c167f014fa11"
+    },
+    {
+      "bytes": 9634,
+      "path": "native/lokai_runtime_core/src/admission.rs",
+      "sha256": "62bddaa2814265a3f1508410b920f5c71b8395ee1d2e6929c5d0679affa39f9f"
+    },
+    {
+      "bytes": 41360,
+      "path": "native/lokai_runtime_core/src/child_tool_broker.rs",
+      "sha256": "36bb4deeb6943b769e8d07f0ccd9e30c685898b916e9ccd92cf102aa2b9e4fe0"
+    },
+    {
+      "bytes": 15665,
+      "path": "native/lokai_runtime_core/src/decision_transition.rs",
+      "sha256": "3c8da68aa7b7440fff6bca279105b83deb946e7c32e2658cad21bcf0f649c964"
+    },
+    {
+      "bytes": 14676,
+      "path": "native/lokai_runtime_core/src/driver.rs",
+      "sha256": "04d8f69bc53cde16fb342e5a324992f11b8f3720c8ab7125c7911678bf3a9c92"
+    },
+    {
+      "bytes": 4289,
+      "path": "native/lokai_runtime_core/src/lib.rs",
+      "sha256": "6fad9e4fe51285e71a90d459370c8adb184437486faea32907e03de6471f256a"
+    },
+    {
+      "bytes": 5891,
+      "path": "native/lokai_runtime_core/src/predictive.rs",
+      "sha256": "22f7134e13c3c3a433025d92e2c567eefc6e64dcdfdbf2c10cc5cabdb76396a5"
+    },
+    {
+      "bytes": 23811,
+      "path": "native/lokai_runtime_core/src/prompt_set.rs",
+      "sha256": "ed3db4383df39032fd24a7d653bce3127eb6eeb0656c99c83058f341a1911950"
+    },
+    {
+      "bytes": 4856,
+      "path": "native/lokai_runtime_core/src/receipt.rs",
+      "sha256": "07355474e0fb1321bd1523b3fdcdf803f7d5a87298cb2ce97376ed7ffdc5be45"
+    },
+    {
+      "bytes": 57278,
+      "path": "native/lokai_runtime_core/src/route.rs",
+      "sha256": "7bc2b18d74da740a7e832cd019f49b6f39bbca3e32e334723e852acd27b13b94"
+    },
+    {
+      "bytes": 34130,
+      "path": "native/lokai_runtime_core/src/scheduler.rs",
+      "sha256": "5b3e0a642e45a503ee9eb951abfbdf02ee1837cc8c728ccea5b9af6d1222475b"
+    },
+    {
+      "bytes": 21453,
+      "path": "native/lokai_runtime_core/src/source.rs",
+      "sha256": "d029a43be2b2ba0ab5e210606caa4ce6ef0203685ee16edd3da866fde227e926"
+    },
+    {
+      "bytes": 5424,
+      "path": "native/lokai_runtime_core/src/stream.rs",
+      "sha256": "39f79c9417682ce5378e1003c5e2aac257ab26c949b7679138491398d936ef5e"
+    },
+    {
+      "bytes": 6118,
+      "path": "native/lokai_runtime_core/src/token_sampling.rs",
+      "sha256": "8a514e15d87e2e669412ae2a43cff5f55782f3a3444599ca8305d107fe84d7e7"
+    },
+    {
+      "bytes": 65674,
+      "path": "native/lokai_runtime_core/src/trace.rs",
+      "sha256": "72e2c0db8dae2f1064701e0d3f2539a137dee4615e5e679080280ebe3a832c29"
+    },
+    {
+      "bytes": 8298,
+      "path": "native/lokai_runtime_core/src/trace_extent.rs",
+      "sha256": "b0e4f61bb29f20ccac7257581ba81c3149d9a819305204d6a5ab604d23a34d77"
+    },
+    {
+      "bytes": 1587,
+      "path": "native/lokai_runtime_cpu_pool/Cargo.lock",
+      "sha256": "37091c9f4d384e9770826e28772e14e0f24bc05b5c33b9899ee98ccbdf901b79"
+    },
+    {
+      "bytes": 342,
+      "path": "native/lokai_runtime_cpu_pool/Cargo.toml",
+      "sha256": "7987b30207ed9be238c17b4cbe28b2a1a2cbb9fbcac54bb398bc48ce5a7a1f6e"
+    },
+    {
+      "bytes": 6362,
+      "path": "native/lokai_runtime_cpu_pool/src/lib.rs",
+      "sha256": "67a9c84ffaf57262f63609583f582f0f9c27c8823f743535c95bfd9a8d657526"
+    },
+    {
+      "bytes": 8598,
+      "path": "native/lokai_runtime_host/Cargo.lock",
+      "sha256": "96caad76a7b33fd3ba9aaeb2b8c7d9920de05db3239311ebbd2e13ebde9eb03b"
+    },
+    {
+      "bytes": 477,
+      "path": "native/lokai_runtime_host/Cargo.toml",
+      "sha256": "eabbfc1dd0deefc773efd2278311a27cfa09e1edfc16e8bd9bafb07b2c9db8b1"
+    },
+    {
+      "bytes": 14655,
+      "path": "native/lokai_runtime_host/examples/q1_cpu_candidate.rs",
+      "sha256": "fb9a2dc1cbb63c2a83d3b7a33f721b5c3cf209a9fce9197e9f8839f668b62f22"
+    },
+    {
+      "bytes": 45008,
+      "path": "native/lokai_runtime_host/src/lib.rs",
+      "sha256": "693517410eb25806c1fe387b539cef77b6a64d4100a496ffe98557cacb1bbfc4"
+    },
+    {
+      "bytes": 19256,
+      "path": "native/lokai_runtime_host/tests/bonsai_candidate.rs",
+      "sha256": "80bb7c5eaa4449182ea8377dfcb818fa58ed4c2cdea54f14e855cecea56b31b3"
+    },
+    {
+      "bytes": 8416,
+      "path": "native/lokai_runtime_loader/Cargo.lock",
+      "sha256": "2ce4c444348c63b04ae7f5a3b9ed92dffe170ead6f244fd6855b621e8da9c7f1"
+    },
+    {
+      "bytes": 382,
+      "path": "native/lokai_runtime_loader/Cargo.toml",
+      "sha256": "b5cf0c99285e6acd3764a441d6a67cee7bab66169f781718e7b24ca224a444a0"
+    },
+    {
+      "bytes": 11684,
+      "path": "native/lokai_runtime_loader/examples/probe_packed_quant_module.rs",
+      "sha256": "102ce51ef6fba6b035a0714dfa4b3867cf4076001001f2e8ed23b40e974b2bf1"
+    },
+    {
+      "bytes": 18434,
+      "path": "native/lokai_runtime_loader/examples/probe_primitive_module.rs",
+      "sha256": "bef608b5bbff8613ae1fef483e083b20b49b3778daf75c3299a379fd3e4b5ce3"
+    },
+    {
+      "bytes": 10913,
+      "path": "native/lokai_runtime_loader/examples/probe_q1_primitive_module.rs",
+      "sha256": "dc73372c137ae6261be8b6d2c4700fe7a4a09d26236dc851d032f383fd41dc7e"
+    },
+    {
+      "bytes": 3772,
+      "path": "native/lokai_runtime_loader/examples/probe_runtime_module.rs",
+      "sha256": "5da6e8d4984402c08f48f277f39881c220467c9c0f9e7b47227f09c35fc5e677"
+    },
+    {
+      "bytes": 20909,
+      "path": "native/lokai_runtime_loader/examples/q1_cpu_model_canary.rs",
+      "sha256": "04ab87f3e855cba0b7d7c32c536b723d39f8700b0d516e55248ffb066fba2aa0"
+    },
+    {
+      "bytes": 10921,
+      "path": "native/lokai_runtime_loader/examples/q1_ffn_body_canary.rs",
+      "sha256": "2ff6bfb77cae6313fbb4ff8482eb279aa9e1b843a7105ba8e811ee4a3f536cc1"
+    },
+    {
+      "bytes": 10783,
+      "path": "native/lokai_runtime_loader/examples/q1_group_canary.rs",
+      "sha256": "b455d89bb19205cdf4fc6907588efb13ec0e166abacddf418a10561631146c06"
+    },
+    {
+      "bytes": 153192,
+      "path": "native/lokai_runtime_loader/src/lib.rs",
+      "sha256": "8f7169cfb957850380dc0d83700510ba9e592123fd974603c6cce743ff5805d5"
+    },
+    {
+      "bytes": 4939,
+      "path": "native/lokai_tokenizer/Cargo.lock",
+      "sha256": "413714fc1f8cc89ecb4f29ebb7e8ccc96378d699d5ca6524ede7d518705968db"
+    },
+    {
+      "bytes": 332,
+      "path": "native/lokai_tokenizer/Cargo.toml",
+      "sha256": "ca1aa2b2a6bbeaa0158a1e191a6da7e39d693b91b40dbf9feb91cd815aa50ba1"
+    },
+    {
+      "bytes": 867,
+      "path": "native/lokai_tokenizer/examples/decode_token_ids.rs",
+      "sha256": "3c6701b887e6fedba1b015a8c3fbfe8b0eb3ccdb60337d62ef53df6ca3530f76"
+    },
+    {
+      "bytes": 1273,
+      "path": "native/lokai_tokenizer/examples/encode_prompt.rs",
+      "sha256": "26b431e0ae818767b5c3663de1a6a881f6d822b17d43d58ec4c9d31905aa2e07"
+    },
+    {
+      "bytes": 55282,
+      "path": "native/lokai_tokenizer/src/lib.rs",
+      "sha256": "ef470b05dde1bd59168dad048fb3325f13532da28c24dc7f5009482899af5b06"
+    },
+    {
+      "bytes": 3584,
+      "path": "projects/lokai_runtime_checks/fixtures/qwen4_35b_a3b_config.json",
+      "sha256": "5bbb783268f9bde0ee8e8cb732e0be8b9815c6629213ebb341ca56e9dd016003"
+    },
+    {
+      "bytes": 4901,
+      "path": "rebuild_module.py",
+      "sha256": "a9280740e1ae98c7ea1e0c5790f7625be9ea1e9950b571807ebb33ffe43867e7"
+    },
+    {
+      "bytes": 24397,
+      "path": "run_qwen3_cpu_comparison.py",
+      "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
+    }
+  ],
+  "license": "LICENSE",
+  "model_weights_included": false,
+  "notices": [
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "qualification_inherited": false,
+  "runtime_binaries_included": false,
+  "runtime_source_included": true,
+  "schema": "lokai.engine-source.v1",
+  "scope": "source_only",
+  "spdx": "Apache-2.0"
+}

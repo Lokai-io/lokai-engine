@@ -1,0 +1,27 @@
+[package]
+name = "lokai_model_qwen36_q4_module"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Protected Qwen3.6/3.8 Q4 persistent CUDA runtime module"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+row-set-runtime = []
+candidate-32k-context = []
+candidate-64k-context = []
+
+[dependencies]
+lokai_backend_cuda = { path = "../lokai_backend_cuda" }
+lokai_model_qwen36 = { path = "../lokai_model_qwen36" }
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[build-dependencies]
+sha2 = "0.10"

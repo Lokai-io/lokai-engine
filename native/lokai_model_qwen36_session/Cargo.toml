@@ -1,0 +1,12 @@
+[package]
+name = "lokai_model_qwen36_session"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Backend-neutral governed session lifecycle for Qwen3.5-compatible model modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+serde_json = "1.0"

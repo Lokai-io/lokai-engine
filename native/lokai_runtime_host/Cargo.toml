@@ -1,0 +1,17 @@
+[package]
+name = "lokai_runtime_host"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Public thin host for admitted whole-session Lokai runtime modules"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_core = { path = "../lokai_runtime_core" }
+lokai_runtime_loader = { path = "../lokai_runtime_loader" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"

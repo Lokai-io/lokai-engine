@@ -1,0 +1,30 @@
+{
+  "system_text": "You are Lokai, a helpful local assistant.",
+  "text": "Today's service log. I need a list of the requested callbacks.\nCALL BACK: Laurel Orchard at 15:40, ticket K481.\nCALL BACK: Sand Creek at 09:20, ticket K307.\nFriday: Valley Ridge, 1 crates, booking 110\nCALL BACK: High Meadow at 11:15, ticket K729.\nWednesday: Shoreline, 2 crates, booking 111\nCALL BACK: East Bluff at 12:45, ticket K392.\nTuesday: West Hills, 3 crates, booking 112\nCALL BACK: Raven Brook at 14:10, ticket K721.\nSaturday: Pine Lane, 4 crates, booking 113\nCALL BACK: Spring Mill at 10:05, ticket K174.\nFriday: Mount Wood, 5 crates, booking 114\nCALL BACK: Yellow Barn at 10:30, ticket K120.\nWednesday: North Field, 6 crates, booking 115\nCALL BACK: Poppy Fields at 13:35, ticket K250.\nCALL BACK: Farm House at 08:50, ticket K005.\nTuesday: Birch Ridge, 7 crates, booking 116\nCALL BACK: Bridge Grove at 15:25, ticket K707.\nSaturday: Orchard Way, 8 crates, booking 117\nCALL BACK: Stone Creek at 14:35, ticket K520.\nFriday: Valley Ridge, 1 crates, booking 118\nCALL BACK: Clear Pond at 08:05, ticket K381.\nWednesday: Shoreline, 2 crates, booking 119\nCALL BACK: Hazel Ridge at 11:50, ticket K339.\nTuesday: West Hills, 3 crates, booking 120\nCALL BACK: Pear Valley at 16:15, ticket K016.\nSaturday: Pine Lane, 4 crates, booking 121\nCALL BACK: River Mills at 16:55, ticket K488.\nFriday: Mount Wood, 5 crates, booking 122\nCALL BACK: Wildwood Park at 13:20, ticket K006.\nWednesday: North Field, 6 crates, booking 123\n\nWhich customers asked for a call back? Return one line per CALL BACK entry, in any order, without a header. Use this format: ticket ID | customer | time (HH:MM)",
+  "followup": "Stone Creek moved their call to 15:05. Give me just their revised line in the same format.",
+  "requested_steps": 32,
+  "maximum_steps": 384,
+  "expected_lines": {
+    "first": [
+      "K481 | Laurel Orchard | 15:40",
+      "K307 | Sand Creek | 09:20",
+      "K729 | High Meadow | 11:15",
+      "K392 | East Bluff | 12:45",
+      "K721 | Raven Brook | 14:10",
+      "K174 | Spring Mill | 10:05",
+      "K120 | Yellow Barn | 10:30",
+      "K250 | Poppy Fields | 13:35",
+      "K005 | Farm House | 08:50",
+      "K707 | Bridge Grove | 15:25",
+      "K520 | Stone Creek | 14:35",
+      "K381 | Clear Pond | 08:05",
+      "K339 | Hazel Ridge | 11:50",
+      "K016 | Pear Valley | 16:15",
+      "K488 | River Mills | 16:55",
+      "K006 | Wildwood Park | 13:20"
+    ],
+    "followup": [
+      "K520 | Stone Creek | 15:05"
+    ]
+  }
+}

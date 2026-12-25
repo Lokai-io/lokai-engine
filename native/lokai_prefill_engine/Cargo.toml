@@ -1,0 +1,19 @@
+[package]
+name = "lokai_prefill_engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+description = "Model-neutral prompt-wide prefill scheduling and receipts for Lokai runtimes"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+action-progress = ["dep:lokai_tokenizer"]
+
+[dependencies]
+lokai_tokenizer = { path = "../lokai_tokenizer", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
