@@ -22,6 +22,13 @@ the **Tensor Shard Engine (TSE)** names the experimental Phase-C sparsity path.
 See the [system glossary](GLOSSARY.md) and
 [public papers and evidence](https://github.com/Lokai-io/lokai.io/blob/main/papers/README.md).
 
+The generic [Python integration](native/lokai_runtime_python/Cargo.toml) is
+included too. It passes complete work requests into the Rust session host and
+returns output, progress and trace references. It contains no private ASR map
+builder or deployment keys. Developers can build it with Maturin and the
+crate's locked dependencies; normal app users receive a compiled integration.
+Building this library does not install a model or approve a runtime route.
+
 | I want to... | Start here |
 | --- | --- |
 | Get my first result | Run the two CPU commands below. The first tests the backend. The second measures a calculation. |

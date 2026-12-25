@@ -74,9 +74,9 @@
       "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
     },
     {
-      "bytes": 12123,
+      "bytes": 12582,
       "path": "README.md",
-      "sha256": "ff979305fb22281983215374e8cbb9b0a843a596fc9d6e061c84dfa968bc4e4b"
+      "sha256": "786b8b4578162bf3574048161f08e1c3d383738596a93cdee6022a72a9ab7b8c"
     },
     {
       "bytes": 22208,
@@ -3239,6 +3239,21 @@
       "sha256": "8f7169cfb957850380dc0d83700510ba9e592123fd974603c6cce743ff5805d5"
     },
     {
+      "bytes": 13665,
+      "path": "native/lokai_runtime_python/Cargo.lock",
+      "sha256": "8945bcb35ea633ca1fcfc6807a157bfe6b74630e451ca64ec58cb56ac82dc67c"
+    },
+    {
+      "bytes": 568,
+      "path": "native/lokai_runtime_python/Cargo.toml",
+      "sha256": "140377fe8fb08113af7e691f5faf8a4cc20a3bd4b8e60dc4d19e494aea29b19d"
+    },
+    {
+      "bytes": 18194,
+      "path": "native/lokai_runtime_python/src/lib.rs",
+      "sha256": "04d13f0923d0511d429a898fcfff3240f7e35f978742fc2fdab192c5a0acf956"
+    },
+    {
       "bytes": 4939,
       "path": "native/lokai_tokenizer/Cargo.lock",
       "sha256": "413714fc1f8cc89ecb4f29ebb7e8ccc96378d699d5ca6524ede7d518705968db"
@@ -3286,6 +3301,11 @@
     "THIRD_PARTY_NOTICES.txt"
   ],
   "qualification_inherited": false,
+  "reviewed_source_additions": {
+    "native/lokai_runtime_python/Cargo.lock": "8945bcb35ea633ca1fcfc6807a157bfe6b74630e451ca64ec58cb56ac82dc67c",
+    "native/lokai_runtime_python/Cargo.toml": "3b1c686fea739c5c3571282ac89bde1ab0c8b4008af4642db6bfabcd73eb22b4",
+    "native/lokai_runtime_python/src/lib.rs": "04d13f0923d0511d429a898fcfff3240f7e35f978742fc2fdab192c5a0acf956"
+  },
   "runtime_binaries_included": false,
   "runtime_source_included": true,
   "schema": "lokai.engine-source.v1",

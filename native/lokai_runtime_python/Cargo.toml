@@ -1,0 +1,18 @@
+[package]
+name = "lokai_runtime_python"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Thin Python ingress for the protected modular Lokai runtime host"
+
+[lib]
+name = "lokai_runtime_spine"
+crate-type = ["cdylib"]
+
+[dependencies]
+lokai_runtime_abi = { path = "../lokai_runtime_abi" }
+lokai_runtime_host = { path = "../lokai_runtime_host" }
+lokai_runtime_loader = { path = "../lokai_runtime_loader" }
+lokai_tokenizer = { path = "../lokai_tokenizer" }
+pyo3 = { version = "0.21", features = ["extension-module", "abi3-py38"] }
+serde_json = "1.0"
