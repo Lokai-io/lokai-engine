@@ -1,5 +1,11 @@
 # Lokai Engine and Runtime
 
+**Want to use Lokai rather than build the engine?**
+[Get the complete app](https://lokai.io/#download), then choose a model in its
+**Models** screen. No Git, Cargo, development Python, or Hugging Face account is
+needed for that path. [Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
+and [model/import guide](MODELS.md).
+
 Build and extend local inference on the hardware you have. Start with a CPU
 and no weights. Then try a real conversation with your own compatible model,
 write a provider in C, or change how a backend runs a prompt.

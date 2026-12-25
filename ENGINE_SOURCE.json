@@ -59,14 +59,19 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
+      "bytes": 2938,
+      "path": "MODELS.md",
+      "sha256": "f5fb18c0745da1212664885bdfdc0f8f7cc9f9d0a5c287573f67d51440e75b97"
+    },
+    {
       "bytes": 467,
       "path": "NOTICE",
       "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
     },
     {
-      "bytes": 11411,
+      "bytes": 11757,
       "path": "README.md",
-      "sha256": "fc2c10f0a09f127007511549e0ef721a0e89e5597110e80541f176a0efdd5401"
+      "sha256": "21cfd24d2e52ab8768dbf2b733add6bca5b9448eb3e18559edadeb693a3ebf6a"
     },
     {
       "bytes": 22208,

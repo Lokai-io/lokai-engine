@@ -1,0 +1,56 @@
+# Models In Lokai
+
+## Use The App
+
+Get the complete Lokai app from [lokai.io](https://lokai.io/#download). Open
+**Models**, choose a model that fits your device, and let Lokai download and
+verify it. You do not need to clone this repository, compile an engine, visit
+Hugging Face, or create a cloud account for a public model download.
+
+The app brings together chat, projects and tools, local knowledge, browser
+work, Learning Lab workflows, and work across your own connected machines.
+Use the download page for the packages actually published for each platform.
+Native libraries must match the operating system and backend; a Windows DLL
+does not become a Linux or Android library by copying it.
+
+## Find The Weights
+
+The [Lokai MLF model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
+provides direct download links, model cards, sizes, source revisions, precision
+details and manifests. Use that route for offline distribution, inspection,
+or engine development. Normal app users can stay inside Lokai.
+
+Source-precision MLF preserves the upstream tensor payloads. Mixed-precision
+versions derive a different representation and record their source and recipe.
+An upstream compressed representation imported into MLF is labeled as such;
+it is not presented as a new Lokai quantization of the original checkpoint.
+
+Model files, compiled execution support and a measured hardware result are
+different things. The library distinguishes an installable pack from an
+engineering artifact. Check the exact model version and device when comparing
+[measured throughput and context](https://lokai.io/performance.html).
+
+## Bring Or Extend A Model
+
+Lokai's import tools accept Safetensors, GGUF and existing MLF packs. The model
+workshop connects those tools to a reviewable chat request. Describe the model
+or provide the files and explain what you want it to do; you do not need to
+know the engine's internal paths. Current import and compression instructions
+are in the [model library guide](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/blob/main/docs/MODEL_IMPORT_AND_COMPRESSION.md).
+
+Importing weights does not implement a missing architecture or kernel. To add
+one, reuse the [shared engine boundaries](EXTENDING.md), implement only the
+model-specific operations, and test useful output, cold and reused context,
+restart, and sustained throughput. Preserve vision or other sensitive tensors
+where needed and compare a compressed candidate with its source.
+
+You can extend your own hardware or workflow support and keep it private, or
+[contribute a change](CONTRIBUTING.md). The engine's Apache-2.0 license applies
+to its code; model weights retain their upstream terms.
+
+## Follow The Project
+
+- [GitHub organization](https://github.com/Lokai-io)
+- [Website and complete app downloads](https://lokai.io/)
+- [X](https://x.com/lokaisovereign)
+- [Video demonstrations](https://www.youtube.com/@lokaisovereign)
