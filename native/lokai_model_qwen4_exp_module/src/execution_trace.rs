@@ -205,7 +205,10 @@ impl TensorTouchCapture {
 mod tests {
     use super::*;
     use std::path::PathBuf;
+    use std::sync::atomic::{AtomicU64, Ordering};
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    static NEXT_PACK: AtomicU64 = AtomicU64::new(0);
 
     struct Pack { root: PathBuf, map: Value }
     impl Drop for Pack {
@@ -215,7 +218,8 @@ mod tests {
     impl Pack {
         fn new() -> Self {
             let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
-            let root = std::env::temp_dir().join(format!("qwen4_touch_{}_{nonce}", std::process::id()));
+            let sequence = NEXT_PACK.fetch_add(1, Ordering::Relaxed);
+            let root = std::env::temp_dir().join(format!("qwen4_touch_{}_{nonce}_{sequence}", std::process::id()));
             std::fs::create_dir(&root).unwrap();
             let names = ["token_embd.weight", "output.weight", "output_hc_norm.weight",
                 "blk.0.ffn_gate_exps.weight", "blk.0.indexer.q_proj.weight",

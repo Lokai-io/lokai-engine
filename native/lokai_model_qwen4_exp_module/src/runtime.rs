@@ -1824,6 +1824,22 @@ fn next_work_unit_ordinal(completed_work_units: u64) -> u64 {
     completed_work_units.saturating_add(1)
 }
 
+fn completion_retains_work_state(termination: &str) -> bool {
+    matches!(termination, "accepted_stop_token" | "max_decode_steps" | "fixed_decode_steps")
+}
+
+fn mark_discarded_work_receipt(receipt: &mut Value) {
+    receipt["committed"] = json!(false);
+    receipt["cross_request_kv_continuation"] = json!(false);
+    receipt["context"]["tokens_seen"] = json!(0);
+    if let Some(session) = receipt.get_mut("conversation_session").filter(|value| value.is_object()) {
+        session["status"] = json!("discarded_for_warden_repair");
+        session["stored_for_next_turn"] = json!(false);
+        session["cache_rows"] = json!(0);
+        session["next_append_pending_rows"] = json!(0);
+    }
+}
+
 fn release_prompt_workspaces_before_decode_enabled() -> bool {
     matches!(
         std::env::var("LOKAI_QWEN4EXP_RELEASE_PROMPT_WORKSPACES_BEFORE_DECODE_CANARY"),
@@ -1843,6 +1859,11 @@ fn rearm_independent_work_state(state: &mut RuntimeSession) -> Result<(), i32> {
     if state.completed_work_units == 0 {
         return Ok(());
     }
+    reset_work_state(state)
+}
+
+#[cfg(target_os = "linux")]
+fn reset_work_state(state: &mut RuntimeSession) -> Result<(), i32> {
     state.bridge.rearm_independent_work().map_err(|error| {
         diagnostic("independent_work_rearm_failed", error);
         LOKAI_RUNTIME_STATUS_EXECUTION_FAILED
@@ -3321,6 +3342,29 @@ fn execute_work(
             "byte_count": 0, "transport": "none"});
         None
     };
+    let executed_cache_rows = state.sequence.tokens_seen;
+    let retain_work_state = completion_retains_work_state(&completion_state.terminated_by);
+    let discard_wall_us = if retain_work_state {
+        state.lifecycle.commit(
+            &transition,
+            executed_cache_rows as u64,
+            *generated.last().ok_or(LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?,
+        ).map_err(|error| {
+            diagnostic("work_session_commit_failed", error);
+            LOKAI_RUNTIME_STATUS_EXECUTION_FAILED
+        })?;
+        state.sampler = sampler;
+        state.completion_channel = completion_state.channel(&contract);
+        receipt_value["committed"] = json!(true);
+        0
+    } else {
+        let discard_started = Instant::now();
+        // Reset even on the first work unit; its rejected rows are already live.
+        // execute_session keeps the owner poisoned if any device reset fails.
+        reset_work_state(state)?;
+        mark_discarded_work_receipt(&mut receipt_value);
+        elapsed_us(discard_started)
+    };
     receipt_value["native_device_token_state"] = json!({
         "schema_version": "lokai.qwen4exp.native_device_token_state.v1",
         "owner": "native_model_session",
@@ -3328,10 +3372,13 @@ fn execute_work(
         "cuda_state_owner": "Qwen4ExpCudaPackedHostBridge",
         "feedback_owner": "Qwen35SessionLifecycle",
         "cache_rows_before": transition.cache_rows_before,
-        "cache_rows_after": state.sequence.tokens_seen,
+        "cache_rows_after": executed_cache_rows,
+        "retained_rows": state.sequence.tokens_seen,
+        "model_owner_reset": !retain_work_state,
+        "discard_wall_us": discard_wall_us,
         "rearmed": rearmed,
         "pending_token_injected": transition.pending_token.is_some(),
-        "next_append_pending_rows": 1,
+        "next_append_pending_rows": usize::from(state.lifecycle.pending_token().is_some()),
         "terminal_prediction_has_kv_row": false,
         "token_selection": "native_host",
         "python_token_loop": false,
@@ -3345,7 +3392,6 @@ fn execute_work(
     let receipt =
         serde_json::to_vec(&receipt_value).map_err(|_| LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?;
     let receipt_sha256 = Sha256::digest(&receipt).into();
-    state.sampler = sampler;
     let mut buffers = ExecutionBuffers {
         output_token_ids: generated,
         receipt,
@@ -3392,15 +3438,6 @@ fn execute_work(
             reserved: [0; 4],
         });
     }
-    state.lifecycle.commit(
-        &transition,
-        state.sequence.tokens_seen as u64,
-        *buffers.output_token_ids.last().ok_or(LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?,
-    ).map_err(|error| {
-        diagnostic("work_session_commit_failed", error);
-        LOKAI_RUNTIME_STATUS_EXECUTION_FAILED
-    })?;
-    state.completion_channel = completion_state.channel(&contract);
     Ok(buffers)
 }
 
@@ -3710,6 +3747,51 @@ mod tests {
             work["phase_a_work_authority"]["capability_route_receipt_sha256"] = Value::Null;
             assert!(validate(&work).is_err());
         }
+    }
+
+    #[test]
+    fn only_accepted_or_bounded_completions_retain_native_work_state() {
+        for termination in ["accepted_stop_token", "max_decode_steps", "fixed_decode_steps"] {
+            assert!(completion_retains_work_state(termination), "{termination}");
+        }
+        for termination in [
+            "invalid_completion_control_token", "repeat_token_run", "repeat_bigram_run",
+            "approximate_periodic_repeat", "recurrent_span_repeat", "invalid_history_regression",
+            "invalid_history_divergence", "running", "unknown", "",
+        ] {
+            assert!(!completion_retains_work_state(termination), "{termination}");
+        }
+    }
+
+    #[test]
+    fn rejected_work_receipt_preserves_execution_but_retires_conversation() {
+        let mut receipt = json!({
+            "committed": true, "cross_request_kv_continuation": true,
+            "cache_rows_before": 20, "cache_rows_after": 30,
+            "generated_token_count": 5, "context": {"tokens_seen": 30, "capacity_rows": 4096},
+            "conversation_session": {"status": "retained_exact_native_state",
+                "stored_for_next_turn": true, "cache_rows": 30, "next_append_pending_rows": 1},
+        });
+        mark_discarded_work_receipt(&mut receipt);
+        assert_eq!(receipt["committed"], false);
+        assert_eq!(receipt["cross_request_kv_continuation"], false);
+        assert_eq!(receipt["cache_rows_before"], 20);
+        assert_eq!(receipt["cache_rows_after"], 30);
+        assert_eq!(receipt["generated_token_count"], 5);
+        assert_eq!(receipt["context"]["tokens_seen"], 0);
+        assert_eq!(receipt["context"]["capacity_rows"], 4096);
+        assert_eq!(receipt["conversation_session"]["status"], "discarded_for_warden_repair");
+        assert_eq!(receipt["conversation_session"]["stored_for_next_turn"], false);
+        assert_eq!(receipt["conversation_session"]["cache_rows"], 0);
+        assert_eq!(receipt["conversation_session"]["next_append_pending_rows"], 0);
+    }
+
+    #[test]
+    fn rejected_stateless_receipt_does_not_invent_a_conversation() {
+        let mut receipt = json!({"conversation_session": null, "context": {"tokens_seen": 4}});
+        mark_discarded_work_receipt(&mut receipt);
+        assert!(receipt["conversation_session"].is_null());
+        assert_eq!(receipt["context"]["tokens_seen"], 0);
     }
 
     #[test]
