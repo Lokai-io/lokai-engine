@@ -2684,6 +2684,11 @@
       "sha256": "600ed39b2a1582ddd7bd6e75b61c8ca915e84d26775992f7d05bd757a3492b34"
     },
     {
+      "bytes": 17779,
+      "path": "native/lokai_model_qwen4_exp_module/src/execution_trace.rs",
+      "sha256": "909c66c371fd8978eaa10f62e7f0562b40413574951b134e5eb24faef51e0d07"
+    },
+    {
       "bytes": 4320,
       "path": "native/lokai_model_qwen4_exp_module/src/image_work.rs",
       "sha256": "1fc6c122f613f5bc767c5af1271137987728f8f5aee72a05798702436dd808bd"
@@ -2699,9 +2704,9 @@
       "sha256": "093693686ef249a81a19987a6ab6205099be55e8ffee54ea9934325a904ebefb"
     },
     {
-      "bytes": 218538,
+      "bytes": 223292,
       "path": "native/lokai_model_qwen4_exp_module/src/runtime.rs",
-      "sha256": "020298243862048ba965a1550f4ef7730f4c94841ae2e357a039d59d8643ccbb"
+      "sha256": "3299713e182b667cb57c652b85a8a2ba0ca0f6651ebd278f45e1f0822126aeb8"
     },
     {
       "bytes": 7302,

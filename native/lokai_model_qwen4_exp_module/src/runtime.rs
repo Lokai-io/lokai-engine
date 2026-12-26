@@ -27,6 +27,9 @@ mod image_work;
 #[path = "action_progress.rs"]
 mod action_progress;
 #[cfg(any(target_os = "linux", test))]
+#[path = "execution_trace.rs"]
+mod execution_trace;
+#[cfg(any(target_os = "linux", test))]
 #[path = "routing_evidence.rs"]
 mod routing_evidence;
 #[cfg(target_os = "linux")]
@@ -160,6 +163,8 @@ const MODULE_MANIFEST: &[u8] = br#"{
     "retained_session_canary": true,
     "same_response_warden_channel": true,
     "native_token_feedback": true,
+    "native_device_token_state": true,
+    "tensor_touch_trace": true,
     "native_warden_token_control": true,
     "numeric_literal_repetition": true,
     "exact_lifecycle_receipts": true,
@@ -171,6 +176,19 @@ const MODULE_MANIFEST: &[u8] = br#"{
     "maximum_context_rows": 1048576,
     "maximum_topk_trace_width": 256,
     "mission_completion_hard_cap": false
+  },
+  "trace": {
+    "tensor_touch": {
+      "schema": "lokai.tensor_touch_trace.v1",
+      "transport": "abi_result_binary_extension",
+      "capture": "explicit_request_only",
+      "signal_class": "stable_source_identity_and_execution_touch",
+      "compute_counter_semantics": "logical_token_role_uses_not_kernel_launches",
+      "expert_scope": "packed_tensor_reference_not_all_experts_or_all_bytes",
+      "zero_compute_means_untouched": false,
+      "activation_salience": false,
+      "safe_drop_evidence": false
+    }
   },
   "execution_assurance": {
     "classification": "private_fail_closed_candidate",
@@ -433,6 +451,8 @@ struct ExecutionBuffers {
     expert_routing_trace: Vec<u8>,
     expert_routing_trace_sha256: [u8; 32],
     expert_routing_record_count: u64,
+    #[cfg(target_os = "linux")]
+    tensor_touch: Option<execution_trace::TensorTouchCapture>,
     traces: Vec<LokaiExecutionTraceV1>,
     generated_token_ids_sha256: [u8; 32],
     receipt_sha256: [u8; 32],
@@ -453,6 +473,8 @@ struct RuntimeSession {
     model_id: String,
     #[cfg(target_os = "linux")]
     source: Qwen4ExpMlfSource,
+    #[cfg(target_os = "linux")]
+    tensor_touch_plan: Option<execution_trace::TensorTouchPlan>,
     #[cfg(target_os = "linux")]
     executor: Qwen4ExpExecutor,
     #[cfg(target_os = "linux")]
@@ -983,6 +1005,7 @@ unsafe extern "C" fn create_session(
         let session = Box::new(RuntimeSession {
             model_id: payload.model_id.clone(),
             source,
+            tensor_touch_plan: None,
             executor,
             sequence,
             bridge,
@@ -2284,6 +2307,21 @@ fn execute_work(
     };
     let allow_adaptive = request.execution_flags & LOKAI_EXECUTION_FLAG_ALLOW_ADAPTIVE_STEPS != 0;
     let capture_topk = request.execution_flags & LOKAI_EXECUTION_FLAG_CAPTURE_TOPK_TRACE != 0;
+    let capture_tensor_touch = request.execution_flags & LOKAI_EXECUTION_FLAG_CAPTURE_TENSOR_TOUCH_TRACE != 0;
+    if capture_tensor_touch && state.tensor_touch_plan.is_none() {
+        let admission = state.source.admission_receipt();
+        state.tensor_touch_plan = Some(execution_trace::TensorTouchPlan::open(
+            &state.payload.pack_root,
+            decode_sha256(&admission.authoring_receipt_sha256)?,
+            decode_sha256(&admission.source_identity_sha256)?,
+            decode_sha256(&admission.tensor_map_sha256)?,
+            admission.tensor_count,
+            state.executor.topology().layer_kinds.len(),
+        ).map_err(|error| {
+            diagnostic("tensor_touch_plan_failed", error);
+            LOKAI_RUNTIME_STATUS_EXECUTION_FAILED
+        })?);
+    }
     let maximum_steps = if allow_adaptive {
         request.maximum_steps
     } else {
@@ -3267,6 +3305,43 @@ fn execute_work(
             "per_work_phase_a_authority_reseal": true,
         });
     }
+    let tensor_touch = if capture_tensor_touch {
+        let mut capture = state.tensor_touch_plan.as_ref().ok_or(LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?
+            .capture(input_token_ids.len(), generated.len(), transition.cache_rows_before as usize,
+                state.sequence.tokens_seen)
+            .map_err(|error| {
+                diagnostic("tensor_touch_capture_failed", error);
+                LOKAI_RUNTIME_STATUS_EXECUTION_FAILED
+            })?;
+        capture.emit();
+        receipt_value["tensor_touch_trace"] = capture.receipt();
+        Some(capture)
+    } else {
+        receipt_value["tensor_touch_trace"] = json!({"captured": false, "record_count": 0,
+            "byte_count": 0, "transport": "none"});
+        None
+    };
+    receipt_value["native_device_token_state"] = json!({
+        "schema_version": "lokai.qwen4exp.native_device_token_state.v1",
+        "owner": "native_model_session",
+        "sequence_state_owner": "Qwen4ExpSequenceState",
+        "cuda_state_owner": "Qwen4ExpCudaPackedHostBridge",
+        "feedback_owner": "Qwen35SessionLifecycle",
+        "cache_rows_before": transition.cache_rows_before,
+        "cache_rows_after": state.sequence.tokens_seen,
+        "rearmed": rearmed,
+        "pending_token_injected": transition.pending_token.is_some(),
+        "next_append_pending_rows": 1,
+        "terminal_prediction_has_kv_row": false,
+        "token_selection": "native_host",
+        "python_token_loop": false,
+        "linear_device_state_enabled": bridge_after_decode.cuda_linear_attention_device_state_enabled,
+        "linear_device_state_resident_bytes": bridge_after_decode.cuda_linear_attention_device_state_resident_bytes,
+        "linear_device_state_initializations": bridge_after_decode.cuda_linear_attention_device_state_initializations,
+        "linear_device_state_reuses": bridge_after_decode.cuda_linear_attention_device_state_reuses,
+        "device_counter_scope": "native_owner_lifetime",
+        "sparse_indexed_cache_rows_after": bridge_after_decode.cuda_sparse_indexed_last_cache_rows_after,
+    });
     let receipt =
         serde_json::to_vec(&receipt_value).map_err(|_| LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?;
     let receipt_sha256 = Sha256::digest(&receipt).into();
@@ -3279,6 +3354,7 @@ fn execute_work(
         expert_routing_trace,
         expert_routing_trace_sha256,
         expert_routing_record_count,
+        tensor_touch,
         traces: Vec::new(),
         generated_token_ids_sha256,
         receipt_sha256,
@@ -3296,6 +3372,9 @@ fn execute_work(
             payload_sha256: buffers.topk_trace_sha256,
             reserved: [0; 4],
         });
+    }
+    if let Some(capture) = &buffers.tensor_touch {
+        buffers.traces.push(capture.descriptor());
     }
     if expert_routing_descriptor_admitted(
         &buffers.expert_routing_trace,
@@ -3354,7 +3433,6 @@ unsafe extern "C" fn execute_session(
         || request.maximum_steps < request.requested_steps
         || request.execution_flags & LOKAI_EXECUTION_FLAG_REQUIRE_NATIVE_WARDEN == 0
         || (expects_image && !cfg!(all(feature = "vision-rows", target_os = "linux")))
-        || request.execution_flags & LOKAI_EXECUTION_FLAG_CAPTURE_TENSOR_TOUCH_TRACE != 0
         || (capture_topk && !(1..=MAXIMUM_TOPK_TRACE_WIDTH).contains(&request.topk_trace_width))
         || (!capture_topk && request.topk_trace_width != 0)
     {
@@ -3494,6 +3572,9 @@ unsafe extern "C" fn destroy_session(session: LokaiSessionHandleV1) {
     if !session.is_null() {
         unsafe { drop(Box::from_raw(session.cast::<RuntimeSession>())) };
     }
+    if lokai_runtime_core::execution_trace_file_path_raw().is_some() {
+        let _ = lokai_runtime_core::flush_execution_trace_file_sink();
+    }
 }
 
 #[no_mangle]
@@ -3567,9 +3648,11 @@ static mut RUNTIME_MODULE: LokaiRuntimeModuleV1 = LokaiRuntimeModuleV1 {
         | LOKAI_MODULE_TRUST_REQUIRES_SANDBOX
         | LOKAI_MODULE_CAP_NATIVE_WARDEN_TOKEN_CONTROL
         | LOKAI_MODULE_CAP_TOPK_TRACE
+        | LOKAI_MODULE_CAP_TENSOR_TOUCH_TRACE
         | LOKAI_MODULE_CAP_MLF_SOURCE_OWNERSHIP
         | LOKAI_MODULE_CAP_EXACT_LIFECYCLE_RECEIPTS
         | LOKAI_MODULE_CAP_LIVE_REPAIR_CONTROL
+        | LOKAI_MODULE_CAP_NATIVE_DEVICE_TOKEN_STATE
         | if cfg!(all(feature = "vision-rows", target_os = "linux")) {
             LOKAI_MODULE_CAP_MULTIMODAL_WORK_UNIT
         } else { 0 },
@@ -3976,6 +4059,15 @@ mod tests {
             ROLLING_GROUPED_MOE_128_REVOCATION_EVIDENCE_SHA256
         );
         assert_eq!(value["ownership"]["reusable_sequential_owner"], true);
+        assert_eq!(value["ownership"]["native_device_token_state"], true);
+        assert_eq!(value["ownership"]["tensor_touch_trace"], true);
+        assert_eq!(value["trace"]["tensor_touch"]["safe_drop_evidence"], false);
+        assert_eq!(value["production_admission"], false);
+        let module = unsafe { &*std::ptr::addr_of!(RUNTIME_MODULE) };
+        assert_eq!(module.module_kind_flags & LOKAI_MODULE_FULL_GLASS_BOX_CAPABILITY_MASK,
+            LOKAI_MODULE_FULL_GLASS_BOX_CAPABILITY_MASK);
+        assert_ne!(module.module_kind_flags & LOKAI_MODULE_TRUST_REQUIRES_SANDBOX, 0);
+        assert_eq!(module.module_kind_flags & LOKAI_MODULE_TRUST_SIGNED_IN_PROCESS, 0);
         assert_eq!(value["ownership"]["independent_work_state_rearm"], true);
         assert_eq!(
             value["execution_assurance"]["single_work_unit_per_activated_owner"],
