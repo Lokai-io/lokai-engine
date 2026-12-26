@@ -3189,9 +3189,9 @@
       "sha256": "fb9a2dc1cbb63c2a83d3b7a33f721b5c3cf209a9fce9197e9f8839f668b62f22"
     },
     {
-      "bytes": 46501,
+      "bytes": 47203,
       "path": "native/lokai_runtime_host/src/lib.rs",
-      "sha256": "a1e3d5ef6123f5bfeb9f6c0e2071cb072109d6d9c6dd76b7f78c31b6cb68f38d"
+      "sha256": "064706b23910dc3fc1e2f83eead78dbabd6b5396c67bb829e5dcbcddcd4e98cf"
     },
     {
       "bytes": 19256,
