@@ -2529,9 +2529,9 @@
       "sha256": "b4762ed714bac30b09f6d47c691e1c63bea9a5f9cf697595c394c761dde9b811"
     },
     {
-      "bytes": 184215,
+      "bytes": 190547,
       "path": "native/lokai_model_qwen4_exp_core/src/executor.rs",
-      "sha256": "1fc53fbe00dc8404a720a7767c76206f74a365964e9464f9007f6b5f74f7a545"
+      "sha256": "fa1ee13cc754080cd2b3663a7d446350ece355910fe6554c7785c8dbd3137619"
     },
     {
       "bytes": 7142,
@@ -2699,14 +2699,19 @@
       "sha256": "fce0665d4e052f599b7e5eca0fa8f76f2587e11e5536c2cc62ff231d76142db2"
     },
     {
+      "bytes": 3369,
+      "path": "native/lokai_model_qwen4_exp_module/src/prompt_control.rs",
+      "sha256": "671565f725eaf2a18800403042567f7d689f53d87cff8abfbef4d1bcec5c7a6f"
+    },
+    {
       "bytes": 12778,
       "path": "native/lokai_model_qwen4_exp_module/src/routing_evidence.rs",
       "sha256": "093693686ef249a81a19987a6ab6205099be55e8ffee54ea9934325a904ebefb"
     },
     {
-      "bytes": 227289,
+      "bytes": 227940,
       "path": "native/lokai_model_qwen4_exp_module/src/runtime.rs",
-      "sha256": "4f67c6194c926cc3a06a041cfcde7e973d2251ecdb27d60e4ec44eaa41fc4878"
+      "sha256": "0815d4a9bd7da372769ac9aab572e6d25aa94480f48ccdbdac91e32ed6ed83cb"
     },
     {
       "bytes": 7302,

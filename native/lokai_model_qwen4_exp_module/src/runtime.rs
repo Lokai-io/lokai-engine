@@ -27,6 +27,9 @@ mod image_work;
 #[path = "action_progress.rs"]
 mod action_progress;
 #[cfg(any(target_os = "linux", test))]
+#[path = "prompt_control.rs"]
+mod prompt_control;
+#[cfg(any(target_os = "linux", test))]
 #[path = "execution_trace.rs"]
 mod execution_trace;
 #[cfg(any(target_os = "linux", test))]
@@ -2191,6 +2194,8 @@ fn execute_prompt(
     }
     let work_rows = slab_rows.unwrap_or(chunk_rows);
     let chunk_count = input_token_ids.len().div_ceil(work_rows);
+    let progress = std::env::var("LOKAI_ACTION_MODEL_PROGRESS_FILE")
+        .is_ok_and(|value| !value.trim().is_empty());
     let mut output = None;
     let mut all_routes = Vec::with_capacity(if evidence_pipeline.is_some() { 0 } else { route_capacity });
     for (chunk_index, token_chunk) in input_token_ids.chunks(work_rows).enumerate() {
@@ -2198,33 +2203,40 @@ fn execute_prompt(
             .checked_mul(work_rows)
             .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?;
         let final_chunk = chunk_index + 1 == chunk_count;
+        let control = prompt_control::PromptControl::new(&state.cancellation_epoch, progress,
+            token_chunk.len(), chunk_index, chunk_count);
         let result = if slab_rows.is_some() && (token_chunk.len() > chunk_rows
             || (layer_major_single_tile_enabled() && token_chunk.len() >= 2)) {
-            state.executor.execute_layer_major_prefill(&state.source, token_chunk, chunk_rows,
-                if final_chunk { top_k } else { 0 }, &mut state.sequence)
+            state.executor.execute_layer_major_prefill_controlled(&state.source, token_chunk, chunk_rows,
+                if final_chunk { top_k } else { 0 }, &mut state.sequence, Some(&control))
                 .map(|(output, routes)| (final_chunk.then_some(output), routes))
         } else if final_chunk {
             state
                 .executor
-                .execute_chunk_topk_with_routing_trace(
+                .execute_chunk_topk_with_routing_trace_controlled(
                     &state.source,
                     token_chunk,
                     1,
                     top_k,
                     &mut state.sequence,
+                    Some(&control),
                 )
                 .map(|(output, routes)| (Some(output), routes))
         } else {
             state
                 .executor
-                .execute_chunk_body_with_routing_trace(
+                .execute_chunk_body_with_routing_trace_controlled(
                     &state.source,
                     token_chunk,
                     &mut state.sequence,
+                    Some(&control),
                 )
                 .map(|routes| (None, routes))
         };
         let (next_output, mut routes) = result.map_err(|error| {
+            if matches!(error, lokai_model_qwen4_exp_core::executor::ExecutorError::Cancelled) {
+                return LOKAI_RUNTIME_STATUS_CANCELLED;
+            }
             diagnostic(
                 "prompt_chunk_execute_failed",
                 format!(

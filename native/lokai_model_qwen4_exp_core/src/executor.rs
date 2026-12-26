@@ -917,6 +917,7 @@ fn interleave_prompt_routes(
 
 #[derive(Debug)]
 pub enum ExecutorError {
+    Cancelled,
     InvalidTopology(&'static str),
     InvalidState(&'static str),
     LengthMismatch {
@@ -931,6 +932,7 @@ pub enum ExecutorError {
 impl fmt::Display for ExecutorError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::Cancelled => write!(formatter, "Qwen4Exp execution cancelled"),
             Self::InvalidTopology(detail) => {
                 write!(formatter, "invalid Qwen4Exp topology: {detail}")
             }
@@ -959,6 +961,11 @@ impl From<PleError> for ExecutorError {
     fn from(value: PleError) -> Self {
         Self::Core(value)
     }
+}
+
+/// Optional native prompt boundaries. The ordinary decode path has no control.
+pub trait PromptExecutionControl {
+    fn checkpoint(&self, completed_layers: usize, total_layers: usize) -> Result<(), ExecutorError>;
 }
 
 #[derive(Debug, Clone)]
@@ -1130,6 +1137,13 @@ impl Qwen4ExpExecutor {
         top_k: usize,
         state: &mut Qwen4ExpSequenceState,
     ) -> Result<(Qwen4ExpChunkOutput, Vec<Qwen4ExpRoutingTraceRecord>), ExecutorError> {
+        self.execute_chunk_topk_with_routing_trace_controlled(source, token_ids, logits_to_keep, top_k, state, None)
+    }
+
+    pub fn execute_chunk_topk_with_routing_trace_controlled<S: Qwen4ExpRuntimeSource>(
+        &self, source: &S, token_ids: &[u32], logits_to_keep: usize, top_k: usize,
+        state: &mut Qwen4ExpSequenceState, control: Option<&dyn PromptExecutionControl>,
+    ) -> Result<(Qwen4ExpChunkOutput, Vec<Qwen4ExpRoutingTraceRecord>), ExecutorError> {
         if !state.valid {
             return Err(ExecutorError::InvalidState(
                 "state was invalidated by an earlier failure",
@@ -1141,7 +1155,7 @@ impl Qwen4ExpExecutor {
         }
         let mut routing_trace =
             Vec::with_capacity(token_ids.len() * self.topology.layer_kinds.len());
-        let result = self.execute_chunk_inner(
+        let result = self.execute_chunk_window_inner(
             source,
             token_ids,
             logits_to_keep,
@@ -1152,6 +1166,8 @@ impl Qwen4ExpExecutor {
             None,
             None,
             None,
+            None,
+            control,
         );
         match result {
             Ok(output) => {
@@ -1175,6 +1191,13 @@ impl Qwen4ExpExecutor {
         token_ids: &[u32],
         state: &mut Qwen4ExpSequenceState,
     ) -> Result<Vec<Qwen4ExpRoutingTraceRecord>, ExecutorError> {
+        self.execute_chunk_body_with_routing_trace_controlled(source, token_ids, state, None)
+    }
+
+    pub fn execute_chunk_body_with_routing_trace_controlled<S: Qwen4ExpRuntimeSource>(
+        &self, source: &S, token_ids: &[u32], state: &mut Qwen4ExpSequenceState,
+        control: Option<&dyn PromptExecutionControl>,
+    ) -> Result<Vec<Qwen4ExpRoutingTraceRecord>, ExecutorError> {
         if !state.valid {
             return Err(ExecutorError::InvalidState(
                 "state was invalidated by an earlier failure",
@@ -1186,7 +1209,7 @@ impl Qwen4ExpExecutor {
         }
         let mut routing_trace =
             Vec::with_capacity(token_ids.len() * self.topology.layer_kinds.len());
-        let result = self.execute_chunk_inner(
+        let result = self.execute_chunk_window_inner(
             source,
             token_ids,
             1,
@@ -1197,6 +1220,8 @@ impl Qwen4ExpExecutor {
             None,
             None,
             None,
+            None,
+            control,
         );
         match result {
             Ok(output)
@@ -1637,11 +1662,19 @@ impl Qwen4ExpExecutor {
         &self, source: &S, token_ids: &[u32], tile_rows: usize, top_k: usize,
         state: &mut Qwen4ExpSequenceState,
     ) -> Result<(Qwen4ExpChunkOutput, Vec<Qwen4ExpRoutingTraceRecord>), ExecutorError> {
+        self.execute_layer_major_prefill_controlled(source, token_ids, tile_rows, top_k, state, None)
+    }
+
+    pub fn execute_layer_major_prefill_controlled<S: Qwen4ExpRuntimeSource>(
+        &self, source: &S, token_ids: &[u32], tile_rows: usize, top_k: usize,
+        state: &mut Qwen4ExpSequenceState, control: Option<&dyn PromptExecutionControl>,
+    ) -> Result<(Qwen4ExpChunkOutput, Vec<Qwen4ExpRoutingTraceRecord>), ExecutorError> {
         if !state.valid || state.topology != self.topology
             || state.layers.len() != self.topology.layer_kinds.len()
             || token_ids.is_empty() || tile_rows == 0
         { return Err(ExecutorError::InvalidState("invalid layer-major prompt input")); }
         let result = (|| {
+            if let Some(control) = control { control.checkpoint(0, self.topology.layer_kinds.len())?; }
             let provider = self.packed_linear.as_ref();
             let count = token_ids.len();
             let width = checked_mul(self.topology.hidden_size, self.topology.hc_count, "prompt slab width")?;
@@ -1666,6 +1699,7 @@ impl Qwen4ExpExecutor {
                 std::env::var("LOKAI_QWEN4EXP_PROMPT_LAYER_HOST_TIMING").as_deref(), Ok("1" | "true" | "on"));
             let mut layer_routes = Vec::with_capacity(self.topology.layer_kinds.len());
             for layer in 0..self.topology.layer_kinds.len() {
+                if let Some(control) = control { control.checkpoint(layer, self.topology.layer_kinds.len())?; }
                 let mut routes = Vec::new();
                 let runtime_layer = self.topology.runtime_layer_index(layer)?;
                 provider.begin_prompt_layer_tiles(runtime_layer,
@@ -1679,6 +1713,7 @@ impl Qwen4ExpExecutor {
                     })?;
                 let mut layer_guard = PromptLayerTilesGuard { provider, finished: false };
                 for range in prompt_layer_tile_ranges(count, tile_rows) {
+                    if let Some(control) = control { control.checkpoint(layer, self.topology.layer_kinds.len())?; }
                     let offset = range.start;
                     let ids = &token_ids[range];
                     state.tokens_seen = base + offset;
@@ -1717,7 +1752,7 @@ impl Qwen4ExpExecutor {
                     let output = self.execute_chunk_window_inner(source, ids, 1, Some(0), state,
                         Some(&mut tile_routes), None, None, None,
                         (layer > 0 && slab.is_none()).then(|| &host[offset * width..(offset + ids.len()) * width]),
-                        Some(&mut window))?;
+                        Some(&mut window), None)?;
                     let mut produced = window.output_device_state
                         .map(|id| PackedLinearLayerLeaseGuard::new(provider, id));
                     if let Some(destination) = slab.as_ref() {
@@ -1750,9 +1785,12 @@ impl Qwen4ExpExecutor {
             let mut window = LayerTileExecution { layer_index: None,
                 input_device_state: slab.as_ref().map(PackedLinearLayerLeaseGuard::id).transpose()?,
                 output_device_state: None, prompt_destination: None };
+            if let Some(control) = control {
+                control.checkpoint(self.topology.layer_kinds.len(), self.topology.layer_kinds.len())?;
+            }
             if let Some(slab) = slab.as_mut() { slab.disarm(); }
             let output = self.execute_chunk_window_inner(source, token_ids, 1, Some(top_k), state,
-                None, None, None, None, slab.is_none().then_some(host.as_slice()), Some(&mut window))?;
+                None, None, None, None, slab.is_none().then_some(host.as_slice()), Some(&mut window), None)?;
             let routes = interleave_prompt_routes(layer_routes, count)?;
             Ok((output, routes))
         })();
@@ -1774,7 +1812,7 @@ impl Qwen4ExpExecutor {
     ) -> Result<Qwen4ExpChunkOutput, ExecutorError> {
         self.execute_chunk_window_inner(source, token_ids, logits_to_keep, terminal_top_k,
             state, routing_trace, observer, pre_terminal_hyper, pre_terminal_hyper_device_state,
-            initial_hyper_states, None)
+            initial_hyper_states, None, None)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1791,10 +1829,12 @@ impl Qwen4ExpExecutor {
         mut pre_terminal_hyper_device_state: Option<&mut Option<u64>>,
         initial_hyper_states: Option<&[f32]>,
         mut layer_tile: Option<&mut LayerTileExecution>,
+        control: Option<&dyn PromptExecutionControl>,
     ) -> Result<Qwen4ExpChunkOutput, ExecutorError> {
         if token_ids.is_empty() {
             return Err(ExecutorError::InvalidState("empty token chunk"));
         }
+        if let Some(control) = control { control.checkpoint(0, self.topology.layer_kinds.len())?; }
         let diagnostic_layer_fingerprint =
             std::env::var("LOKAI_QWEN4EXP_DIAGNOSTIC_LAYER_BOUNDARY_FINGERPRINT")
                 .ok()
@@ -1888,6 +1928,7 @@ impl Qwen4ExpExecutor {
             if layer_index < completed_layer_limit {
                 continue;
             }
+            if let Some(control) = control { control.checkpoint(layer_index, self.topology.layer_kinds.len())?; }
             // Host envelopes only: no device fence is introduced for diagnostics.
             let mut layer_timing = prompt_layer_timing.then(|| PromptLayerTiming {
                 layer: layer_index, rows: token_count, started: Instant::now(),
@@ -3744,6 +3785,80 @@ mod tests {
             assert_eq!(routes, expected_routes);
             assert_eq!(actual, expected);
         }
+    }
+
+    struct PromptProbe {
+        cancel_at: Option<usize>,
+        seen: std::cell::RefCell<Vec<usize>>,
+    }
+    impl PromptExecutionControl for PromptProbe {
+        fn checkpoint(&self, completed: usize, total: usize) -> Result<(), ExecutorError> {
+            assert!(completed <= total);
+            self.seen.borrow_mut().push(completed);
+            if self.cancel_at.is_some_and(|limit| completed >= limit) {
+                Err(ExecutorError::Cancelled)
+            } else { Ok(()) }
+        }
+    }
+
+    #[test]
+    fn native_prompt_control_preserves_hybrid_math_and_routing() {
+        for mode in 0..3 {
+            let topology = tiny_topology();
+            let executor = Qwen4ExpExecutor::new(topology.clone()).unwrap();
+            let source = TinySource::new();
+            let mut expected = Qwen4ExpSequenceState::new(topology).unwrap();
+            let mut actual = expected.clone();
+            let control = PromptProbe { cancel_at: None, seen: Default::default() };
+            for ids in [&[1, 2, 3][..], &[2, 1][..]] {
+                match mode {
+                    0 => {
+                        let plain = executor.execute_chunk_topk_with_routing_trace(&source, ids, 1, 2, &mut expected).unwrap();
+                        let observed = executor.execute_chunk_topk_with_routing_trace_controlled(
+                            &source, ids, 1, 2, &mut actual, Some(&control)).unwrap();
+                        assert_eq!(plain.0.terminal_topk, observed.0.terminal_topk);
+                        assert_eq!(plain.1, observed.1);
+                    }
+                    1 => {
+                        let plain = executor.execute_chunk_body_with_routing_trace(&source, ids, &mut expected).unwrap();
+                        let observed = executor.execute_chunk_body_with_routing_trace_controlled(
+                            &source, ids, &mut actual, Some(&control)).unwrap();
+                        assert_eq!(plain, observed);
+                    }
+                    _ => {
+                        let plain = executor.execute_layer_major_prefill(&source, ids, 2, 2, &mut expected).unwrap();
+                        let observed = executor.execute_layer_major_prefill_controlled(
+                            &source, ids, 2, 2, &mut actual, Some(&control)).unwrap();
+                        assert_eq!(plain.0.terminal_topk, observed.0.terminal_topk);
+                        assert_eq!(plain.1, observed.1);
+                    }
+                }
+                assert_eq!(actual, expected);
+            }
+            assert!(control.seen.borrow().contains(&1));
+        }
+    }
+
+    #[test]
+    fn native_prefill_cancel_invalidates_partial_state_and_denies_append() {
+        for mode in 0..3 { for cancel_at in [0, 1] {
+            let topology = tiny_topology();
+            let executor = Qwen4ExpExecutor::new(topology.clone()).unwrap();
+            let source = TinySource::new();
+            let mut state = Qwen4ExpSequenceState::new(topology).unwrap();
+            let control = PromptProbe { cancel_at: Some(cancel_at), seen: Default::default() };
+            let error = match mode {
+                0 => executor.execute_chunk_topk_with_routing_trace_controlled(
+                    &source, &[1, 2, 3], 1, 2, &mut state, Some(&control)).unwrap_err(),
+                1 => executor.execute_chunk_body_with_routing_trace_controlled(
+                    &source, &[1, 2, 3], &mut state, Some(&control)).unwrap_err(),
+                _ => executor.execute_layer_major_prefill_controlled(
+                    &source, &[1, 2, 3], 2, 2, &mut state, Some(&control)).unwrap_err(),
+            };
+            assert!(matches!(error, ExecutorError::Cancelled));
+            assert!(!state.valid);
+            assert!(executor.execute_chunk(&source, &[1], 1, &mut state).is_err());
+        }}
     }
 
     #[test]
