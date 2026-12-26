@@ -402,11 +402,11 @@ ReleasePin {
     route: [0xb1, 0x1b, 0x40, 0xeb, 0x59, 0x35, 0xba, 0x0a, 0x1a, 0x1b, 0x26, 0x87, 0x66, 0x6a, 0x16, 0xea, 0xc8, 0x20, 0x47, 0x85, 0x24, 0xb5, 0x0e, 0x0e, 0x9b, 0x58, 0x6a, 0x9a, 0xac, 0xb3, 0x77, 0x7f],
     locator: [0xe1, 0x54, 0x3f, 0xa1, 0xe4, 0x4b, 0x67, 0xcc, 0x15, 0x47, 0x72, 0x58, 0xa8, 0x55, 0x34, 0xed, 0x80, 0x33, 0x27, 0x4e, 0x22, 0xf2, 0x50, 0x07, 0x1a, 0x17, 0x92, 0x65, 0xd5, 0x9f, 0x95, 0x2f],
 },
-// Additional product scope reviewed in qwen4_product_review1707.
+// Additional product scope reviewed in qwen4_portable_product_review1714.
 ReleasePin {
-    contract: [0xba, 0xe3, 0x2c, 0xf8, 0x61, 0x90, 0xcd, 0x39, 0x39, 0x14, 0x29, 0x03, 0x4e, 0xae, 0xd9, 0x22, 0x70, 0x5c, 0xdc, 0xc4, 0x51, 0x0a, 0xb4, 0x35, 0x28, 0xef, 0x2c, 0x68, 0xa6, 0x4c, 0x82, 0xcf],
+    contract: [0xc7, 0xe1, 0x9a, 0x1e, 0x50, 0x23, 0x57, 0xae, 0xbf, 0x1b, 0x87, 0x5f, 0x0d, 0x93, 0xb3, 0x8b, 0x36, 0x1d, 0xe6, 0x34, 0x27, 0xaa, 0x13, 0x0a, 0x33, 0x0a, 0xa4, 0xe8, 0xcd, 0xe0, 0x8d, 0xae],
     route: [0xc1, 0x52, 0x7c, 0x88, 0xb7, 0x84, 0x64, 0xb2, 0x3b, 0x7e, 0x34, 0x2a, 0x5d, 0x72, 0x32, 0xba, 0x27, 0x95, 0x7e, 0x5c, 0x55, 0x7e, 0xa4, 0x6e, 0x19, 0xcd, 0x64, 0x21, 0x03, 0x07, 0x67, 0x1c],
-    locator: [0x0e, 0xdb, 0x50, 0x78, 0x22, 0x2b, 0xeb, 0xe2, 0xfc, 0x97, 0x8a, 0x2d, 0xc5, 0xa6, 0xe8, 0xec, 0xb0, 0x2f, 0x95, 0xb0, 0x86, 0x8c, 0x61, 0x5e, 0xb1, 0xa1, 0x33, 0x29, 0x0d, 0x4b, 0xc4, 0xf9],
+    locator: [0xb7, 0x11, 0xc4, 0x6c, 0x75, 0xdb, 0x7a, 0xa6, 0x2f, 0xbf, 0xfc, 0xde, 0x41, 0xa3, 0x1b, 0x95, 0x25, 0xd5, 0xa3, 0xd8, 0x48, 0xc6, 0x5a, 0x1f, 0x4b, 0x91, 0x45, 0xf5, 0xc4, 0x3b, 0x9b, 0xc1],
 }];
 
 struct AdmittedPacket {
@@ -480,6 +480,22 @@ fn check_release_locator(payload: &[u8], pin: ReleasePin) -> Result<(), HostErro
             return Err(HostError::ReleaseContractMismatch);
         };
         if !Path::new(&path).is_absolute() {
+            return Err(HostError::ReleaseContractMismatch);
+        }
+    }
+    if fields.contains_key("authoring_receipt_path") || fields.contains_key("expected_authoring_receipt_sha256") {
+        let Some(Value::String(path)) = fields.remove("authoring_receipt_path") else {
+            return Err(HostError::ReleaseContractMismatch);
+        };
+        if !Path::new(&path).is_absolute() {
+            return Err(HostError::ReleaseContractMismatch);
+        }
+        // Keep the content digest pinned while allowing the verified receipt to move.
+        let digest = fields.get("expected_authoring_receipt_sha256").and_then(Value::as_str)
+            .ok_or(HostError::ReleaseContractMismatch)?;
+        if !digest.bytes().all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+            || parse_digest(digest).filter(|value| *value != [0; 32]).is_none()
+        {
             return Err(HostError::ReleaseContractMismatch);
         }
     }
@@ -1000,6 +1016,49 @@ mod tests {
                       "projection_mode", "model_id", "admitted_manifest_sha256", "unknown"] {
             let mut changed = payload.clone();
             changed[field] = serde_json::json!("different");
+            assert!(check_release_locator(changed.to_string().as_bytes(), pin).is_err(), "{field}");
+        }
+    }
+
+    #[test]
+    fn authoring_receipt_placement_preserves_the_python_content_identity() {
+        let mut payload = serde_json::json!({
+            "model_id": "fixture", "context_capacity_rows": 8192,
+            "expected_authoring_receipt_sha256": "4".repeat(64),
+        });
+        for key in ["identity_manifest", "public_pack_contents", "kernel_module", "source_artifact",
+                    "admitted_manifest", "model_config", "tokenizer", "tensor_map", "provenance"] {
+            payload[format!("{key}_sha256")] = serde_json::json!("3".repeat(64));
+        }
+        let pin = ReleasePin {
+            contract: [1; 32], route: [2; 32],
+            locator: parse_digest("88812a0a0d62bf98444c1a8f7f5993c49d5a5e98e11e1946d0d7d545164356b8").unwrap(),
+        };
+        let root = std::env::current_dir().unwrap();
+        for folder in ["first", "relocated"] {
+            payload["pack_root"] = serde_json::json!(root.join(folder));
+            payload["identity_manifest_path"] = serde_json::json!(root.join(folder).join("identity.json"));
+            payload["authoring_receipt_path"] = serde_json::json!(root.join(folder).join("receipt.json"));
+            check_release_locator(payload.to_string().as_bytes(), pin).unwrap();
+        }
+        for (field, value) in [
+            ("authoring_receipt_path", serde_json::json!("relative.json")),
+            ("authoring_receipt_path", Value::Null),
+            ("expected_authoring_receipt_sha256", Value::Null),
+            ("expected_authoring_receipt_sha256", serde_json::json!("0".repeat(64))),
+            ("expected_authoring_receipt_sha256", serde_json::json!("4".repeat(63))),
+            ("expected_authoring_receipt_sha256", serde_json::json!("G".repeat(64))),
+            ("expected_authoring_receipt_sha256", serde_json::json!("5".repeat(64))),
+            ("context_capacity_rows", serde_json::json!(4096)),
+            ("other_authority_path", serde_json::json!(root.join("other"))),
+        ] {
+            let mut changed = payload.clone();
+            changed[field] = value;
+            assert!(check_release_locator(changed.to_string().as_bytes(), pin).is_err(), "{field}");
+        }
+        for field in ["authoring_receipt_path", "expected_authoring_receipt_sha256"] {
+            let mut changed = payload.clone();
+            changed.as_object_mut().unwrap().remove(field);
             assert!(check_release_locator(changed.to_string().as_bytes(), pin).is_err(), "{field}");
         }
     }
