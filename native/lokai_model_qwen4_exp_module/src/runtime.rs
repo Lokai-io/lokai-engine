@@ -9,8 +9,6 @@ use lokai_model_qwen36_session::{
 use lokai_runtime_core::{context_bounded_generation_steps, AdaptiveCompletionContract, AdaptiveCompletionState};
 #[cfg(any(target_os = "linux", test))]
 use lokai_runtime_core::token_sampling::{TokenSampler, TokenSamplingPolicy};
-#[cfg(target_os = "linux")]
-use serde::Serialize;
 #[cfg(any(target_os = "linux", test))]
 use serde_json::json;
 use serde_json::Value;
@@ -436,13 +434,59 @@ fn select_prompt_profile(payload: &RuntimePayload, prompt_rows: usize) -> Prompt
     }
 }
 
-#[cfg(target_os = "linux")]
-#[derive(Debug, Serialize)]
+#[cfg(any(target_os = "linux", test))]
+#[derive(Debug)]
 struct TopKTraceRow {
     step: usize,
     selected_token_id: u32,
     token_ids: Vec<u32>,
     logit_values: Vec<f32>,
+}
+
+#[cfg(any(target_os = "linux", test))]
+fn build_binary_topk_trace(
+    width: usize, work_contract_sha256: [u8; 32], rows: &[TopKTraceRow],
+) -> Result<Vec<u8>, i32> {
+    if width == 0 || width > MAXIMUM_TOPK_TRACE_WIDTH as usize || rows.is_empty()
+        || rows.len() > u32::MAX as usize || work_contract_sha256 == [0; 32]
+    {
+        return Err(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT);
+    }
+    let stride = 16usize.checked_add(width.checked_mul(8)
+        .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?)
+        .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?;
+    let payload_bytes = rows.len().checked_mul(stride)
+        .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?;
+    let capacity = 64usize.checked_add(payload_bytes)
+        .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?;
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(capacity).map_err(|_| LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?;
+    bytes.extend_from_slice(b"LKTOPK1\0");
+    bytes.extend_from_slice(&1u32.to_le_bytes());
+    bytes.extend_from_slice(&(width as u32).to_le_bytes());
+    bytes.extend_from_slice(&(rows.len() as u64).to_le_bytes());
+    bytes.extend_from_slice(&work_contract_sha256);
+    bytes.extend_from_slice(&(payload_bytes as u64).to_le_bytes());
+    for (step, row) in rows.iter().enumerate() {
+        if row.step != step || row.token_ids.len() != width || row.logit_values.len() != width
+            || row.logit_values.iter().any(|value| !value.is_finite())
+            || row.token_ids.iter().collect::<std::collections::BTreeSet<_>>().len() != width
+        {
+            return Err(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT);
+        }
+        let selected = row.token_ids.iter().position(|&id| id == row.selected_token_id)
+            .ok_or(LOKAI_RUNTIME_STATUS_INVALID_ARGUMENT)?;
+        bytes.extend_from_slice(&(step as u32).to_le_bytes());
+        bytes.extend_from_slice(&row.selected_token_id.to_le_bytes());
+        bytes.extend_from_slice(&0u64.to_le_bytes());
+        // The shared format places the selected token first, even for sampling.
+        // Preserve every captured score; this ordering does not select a token.
+        for index in std::iter::once(selected).chain((0..width).filter(|&i| i != selected)) {
+            bytes.extend_from_slice(&row.token_ids[index].to_le_bytes());
+            bytes.extend_from_slice(&row.logit_values[index].to_le_bytes());
+        }
+    }
+    Ok(bytes)
 }
 
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
@@ -2966,12 +3010,7 @@ fn execute_work(
     let input_token_ids_sha256 = sha256_u32(&input_token_ids);
     let topk_record_count = topk_rows.len();
     let topk_trace = if capture_topk {
-        serde_json::to_vec(&json!({
-            "schema_version": "lokai.qwen4exp.topk-trace.v1",
-            "top_k": top_k,
-            "rows": topk_rows,
-        }))
-        .map_err(|_| LOKAI_RUNTIME_STATUS_EXECUTION_FAILED)?
+        build_binary_topk_trace(top_k, work_contract_sha256, &topk_rows)?
     } else {
         Vec::new()
     };
@@ -3681,6 +3720,8 @@ fn topk_trace_summary(
 ) -> Value {
     serde_json::json!({
         "captured": captured,
+        "schema_version": "lokai.topk_trace.v1",
+        "payload_encoding": "binary_lktopk1",
         "record_count": if captured { record_count } else { 0 },
         "width": if captured { width } else { 0 },
         "sha256": if captured {
@@ -4915,6 +4956,7 @@ mod tests {
         assert_eq!(summary["captured"], true);
         assert_eq!(summary["record_count"], 3);
         assert_eq!(summary["width"], 4);
+        assert_eq!(summary["payload_encoding"], "binary_lktopk1");
         assert_eq!(summary["sha256"], "ab".repeat(32));
 
         let absent = topk_trace_summary(false, 3, 4, &[0; 32]);
@@ -4922,6 +4964,44 @@ mod tests {
         assert_eq!(absent["record_count"], 0);
         assert_eq!(absent["width"], 0);
         assert!(absent["sha256"].is_null());
+    }
+
+    #[test]
+    fn binary_topk_trace_uses_shared_layout_and_preserves_sampled_scores() {
+        let rows = [TopKTraceRow { step: 0, selected_token_id: 8,
+            token_ids: vec![7, 8], logit_values: vec![3.0, 2.0] }];
+        let bytes = build_binary_topk_trace(2, [9; 32], &rows).unwrap();
+        assert_eq!(bytes.len(), 96);
+        assert_eq!(&bytes[..8], b"LKTOPK1\0");
+        assert_eq!(u32::from_le_bytes(bytes[12..16].try_into().unwrap()), 2);
+        assert_eq!(&bytes[24..56], &[9; 32]);
+        assert_eq!(u64::from_le_bytes(bytes[56..64].try_into().unwrap()), 32);
+        assert_eq!(u32::from_le_bytes(bytes[68..72].try_into().unwrap()), 8);
+        assert_eq!(u32::from_le_bytes(bytes[80..84].try_into().unwrap()), 8);
+        assert_eq!(f32::from_le_bytes(bytes[84..88].try_into().unwrap()), 2.0);
+        assert_eq!(u32::from_le_bytes(bytes[88..92].try_into().unwrap()), 7);
+        assert_eq!(f32::from_le_bytes(bytes[92..96].try_into().unwrap()), 3.0);
+        if let Some(path) = std::env::var_os("LOKAI_TEST_BINARY_TOPK_PATH") {
+            use std::io::Write;
+            std::fs::OpenOptions::new().write(true).create_new(true).open(path)
+                .unwrap().write_all(&bytes).unwrap();
+        }
+    }
+
+    #[test]
+    fn binary_topk_trace_rejects_unaligned_or_nonfinite_records() {
+        let mut row = TopKTraceRow { step: 0, selected_token_id: 8,
+            token_ids: vec![7, 8], logit_values: vec![3.0, 2.0] };
+        assert!(build_binary_topk_trace(0, [9; 32], std::slice::from_ref(&row)).is_err());
+        assert!(build_binary_topk_trace(2, [0; 32], std::slice::from_ref(&row)).is_err());
+        row.step = 1;
+        assert!(build_binary_topk_trace(2, [9; 32], std::slice::from_ref(&row)).is_err());
+        row.step = 0;
+        row.selected_token_id = 9;
+        assert!(build_binary_topk_trace(2, [9; 32], std::slice::from_ref(&row)).is_err());
+        row.selected_token_id = 8;
+        row.logit_values[0] = f32::NAN;
+        assert!(build_binary_topk_trace(2, [9; 32], std::slice::from_ref(&row)).is_err());
     }
 
     #[test]
