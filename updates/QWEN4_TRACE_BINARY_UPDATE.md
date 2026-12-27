@@ -18,6 +18,14 @@ cost probe. A Rust-emitted binary fixture was also parsed by the public Python
 reader, checking width, selected token and work-contract identity. These are
 format and module tests, not a new inference-speed or trained-adapter result.
 
+The rebuilt Linux CUDA candidate has since passed actual two-turn native work,
+capture-on/off token comparison, retained-context readback, rejected-state
+repair and cancellation checks. A separate private Learning Lab integration
+captured a 398-token response with top-64 scores and exact prompt IDs, then
+passed the existing binary teacher-cache bridge. No adapter was trained or
+promoted. This is measured candidate integration, not a claim that the current
+download already contains the changed module or passes its installed Lab test.
+
 Build a candidate with the crate's locked manifest and test it in your own
 deployment. A changed native module still needs actual model execution,
 capture, ordinary work and release qualification before it replaces a shipped

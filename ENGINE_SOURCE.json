@@ -3304,9 +3304,9 @@
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
     },
     {
-      "bytes": 1839,
+      "bytes": 2379,
       "path": "updates/QWEN4_TRACE_BINARY_UPDATE.md",
-      "sha256": "8d0f0e4c40498504b353e8b08c34375b521d2edee110824026f2f4fa55acb783"
+      "sha256": "a7bbc1d416afcf59101e1deb9d6c5c51a71ca98c0ce5574d93f705a5cf06a13b"
     }
   ],
   "license": "LICENSE",
