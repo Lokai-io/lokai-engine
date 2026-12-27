@@ -30,7 +30,7 @@ different things. The library distinguishes an installable pack from an
 engineering artifact. Complete packs can be shared before an architecture is
 implemented or optimized, so contributors can start from indexed weights.
 Check the exact model version and device when comparing
-[measured throughput and context](https://lokai.io/performance.html).
+[measured throughput and context](https://lokai.io/#performance).
 
 ## Bring Or Extend A Model
 

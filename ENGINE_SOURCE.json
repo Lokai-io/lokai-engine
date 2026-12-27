@@ -44,9 +44,9 @@
       "sha256": "cbcd47e19bd266f96bc4e24c89cb56d679fb2259ae4c5f9a3d0681bf446bc111"
     },
     {
-      "bytes": 2946,
+      "bytes": 4767,
       "path": "EXTENDING.md",
-      "sha256": "da4f6b80a717b1b1cdac2f083e6d99a5b70d245d88484132aae5fdb9c81e156a"
+      "sha256": "90122d5373df0686ca3ca69d9a83b76c75c288cbf5f123df50909d27066d26f1"
     },
     {
       "bytes": 3454,
@@ -64,9 +64,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "bytes": 3067,
+      "bytes": 3063,
       "path": "MODELS.md",
-      "sha256": "7d2540e077af2ef6c15ffe3a6aeae20ddf4c25fc421f4c120101441cb2fc13cd"
+      "sha256": "10f1a2ea54507252cf0291cefbf76cfbf4ba448bffbb2bc26b6b62424f79d35b"
     },
     {
       "bytes": 467,

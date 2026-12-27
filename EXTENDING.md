@@ -33,6 +33,38 @@ parts separately. The optional GPU matrix provider under
 llama.cpp tree for ggml. It is not required for the CPU start. See
 [notices](THIRD_PARTY_NOTICES.txt) and the provider's CMakeLists.txt.
 
+## Add image input without a second engine
+
+The Qwen MoE module includes optional image-row support in this source tree.
+On Linux, build a separate artifact rather than overwriting a working module:
+
+```sh
+cargo build --release --locked --manifest-path native/lokai_model_qwen4_exp_module/Cargo.toml --features fast-sha256,vision-rows --target-dir target/vision
+cargo test --locked --manifest-path native/lokai_model_qwen4_exp_module/Cargo.toml --features vision-rows image_envelope
+```
+
+These commands build and test the receiving module; they do not install an
+image encoder, download weights, or enable image input in an installed app.
+The matching encoder, preprocessor and model configuration remain part of the
+model's deployment. Do not infer vision support from a model name or the
+presence of vision tensors alone.
+
+The [image work boundary](native/lokai_model_qwen4_exp_module/src/image_work.rs)
+accepts a source-bound projection through the normal work request. It checks
+the model and encoder identities, preprocessing and component identities,
+image grid, prompt placeholders, projection size, finite values and the exact
+input-token and projection hashes. The
+[runtime interface](native/lokai_runtime_abi/src/lib.rs) advertises this as
+`LOKAI_MODULE_CAP_MULTIMODAL_WORK_UNIT`; a text-only binary must not advertise
+that capability. Preserve the inspected capability when selecting a route.
+
+Keep model state in the native session. An image follow-up within the same
+conversation may retain its image rows. An independent request must reset
+the conversation state even when it reuses resident weights. Test both cases,
+worker restart, live answer delivery, private-image cleanup and ordinary
+text work against the same module. A successful encoder or build alone does
+not establish a working product route.
+
 ## What counts as a win?
 
 Try [the callback task](cpu_callbacks.json) in [HARDWARE.md](HARDWARE.md).
