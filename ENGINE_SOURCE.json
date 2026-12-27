@@ -3189,9 +3189,9 @@
       "sha256": "fb9a2dc1cbb63c2a83d3b7a33f721b5c3cf209a9fce9197e9f8839f668b62f22"
     },
     {
-      "bytes": 50576,
+      "bytes": 51283,
       "path": "native/lokai_runtime_host/src/lib.rs",
-      "sha256": "e8ee1c3b4e5862481eaf021d87e0ed2e6aa52c4666e611e30a479520b24c1c20"
+      "sha256": "bf77794ddbb6fe9a8ac5e9ecf40f937719da1db8240bb1f2676df65b1aa2c1f4"
     },
     {
       "bytes": 19256,
@@ -3304,9 +3304,9 @@
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
     },
     {
-      "bytes": 2379,
+      "bytes": 3001,
       "path": "updates/QWEN4_TRACE_BINARY_UPDATE.md",
-      "sha256": "a7bbc1d416afcf59101e1deb9d6c5c51a71ca98c0ce5574d93f705a5cf06a13b"
+      "sha256": "f539cf1f5f72e0259a4060fbf12f6a67710a6af096ad0d95d1e8950060995730"
     }
   ],
   "license": "LICENSE",

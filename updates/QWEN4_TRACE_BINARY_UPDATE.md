@@ -26,6 +26,15 @@ passed the existing binary teacher-cache bridge. No adapter was trained or
 promoted. This is measured candidate integration, not a claim that the current
 download already contains the changed module or passes its installed Lab test.
 
+The rebuilt host has now passed actual product-packet admission, invalid-packet
+rejection, and native work/trace/recovery checks. A fresh repeated measurement
+on this module completed two matching five-turn retained workloads, with a
+minimum 936.7 tok/s prefill and 79.1 tok/s decode on the test server. The CPU
+module was preserved, and the unchanged image companion passed cold, resident,
+restarted and private-image work against the new host. These measurements are
+not an all-context performance claim. Complete-app installation, Learning Lab,
+restart and release checks remain separate from this source publication.
+
 Build a candidate with the crate's locked manifest and test it in your own
 deployment. A changed native module still needs actual model execution,
 capture, ordinary work and release qualification before it replaces a shipped
