@@ -2,13 +2,18 @@
 
 ## Run Compact on Android
 
-Download [Qwen3 4B Compact (2.28 GB)](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/2fdf223c6be427e4b088ccaa598e64b8106ef590/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true).
+Download [Qwen3 4B Compact (2.28 GB)](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/c583164e5158559970f46393157680c3ac91068a/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true).
 In [Lokai for Android](https://lokai.io/#download), select Compact and choose
 the downloaded ZIP. Leave the ZIP intact for import. The filename
 `lokai-q4-test.zip` matches the existing Android importer. It checks 407
 files, including 398 tensor shards. The ZIP also contains the license and notice.
 
-ZIP SHA-256: `d4fa1d9ede9934f2583b9ad3ebff7d9ff85e37e103a78fe00f483f9784bdfcaa`.
+ZIP SHA-256: `fd2dc53bd5b19f5d7b307e0c90e26d8ab4d5e830e2a92b8d337eb9577d5e4111`.
+
+This ZIP also includes the desktop inventory. Keep the matching
+[pack manifest](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/c583164e5158559970f46393157680c3ac91068a/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate.pack_manifest.json?download=true)
+beside it for offline transfer. The earlier Android ZIP still works on the
+phone. Its 407 model files are unchanged, so installed users need no update.
 
 ## Build the CPU module from this source
 
@@ -41,7 +46,7 @@ cargo build --locked --release --manifest-path native/lokai_model_qwen3_cpu/Carg
 For the baseline build, replace `optimized-x86` with `governed-cpu-trial`.
 For a native test, extract the ZIP on the computer. Use the model ID
 directory under `public_runtime/weights/packs/active/` as the pack root.
-Download [q4.json](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/2fdf223c6be427e4b088ccaa598e64b8106ef590/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/q4.json?download=true) as the identity manifest.
+Download [q4.json](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/c583164e5158559970f46393157680c3ac91068a/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/q4.json?download=true) as the identity manifest.
 It is byte-identical to `assets/q4.json` inside the 2026.12.26.5 Android APK.
 The example accepts
 the absolute pack directory, absolute identity file, comma-separated prompt
