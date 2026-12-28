@@ -29,12 +29,16 @@ In a POSIX shell:
 export LOKAI_QWEN3_CPU_VARIANT=q4_all_rank2
 ```
 
-Then run:
+On x86-64, use the same feature set as the Windows engine checks.
+It includes the packed projection kernels, feed-forward panels and
+head-major attention cache. The prompt and decode kernels still use
+hardware-specific dispatch. This feature set also works with the Q8 variant.
 
 ```sh
-cargo build --locked --release --manifest-path native/lokai_model_qwen3_cpu/Cargo.toml --features governed-cpu-trial --lib --example qwen3_cpu_abi_session_canary
+cargo build --locked --release --manifest-path native/lokai_model_qwen3_cpu/Cargo.toml --features optimized-x86 --lib --example qwen3_cpu_abi_session_canary
 ```
 
+For the baseline build, replace `optimized-x86` with `governed-cpu-trial`.
 For a native test, extract the ZIP on the computer. Use the model ID
 directory under `public_runtime/weights/packs/active/` as the pack root.
 The matching identity manifest is `assets/q4.json` inside the

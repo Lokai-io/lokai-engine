@@ -2244,9 +2244,9 @@
       "sha256": "29bcd096c17927e9ea09be773d18025af1e66114ccbf41c25efa272f2f9b2bcc"
     },
     {
-      "bytes": 2780,
+      "bytes": 2920,
       "path": "native/lokai_model_qwen3_cpu/Cargo.toml",
-      "sha256": "19511ccb93e1da4e52dbfbab0028bd79ceb74321848928e315d1b68318afda89"
+      "sha256": "36ea44afd6d972c682c5fa3a96a519d10633fe254e12c82175c6160f499c3ce3"
     },
     {
       "bytes": 14697,
@@ -3304,9 +3304,9 @@
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
     },
     {
-      "bytes": 3287,
+      "bytes": 3625,
       "path": "updates/COMPACT_AND_FLASH.md",
-      "sha256": "b02b1065fc54c9155d1b706fc07b2943718950b3a0622816ef6457fecec86cdb"
+      "sha256": "6c8b6adcc9105a46c6a8b01ba533c5f03866d6e7393e27e021814526850aa2d3"
     },
     {
       "bytes": 2816,

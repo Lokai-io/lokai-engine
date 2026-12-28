@@ -16,6 +16,13 @@ action-progress = ["lokai_prefill_engine/action-progress"]
 retained-session-canary = ["dep:lokai_model_qwen36_session"]
 shared-warden-canary = ["retained-session-canary"]
 governed-cpu-trial = ["shared-warden-canary", "action-progress"]
+optimized-x86 = [
+    "governed-cpu-trial",
+    "head-major-kv",
+    "avxvnni-canary",
+    "cpu-ffn-panels",
+    "blocked-weight-strips",
+]
 parallel-attention-canary = []
 q8-packed-tiles = ["lokai_quant_q4_q5_q8/q8-packed-tiles"]
 q8-panel-reuse = ["q8-packed-tiles", "lokai_quant_q4_q5_q8/q8-panel-reuse"]
