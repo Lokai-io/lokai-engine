@@ -17,6 +17,42 @@ const SOURCE: &str = concat!(include_str!("image_rotary.cuh"), "\n", include_str
 const CACHE_LABEL: &str = "qwen4exp_sparse_indexed_attention_runtime_v1";
 const MAX_RADIX_PARTITIONS: usize = 32;
 const MAX_PARTITIONED_TOP_K: usize = 1024;
+const SERIAL_RADIX_BLOCK_LIMIT: usize = 8192;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum DecodeRadix {
+    Standard,
+    Wide,
+    Partitioned,
+    AutoSm86,
+}
+
+impl DecodeRadix {
+    fn select(arch: u32, radix: bool, wide: Option<&str>, partitioned: Option<&str>) -> Self {
+        if arch < 70 {
+            return Self::Standard;
+        }
+        // A single explicit override opts out of automatic pairing, including "off".
+        if arch == 86 && radix && wide.is_none() && partitioned.is_none() {
+            return Self::AutoSm86;
+        }
+        if !matches!(wide.map(str::trim), Some("1" | "true" | "on")) {
+            Self::Standard
+        } else if matches!(partitioned, Some("1" | "true" | "on")) {
+            Self::Partitioned
+        } else {
+            Self::Wide
+        }
+    }
+
+    fn wide(self, geometry: Qwen4ExpSparseIndexedAttentionGeometry, blocks: usize) -> bool {
+        match self {
+            Self::Standard => false,
+            Self::Wide | Self::Partitioned => true,
+            Self::AutoSm86 => blocks > SERIAL_RADIX_BLOCK_LIMIT && geometry == FLASH_NEXT_GEOMETRY,
+        }
+    }
+}
 
 // With both block caches active only the not-yet-pooled suffix is live.
 // Include the initial dense prefix: its keys are pooled on the first sparse call.
@@ -65,6 +101,12 @@ pub struct Qwen4ExpSparseIndexedAttentionGeometry {
     pub block_size: usize,
     pub block_top_k: usize,
 }
+
+const FLASH_NEXT_GEOMETRY: Qwen4ExpSparseIndexedAttentionGeometry =
+    Qwen4ExpSparseIndexedAttentionGeometry {
+        heads: 24, kv_heads: 2, head_dim: 256, rope_dim: 64,
+        index_heads: 4, index_dim: 128, block_size: 4, block_top_k: 512,
+    };
 
 impl Qwen4ExpSparseIndexedAttentionGeometry {
     pub fn validate(self) -> Result<(), String> {
@@ -279,7 +321,7 @@ pub struct Qwen4ExpSparseIndexedAttentionSession {
     tf32x3_operands: Mutex<Option<CudaSessionWorkspace>>,
     bf16x3_prompt_scores_enabled: bool,
     warp_decode_scores_enabled: bool,
-    wide_radix_decode_enabled: bool,
+    decode_radix: DecodeRadix,
     radix_partitions: Option<CudaSessionWorkspace>,
     compact_radix_decode_merge_enabled: bool,
     register_radix_decode_merge_enabled: bool,
@@ -488,6 +530,17 @@ impl Qwen4ExpSparseIndexedAttentionSession {
         let compute_arch = architecture.strip_prefix("compute_")
             .and_then(|value| value.parse::<u32>().ok()).unwrap_or(0);
         let tensor_core_scores_supported = compute_arch >= 80;
+        let wide = std::env::var_os("LOKAI_QWEN4EXP_CUDA_QSA_WIDE_RADIX_DECODE");
+        let partitioned = std::env::var_os("LOKAI_QWEN4EXP_CUDA_QSA_PARTITIONED_RADIX_DECODE");
+        let decode_radix = DecodeRadix::select(
+            compute_arch,
+            matches!(
+                std::env::var("LOKAI_QWEN4EXP_CUDA_SPARSE_INDEXED_DECODE_RADIX_SELECT_CANARY"),
+                Ok(v) if matches!(v.trim(), "1" | "true" | "on")
+            ),
+            wide.as_deref().map(|v| v.to_str().unwrap_or_default()),
+            partitioned.as_deref().map(|v| v.to_str().unwrap_or_default()),
+        );
         let prompt_score_batch_rows = match std::env::var("LOKAI_QWEN4EXP_CUDA_QSA_SCORE_BATCH_ROWS") {
             Ok(value) => Some(value.parse::<usize>().ok()
                 .filter(|rows| *rows >= 4 && rows % 4 == 0)
@@ -536,14 +589,9 @@ impl Qwen4ExpSparseIndexedAttentionSession {
                 Ok(value) if matches!(value.trim(), "1" | "true" | "on")
             ) && tensor_core_scores_supported,
             warp_decode_scores_enabled,
-            wide_radix_decode_enabled: matches!(
-                std::env::var("LOKAI_QWEN4EXP_CUDA_QSA_WIDE_RADIX_DECODE"),
-                Ok(value) if matches!(value.trim(), "1" | "true" | "on")
-            ) && compute_arch >= 70,
-            radix_partitions: (compute_arch >= 70 && matches!(
-                std::env::var("LOKAI_QWEN4EXP_CUDA_QSA_PARTITIONED_RADIX_DECODE").as_deref(),
-                Ok("1" | "true" | "on")
-            )).then(|| CudaSessionWorkspace::allocate(
+            decode_radix,
+            radix_partitions: matches!(decode_radix, DecodeRadix::AutoSm86 | DecodeRadix::Partitioned)
+                .then(|| CudaSessionWorkspace::allocate(
                 MAX_RADIX_PARTITIONS * MAX_PARTITIONED_TOP_K * size_of::<u32>(), "qsa_radix_partitions"
             )).transpose()?,
             register_radix_decode_merge_enabled: compute_arch >= 70 && matches!(
@@ -997,9 +1045,10 @@ impl Qwen4ExpSparseIndexedAttentionSession {
             (&mut block_size as *mut u64).cast(),
             (&mut block_top_k as *mut u64).cast(),
         ];
-        let wide_radix_decode_enabled = request.radix_select && self.wide_radix_decode_enabled;
+        let wide_radix_decode_enabled = request.radix_select
+            && self.decode_radix.wide(geometry, complete_block_count);
         let radix_decode_partitions = if let Some(scratch) = self.radix_partitions.as_ref().filter(|_| {
-            wide_radix_decode_enabled && complete_block_count > 8192
+            wide_radix_decode_enabled && complete_block_count > SERIAL_RADIX_BLOCK_LIMIT
                 && geometry.block_top_k <= MAX_PARTITIONED_TOP_K
         }) {
             let partitions = complete_block_count.div_ceil(2048).min(MAX_RADIX_PARTITIONS) as u32;
@@ -1737,6 +1786,25 @@ fn elapsed_us(started: Instant) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::{populated_score_grid_blocks, Qwen4ExpSparseIndexedAttentionGeometry};
+
+    #[test]
+    fn automatic_partitioning_only_changes_long_flash_next_radix_decode_on_sm86() {
+        use super::{DecodeRadix as Policy, FLASH_NEXT_GEOMETRY as flash};
+        let auto = Policy::select(86, true, None, None);
+        assert_eq!(auto, Policy::AutoSm86);
+        assert!(!auto.wide(flash, 8192));
+        assert!(auto.wide(flash, 8193));
+        assert!(auto.wide(flash, 65536));
+        assert!(!auto.wide(Qwen4ExpSparseIndexedAttentionGeometry { block_top_k: 256, ..flash }, 65536));
+        assert_eq!(Policy::select(86, false, None, None), Policy::Standard);
+        assert_eq!(Policy::select(89, true, None, None), Policy::Standard);
+        assert_eq!(Policy::select(86, true, Some("off"), None), Policy::Standard);
+        assert_eq!(Policy::select(86, true, None, Some("1")), Policy::Standard);
+        assert_eq!(Policy::select(86, true, None, Some("0")), Policy::Standard);
+        assert_eq!(Policy::select(86, true, Some("1"), None), Policy::Wide);
+        assert_eq!(Policy::select(80, true, Some("on"), Some("1")), Policy::Partitioned);
+        assert_eq!(Policy::select(61, true, Some("on"), Some("1")), Policy::Standard);
+    }
 
     #[test]
     fn query_block_tiles_cover_uneven_edges_without_expanding_the_grid() {

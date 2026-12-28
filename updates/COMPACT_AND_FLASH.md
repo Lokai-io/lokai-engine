@@ -1,0 +1,70 @@
+# Compact Qwen3 and long Flash Next decode
+
+## Run Compact on Android
+
+Download [Qwen3 4B Compact (2.28 GB)](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/09744157c66c8f0b62fc9f7ea3423d87c05947b3/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true).
+In [Lokai for Android](https://lokai.io/#download), select Compact and choose
+the downloaded ZIP. Leave the ZIP intact for import. The filename
+`lokai-q4-test.zip` matches the existing Android importer. It checks 407
+files, including 398 tensor shards. The ZIP also contains the license and notice.
+
+ZIP SHA-256: `d4fa1d9ede9934f2583b9ad3ebff7d9ff85e37e103a78fe00f483f9784bdfcaa`.
+
+## Build the CPU module from this source
+
+Compact quantizes all 253 matrices, including the tied embedding/output
+matrix, to Q4_0. It retains 145 BF16 vectors. Its model ID is
+`qwen3_4b_instruct_2507_q4_0_all_rank2_candidate`. This is **not** the
+older `q4` variant. Keep the model identity intact. Q8 remains the default.
+
+From the source root, select the variant before building. In PowerShell:
+
+```powershell
+$env:LOKAI_QWEN3_CPU_VARIANT = "q4_all_rank2"
+```
+
+In a POSIX shell:
+
+```sh
+export LOKAI_QWEN3_CPU_VARIANT=q4_all_rank2
+```
+
+Then run:
+
+```sh
+cargo build --locked --release --manifest-path native/lokai_model_qwen3_cpu/Cargo.toml --features governed-cpu-trial --lib --example qwen3_cpu_abi_session_canary
+```
+
+For a native test, extract the ZIP on the computer. Use the model ID
+directory under `public_runtime/weights/packs/active/` as the pack root.
+The matching identity manifest is `assets/q4.json` inside the
+2026.12.26.5 Android APK, which can be opened as a ZIP. The example accepts
+the absolute pack directory, absolute identity file, comma-separated prompt
+token IDs from the included tokenizer, requested steps, maximum steps,
+context rows, repeat count and optional receipt path, in that order.
+This builds the native module, not a new desktop installer. A desktop
+installation needs a corresponding runtime binding.
+
+## Flash Next on the RTX 3090
+
+Long-context decode spends time selecting which blocks of earlier text
+to attend to. On SM86, the sparse radix path now splits that work across
+the GPU and merges the selections once there are more than 8,192 complete
+four-token blocks. That is a change of algorithm, not a context limit.
+The automatic choice requires the matching Flash Next attention shape and
+a runtime already using sparse radix selection. It does not enable sparse
+attention for other models or change KV precision.
+
+Setting either `LOKAI_QWEN4EXP_CUDA_QSA_WIDE_RADIX_DECODE` or
+`LOKAI_QWEN4EXP_CUDA_QSA_PARTITIONED_RADIX_DECODE` explicitly overrides
+automatic pairing. Set both to 0 for the original radix selection or
+both to 1 to request the paired implementation on supported hardware.
+
+To compare block IDs with the serial selector on an idle SM86 GPU under Linux:
+
+```sh
+cargo test --locked --manifest-path native/lokai_backend_cuda/Cargo.toml --features vision-rows --lib qwen4exp_sparse_indexed_attention_runtime::tests::radix_decode_selection_matches_serial_ids_on_device -- --ignored --exact
+```
+
+This checks the kernel, including ties, not end-to-end model speed. This
+source update does not install Flash Next weights or change existing binaries.

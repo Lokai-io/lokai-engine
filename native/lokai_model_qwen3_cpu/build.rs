@@ -59,11 +59,22 @@ fn main() {
             "lokai.qwen3.q8.cpu.runtime_payload.v1",
             5_368_709_120u64,
         ),
-        "q4" => {
+        "q4" | "q4_all_rank2" => {
             println!("cargo:rustc-cfg=qwen3_cpu_q4_variant");
+            // The Compact pack includes a quantized tied embedding/output matrix.
+            // Its manifest and activation authority must agree across CPU, Vulkan and Android.
+            let compact = variant == "q4_all_rank2";
             (
-                "lokai.model.qwen3_4b_instruct_2507.q4_0.cpu",
-                "qwen3_4b_instruct_2507_q4_0",
+                if compact {
+                    "lokai.model.qwen3_4b_instruct_2507.q4_0_all_rank2.cpu"
+                } else {
+                    "lokai.model.qwen3_4b_instruct_2507.q4_0.cpu"
+                },
+                if compact {
+                    "qwen3_4b_instruct_2507_q4_0_all_rank2_candidate"
+                } else {
+                    "qwen3_4b_instruct_2507_q4_0"
+                },
                 "qwen3_dense.q4_0.cpu.spine",
                 "Q4_0",
                 "policy.qwen3.q4_0.cpu.candidate",

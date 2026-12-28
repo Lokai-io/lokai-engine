@@ -1354,9 +1354,9 @@
       "sha256": "6c11546913bb43e80f4f40e1cbee96cb2589f6cf7af983c9e4f1d0e3a5c1c9f2"
     },
     {
-      "bytes": 111900,
+      "bytes": 114804,
       "path": "native/lokai_backend_cuda/src/qwen4exp_sparse_indexed_attention_runtime.rs",
-      "sha256": "65e8c7c0d97bbaa31e212210c821c2d9140542b0bb076ba5561dd88f7d4cc36c"
+      "sha256": "29a10707a29b06357d8cc22bfaf04cda10f1346abdbc54568a94ac85c3c012ca"
     },
     {
       "bytes": 84371,
@@ -2249,9 +2249,9 @@
       "sha256": "19511ccb93e1da4e52dbfbab0028bd79ceb74321848928e315d1b68318afda89"
     },
     {
-      "bytes": 14150,
+      "bytes": 14697,
       "path": "native/lokai_model_qwen3_cpu/build.rs",
-      "sha256": "31425a95feaffb4f65a92890e4224dea2c35b84e99d7bdc8cad6fd62e9649836"
+      "sha256": "e081f4e6fbb03c7f55fc2d634dae7a9f2845a7611a0ef4d5c00acdd72cce68ee"
     },
     {
       "bytes": 22683,
@@ -3302,6 +3302,11 @@
       "bytes": 24397,
       "path": "run_qwen3_cpu_comparison.py",
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
+    },
+    {
+      "bytes": 3287,
+      "path": "updates/COMPACT_AND_FLASH.md",
+      "sha256": "b02b1065fc54c9155d1b706fc07b2943718950b3a0622816ef6457fecec86cdb"
     },
     {
       "bytes": 2816,
