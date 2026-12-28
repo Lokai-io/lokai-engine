@@ -2,7 +2,7 @@
 
 ## Run Compact on Android
 
-Download [Qwen3 4B Compact (2.28 GB)](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/09744157c66c8f0b62fc9f7ea3423d87c05947b3/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true).
+Download [Qwen3 4B Compact (2.28 GB)](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/2fdf223c6be427e4b088ccaa598e64b8106ef590/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true).
 In [Lokai for Android](https://lokai.io/#download), select Compact and choose
 the downloaded ZIP. Leave the ZIP intact for import. The filename
 `lokai-q4-test.zip` matches the existing Android importer. It checks 407
@@ -41,13 +41,23 @@ cargo build --locked --release --manifest-path native/lokai_model_qwen3_cpu/Carg
 For the baseline build, replace `optimized-x86` with `governed-cpu-trial`.
 For a native test, extract the ZIP on the computer. Use the model ID
 directory under `public_runtime/weights/packs/active/` as the pack root.
-The matching identity manifest is `assets/q4.json` inside the
-2026.12.26.5 Android APK, which can be opened as a ZIP. The example accepts
+Download [q4.json](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/2fdf223c6be427e4b088ccaa598e64b8106ef590/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/q4.json?download=true) as the identity manifest.
+It is byte-identical to `assets/q4.json` inside the 2026.12.26.5 Android APK.
+The example accepts
 the absolute pack directory, absolute identity file, comma-separated prompt
 token IDs from the included tokenizer, requested steps, maximum steps,
 context rows, repeat count and optional receipt path, in that order.
 This builds the native module, not a new desktop installer. A desktop
 installation needs a corresponding runtime binding.
+
+On an Intel N100 with four threads, a 49-token prompt about loading a
+truck generated the same 104 token IDs with both builds. The baseline
+read 7.07 tokens/s and generated 3.10 steps/s; the optimized build read
+18.47 tokens/s and generated 5.82 steps/s. This is one CPU session, not
+a sustained workload or an Android measurement. The comparison used
+`LOKAI_QWEN3_CPU_ABI_CANARY_PREFILL_MODE=block_major_causal_canary`,
+`LOKAI_QWEN3_CPU_ABI_CANARY_PROJECTION_MODE=avx2_classic_integer` and
+`RAYON_NUM_THREADS=4`. Both runs used an 8,192-row allocation.
 
 ## Flash Next on the RTX 3090
 
