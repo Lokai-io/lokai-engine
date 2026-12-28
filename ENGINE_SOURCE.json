@@ -3189,9 +3189,9 @@
       "sha256": "fb9a2dc1cbb63c2a83d3b7a33f721b5c3cf209a9fce9197e9f8839f668b62f22"
     },
     {
-      "bytes": 51283,
+      "bytes": 51984,
       "path": "native/lokai_runtime_host/src/lib.rs",
-      "sha256": "bf77794ddbb6fe9a8ac5e9ecf40f937719da1db8240bb1f2676df65b1aa2c1f4"
+      "sha256": "2754b36f5f88e729e0a3239cfa3c18a917bd7b430e64b72d9bccd1c1e66fdf76"
     },
     {
       "bytes": 19256,
@@ -3302,6 +3302,11 @@
       "bytes": 24397,
       "path": "run_qwen3_cpu_comparison.py",
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
+    },
+    {
+      "bytes": 2816,
+      "path": "updates/QWEN4_CONTEXT_DELIVERY.md",
+      "sha256": "11d18371b4f13a297849508ea4fd626df67673b364eaf908cff5569efd74b820"
     },
     {
       "bytes": 3001,
