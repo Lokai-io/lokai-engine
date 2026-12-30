@@ -10,6 +10,12 @@ and [model/import guide](MODELS.md).
 or [run DeepSeek V4.1 Flash from mapped weights](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#deepseek-v41-flash).
 The first is an optional app feature. The second is a standalone text runner.
 
+**Build with us.** What can Lokai do on your hardware? Try the CPU example
+below without downloading a model, [tell us what worked or broke](https://github.com/Lokai-io/lokai-engine/issues/new),
+or [send a pull request](CONTRIBUTING.md). We'd especially like help bringing
+up Apple silicon and Metal on Mac, tuning older GPUs, and adding model formats.
+The [extension guide](EXTENDING.md) shows where your code fits.
+
 Build and extend local inference on the hardware you have. Start with a CPU
 and no weights. Then try a real conversation with your own compatible model,
 write a provider in C, or change how a backend runs a prompt.

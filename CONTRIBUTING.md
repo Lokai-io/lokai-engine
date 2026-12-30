@@ -6,6 +6,20 @@ You can also distribute your changes under the terms of [Apache-2.0](LICENSE).
 Retain the applicable notices, include the license and identify changed files
 as the license describes. See [third-party credits](THIRD_PARTY_NOTICES.txt).
 
+## Pick a first project
+
+- **Test a device.** Run the small CPU example in the [README](README.md).
+  A missing build step on your machine is a useful first issue.
+- **Bring a Mac.** Try the CPU build on Apple silicon and report the first
+  result or blocker. For Metal, start with one operation and compare its
+  output to the CPU version before tackling a full model.
+- **Speed up a model.** Pick a reproducible slow case on your GPU or CPU.
+  Show prompt processing and generation separately, including any tradeoff
+  in memory use or answer quality.
+
+[Open an issue](https://github.com/Lokai-io/lokai-engine/issues/new) to
+compare notes or [start building](EXTENDING.md) right away.
+
 ## Share a result, not your private work
 
 An issue is enough for a question, a missing device or a result. Use a small

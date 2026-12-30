@@ -39,9 +39,9 @@
       "sha256": "d2056354976fda151ef73be4b8126fa3296ae8359d72d11c03b7a2947537c348"
     },
     {
-      "bytes": 2328,
+      "bytes": 3016,
       "path": "CONTRIBUTING.md",
-      "sha256": "cbcd47e19bd266f96bc4e24c89cb56d679fb2259ae4c5f9a3d0681bf446bc111"
+      "sha256": "d61694e0451973756cb2d2bb120ebcc7f782d49d6d17fd980564dc1be408f94d"
     },
     {
       "bytes": 4767,
@@ -74,9 +74,9 @@
       "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
     },
     {
-      "bytes": 12929,
+      "bytes": 13347,
       "path": "README.md",
-      "sha256": "aac7a8656f9da8c174c52e5548b70ff473caa6f255cf4a0b737959241b07a238"
+      "sha256": "b7e2164b324c001627dbadccecc1295912f5b101b8348f90fe3321f587c97531"
     },
     {
       "bytes": 22208,
