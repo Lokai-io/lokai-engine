@@ -34,15 +34,23 @@ Check the exact model version and device when comparing
 
 ## Voice Typing On Android
 
-The [Lokai Android app](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-android-2026.12.30.1)
+The [Lokai Android app](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-android-2026.12.30.2)
 shows a draft while you talk. If you want a second check when you pause,
-open **Voice > English keyboard dictation > Download**. Your browser downloads
+open **Voice > English dictation: Add Enhanced > Download**. Your browser downloads
 the [English Parakeet pack](https://huggingface.co/Lokai-Sovereign/Parakeet-TDT-0.6B-v2-English-Android)
 (about 662 MB). Return to the same menu and tap **Choose ZIP**. Leave it zipped.
 
-Recognition runs on your phone. This changes English keyboard dictation,
-not translation or the voice that reads replies. The receiving app gets
-the text you insert. The built-in recognizer works without the extra model.
+Recognition runs on your phone. Enhanced checks English in the keyboard,
+chat and voice translator. It does not change the speaking voice or Persian
+recognition. The receiving app gets the text you insert.
+
+**Translate > Conversation** lets you edit a misheard turn and update just
+that translation. **One phrase** lets you review before translating. Both
+work in English and Persian without a chat model.
+
+**Translate > More languages** uses your installed Qwen3 4B model for text
+outside your chat history. Search by language name and swap to translate
+back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
