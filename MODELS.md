@@ -32,6 +32,34 @@ implemented or optimized, so contributors can start from indexed weights.
 Check the exact model version and device when comparing
 [measured throughput and context](https://lokai.io/#performance).
 
+## Voice Typing On Android
+
+The [Lokai Android app](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-android-2026.12.30.1)
+shows a draft while you talk. If you want a second check when you pause,
+open **Voice > English keyboard dictation > Download**. Your browser downloads
+the [English Parakeet pack](https://huggingface.co/Lokai-Sovereign/Parakeet-TDT-0.6B-v2-English-Android)
+(about 662 MB). Return to the same menu and tap **Choose ZIP**. Leave it zipped.
+
+Recognition runs on your phone. This changes English keyboard dictation,
+not translation or the voice that reads replies. The receiving app gets
+the text you insert. The built-in recognizer works without the extra model.
+
+## DeepSeek V4.1 Flash
+
+The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.3)
+can read the original 1214 safetensors or
+[mapped Lokai MLF weights](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
+Check the model page for the index and download instructions before starting
+the 510 GB transfer. Keep the 48 weight files zipped. You only need to
+extract the small runner ZIP attached to the GitHub release.
+
+The runner sends selected experts to the CPU and can keep shared projections
+on an NVIDIA GPU. We tested with two Xeons, 187 GiB of RAM, NVMe storage
+and one RTX 3090. This is a test configuration, not a minimum requirement.
+It runs text, not images or draft prediction, and is not in the desktop picker.
+The optional Q4 conversion shrinks two lookup tables, not the whole model.
+It can change answers. The runner and weights each include their own license.
+
 ## Bring Or Extend A Model
 
 Lokai's import tools accept Safetensors, GGUF and existing MLF packs. The model

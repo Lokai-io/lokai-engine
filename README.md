@@ -6,6 +6,10 @@
 needed for that path. [Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
 and [model/import guide](MODELS.md).
 
+**New:** [Improve English voice typing on Android](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#voice-typing-on-android)
+or [run DeepSeek V4.1 Flash from mapped weights](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#deepseek-v41-flash).
+The first is an optional app feature. The second is a standalone text runner.
+
 Build and extend local inference on the hardware you have. Start with a CPU
 and no weights. Then try a real conversation with your own compatible model,
 write a provider in C, or change how a backend runs a prompt.
