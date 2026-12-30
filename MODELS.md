@@ -46,11 +46,12 @@ the text you insert. The built-in recognizer works without the extra model.
 
 ## DeepSeek V4.1 Flash
 
-The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.3)
+The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.4)
 can read the original 1214 safetensors or
 [mapped Lokai MLF weights](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
-Check the model page for the index and download instructions before starting
-the 510 GB transfer. Keep the 48 weight files zipped. You only need to
+The source-precision pack preserves all 96,085 tensors. Follow the model
+page for the index and download instructions. Keep the 48 weight files
+zipped (510 GB in total). You only need to
 extract the small runner ZIP attached to the GitHub release.
 
 The runner sends selected experts to the CPU and can keep shared projections
