@@ -46,7 +46,7 @@ the text you insert. The built-in recognizer works without the extra model.
 
 ## DeepSeek V4.1 Flash
 
-The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.4)
+The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.5)
 can read the original 1214 safetensors or
 [mapped Lokai MLF weights](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 The source-precision pack preserves all 96,085 tensors. Follow the model
@@ -58,8 +58,10 @@ The runner sends selected experts to the CPU and can keep shared projections
 on an NVIDIA GPU. We tested with two Xeons, 187 GiB of RAM, NVMe storage
 and one RTX 3090. This is a test configuration, not a minimum requirement.
 It runs text, not images or draft prediction, and is not in the desktop picker.
-The optional Q4 conversion shrinks two lookup tables, not the whole model.
-It can change answers. The runner and weights each include their own license.
+The [smaller pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
+uses Q4 for two lookup tables, not the whole model. Choose it for storage
+(418 GB instead of 510 GB), not a guaranteed speedup. It can change answers.
+The runner and weights each include their own license.
 
 ## Bring Or Extend A Model
 
