@@ -54,12 +54,26 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**Already using Lokai for Linux?** [Download the compiled Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.2/Lokai-DeepSeek-Linux-x86_64.zip)
-and place **DeepSeek** beside **App**. In the DeepSeek folder, run
+**[Lokai for Linux 2026.12.31.1](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.1)
+includes DeepSeek.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
+or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
+Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
+with `mlf.index.json`. After the one-time file check, refresh **Model Workshop**
+to try a question. This starts a fresh session without replacing your regular
+model. For a conversation, open a terminal in the **DeepSeek** folder and run
+`sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
+includes instructions for NVIDIA. No extra runner download is needed.
+
+**Older app or testing CPU optimizations?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.3/Lokai-DeepSeek-Linux-x86_64.zip)
+and extract it separately. Set `LOKAI_APP_DIR` to the absolute path of the
+Linux app's **App** folder. In the new DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
 Linux app's Python and tokenizer without changing the app. It includes
-CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.2)
+CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.3)
 for requirements, download verification and an RTX 3090 example.
+This standalone release checks volumes in parallel on detected Linux SSDs.
+Its optional `--shared-fp8-prompt` flag reuses CPU work across prompt rows.
+Neither change alters the Workshop in an existing installation.
 The latest ZIP includes the matching source and tests. On the dual Xeon
 system below, the CPU-only path reduced time to first token from 31.89 to
 10.83 seconds on one warm 20-token prompt with the original pack. It reads
