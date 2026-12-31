@@ -13,6 +13,28 @@ Use the download page for the packages actually published for each platform.
 Native libraries must match the operating system and backend; a Windows DLL
 does not become a Linux or Android library by copying it.
 
+## Start With A Goal
+
+In the Linux workspace, type a goal on **Home**. Choose **Guide me through
+setup**, then **Plan this with Lokai**. Review the draft in Partner. This asks
+for advice, not permission to start using tools.
+
+For repeated work, try **Projects > Text tools**. For example, ask Lokai
+to turn a rough packing list into a checklist, remove duplicate lines and
+tidy the spaces. Try it with sample text, check the result and save the
+tool. Choose **Use your own wording**, enter **Pack these orders** and save
+the wording. In that project, try:
+
+```text
+Use a shortcut to Pack these orders:
+Pack   pears
+Pack pears
+Deliver to market
+```
+
+The saved steps can produce two checklist items without asking a model
+to write or run new code. The wording belongs to that project.
+
 ## Find The Weights
 
 The [Lokai MLF model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
@@ -54,13 +76,15 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**[Lokai for Linux 2026.12.31.1](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.1)
+**[Lokai for Linux 2026.12.31.2](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.2)
 includes DeepSeek.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
 with `mlf.index.json`. After the one-time file check, refresh **Model Workshop**
-to try a question. This starts a fresh session without replacing your regular
-model. For a conversation, open a terminal in the **DeepSeek** folder and run
+to try a question. Each question starts with fresh context. Within the same
+session, the app can keep the weights loaded for one minute between questions
+without changing your regular model. For a conversation with follow-ups,
+open a terminal in the **DeepSeek** folder and run
 `sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
 includes instructions for NVIDIA. No extra runner download is needed.
 
