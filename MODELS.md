@@ -96,18 +96,20 @@ open a terminal in the **DeepSeek** folder and run
 `sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
 includes instructions for NVIDIA. No extra runner download is needed.
 
-**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.8/Lokai-DeepSeek-Linux-x86_64.zip)
+**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.9/Lokai-DeepSeek-Linux-x86_64.zip)
 and extract it separately. Set `LOKAI_APP_DIR` to the absolute path of the
 Linux app's **App** folder. In the new DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
 Linux app's Python and tokenizer without changing the app. It includes
-CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.8)
+CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.9)
 for requirements, download verification and an RTX 3090 example.
 This standalone release checks volumes in parallel on detected Linux SSDs.
 Its optional `--shared-fp8-prompt` flag reuses CPU work across prompt rows.
 The CPU and GPU work on different experts at the same time. This version
 reuses input data across four FP4 rows on AVX-512 CPUs and reuses GPU
 memory when swapping experts of the same shape. No new weights are needed.
+Version .9 also batches work that prepares the prompt. The default 64 rows
+are a processing block, not a context limit. [See the timing comparison](https://lokai.io/benchmarks.md#deepseek-v41-flash).
 
 For separate tasks, add `--independent-json` and send one line per request,
 for example `{"id":"first","prompt":"What is 17 + 25?"}`. Each reply has
