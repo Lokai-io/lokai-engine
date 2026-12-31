@@ -96,12 +96,12 @@ open a terminal in the **DeepSeek** folder and run
 `sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
 includes instructions for NVIDIA. No extra runner download is needed.
 
-**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.7/Lokai-DeepSeek-Linux-x86_64.zip)
+**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.8/Lokai-DeepSeek-Linux-x86_64.zip)
 and extract it separately. Set `LOKAI_APP_DIR` to the absolute path of the
 Linux app's **App** folder. In the new DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
 Linux app's Python and tokenizer without changing the app. It includes
-CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.7)
+CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.8)
 for requirements, download verification and an RTX 3090 example.
 This standalone release checks volumes in parallel on detected Linux SSDs.
 Its optional `--shared-fp8-prompt` flag reuses CPU work across prompt rows.
@@ -114,9 +114,10 @@ for example `{"id":"first","prompt":"What is 17 + 25?"}`. Each reply has
 its request ID. The runner keeps weights loaded but starts each prompt
 without earlier messages. Close input to release it. For follow-up questions
 use normal chat instead. On compatible NVIDIA cards, `--cuda-attention` is
-an optional experiment, not the default. Version .7 batches the overlapping
-history of known prompt tokens. Linux app 2026.12.31.2 includes the previous
-.6 runner; extract the optional .7 download separately to try this change.
+an optional experiment, not the default. Version .8 includes the batched
+prompt attention from .7 and aligns rounding when experts move between
+CPU and GPU. Linux app 2026.12.31.2 includes .6. The optional .8 download
+does not replace Model Workshop.
 
 On the dual Xeon and RTX 3090 below, a warm dispatch run with the Q4 lookup
 pack took 58.02 seconds to decode 313 steps versus 58.84 seconds on the
