@@ -54,7 +54,7 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.30.5)
+The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.31.1)
 can read the original 1214 safetensors or
 [mapped Lokai MLF weights](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 The source-precision pack preserves all 96,085 tensors. Follow the model
@@ -62,9 +62,17 @@ page for the index and download instructions. Keep the 48 weight files
 zipped (510 GB in total). You only need to
 extract the small runner ZIP attached to the GitHub release.
 
-The runner sends selected experts to the CPU and can keep shared projections
-on an NVIDIA GPU. We tested with two Xeons, 187 GiB of RAM, NVMe storage
-and one RTX 3090. This is a test configuration, not a minimum requirement.
+Use `--stream-json` for live text. For follow-up questions, add
+`--conversation` to keep one person's completed turns in memory. For
+independent requests, use `--stdin-lines` instead. End input to release the model.
+
+The runner can keep frequently selected experts and shared projections
+on an NVIDIA GPU while CPU workers run other experts from mapped files.
+On a repeated 64-token dispatch prompt with Q4 lookup, the new setup
+finished in 24.57 seconds versus 68.04 on the previous release, with the
+same answer and expert routes. That is one warm test, not cold startup.
+We used two Xeon Platinum 8160 CPUs, 187 GiB RAM, NVMe and one RTX 3090.
+See the release for settings and CPU-only instructions in the attached ZIP.
 It runs text, not images or draft prediction, and is not in the desktop picker.
 The [smaller pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 uses Q4 for two lookup tables, not the whole model. Choose it for storage
