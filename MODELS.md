@@ -64,23 +64,27 @@ model. For a conversation, open a terminal in the **DeepSeek** folder and run
 `sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
 includes instructions for NVIDIA. No extra runner download is needed.
 
-**Want the latest DeepSeek speed improvements?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.4/Lokai-DeepSeek-Linux-x86_64.zip)
+**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.5/Lokai-DeepSeek-Linux-x86_64.zip)
 and extract it separately. Set `LOKAI_APP_DIR` to the absolute path of the
 Linux app's **App** folder. In the new DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
 Linux app's Python and tokenizer without changing the app. It includes
-CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.4)
+CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.5)
 for requirements, download verification and an RTX 3090 example.
 This standalone release checks volumes in parallel on detected Linux SSDs.
 Its optional `--shared-fp8-prompt` flag reuses CPU work across prompt rows.
-When running on NVIDIA and CPU together, the CPU workers now start directly
-while the GPU processes other experts. No extra flag or new weights are needed.
-On the dual Xeon and RTX 3090 below, the Q4 lookup pack generated a Python
-function and tests in 67.06 seconds of decode versus 72.58 seconds with the
-previous runner (289 steps, identical tokens and expert routes). Time to first
-token was 11.12 versus 11.51 seconds. A repeated dispatch question took
-59.92 versus 74.22 seconds of decode (313 steps); the new run also read
-less from disk. Results vary with storage and cache state.
+The CPU and GPU work on different experts at the same time. This version
+reuses input data across four FP4 rows on AVX-512 CPUs and reuses GPU
+memory when swapping experts of the same shape. No new weights are needed.
+
+On the dual Xeon and RTX 3090 below, a warm dispatch run with the Q4 lookup
+pack took 58.02 seconds to decode 313 steps versus 58.84 seconds on the
+previous runner. Including time to first token, both took about 74 seconds.
+Switching tasks made a bigger difference: generating a Python function and
+tests took 101.07 seconds of decode after a switch and 59.02 on a repeat
+(289 steps, 65.47 GB versus 3 MB of disk reads). Both tasks produced the
+same tokens and expert routes across versions.
+
 This separate download does not change the Workshop in an existing installation.
 The latest ZIP includes the matching source and tests. On the dual Xeon
 system below, the CPU-only path reduced time to first token from 31.89 to
