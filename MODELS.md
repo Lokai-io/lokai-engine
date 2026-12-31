@@ -54,12 +54,16 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**Already using Lokai for Linux?** [Download the compiled Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.1/Lokai-DeepSeek-Linux-x86_64.zip)
+**Already using Lokai for Linux?** [Download the compiled Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.2/Lokai-DeepSeek-Linux-x86_64.zip)
 and place **DeepSeek** beside **App**. In the DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
 Linux app's Python and tokenizer without changing the app. It includes
-CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.1)
+CPU and NVIDIA kernels, not weights. See the [setup and GPU options](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-linux-2026.12.31.2)
 for requirements, download verification and an RTX 3090 example.
+The latest ZIP includes the matching source and tests. On the dual Xeon
+system below, the CPU-only path reduced time to first token from 31.89 to
+10.83 seconds on one warm 20-token prompt with the original pack. It reads
+the vocabulary directly instead of keeping a 2.47 GiB expanded copy.
 
 The [standalone runner and converter](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-deepseek-2026.12.31.1)
 can read the original 1214 safetensors or
