@@ -59,6 +59,18 @@ Check the exact model version and device when comparing
 Check the [Linux pack list](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog#which-packs-run-in-the-linux-app)
 before downloading weights. It distinguishes chat and image input, image
 generation, Model Workshop, and packs without a matching module in the app.
+
+| What you want to do | In the Linux app | Choose one pack |
+| --- | --- | --- |
+| Chat on CPU | Chat | Qwen3 4B Compact Q4 or Q8 |
+| Ask about text or images on NVIDIA | Chat | Qwen4 35B A3B |
+| Make an image on NVIDIA | Create > Format > FLUX.1 Schnell | Mixed Q4/Q8 (20.48 GB), Q8 (22.63 GB) or Original BF16 (33.73 GB) |
+| Try DeepSeek on a large machine | Model Workshop | V4.1 Flash 1214 lookup Q4 or original, linked below |
+
+For FLUX, leave the [ZIP and matching manifest](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog#make-images-with-flux1-schnell)
+in Downloads and select **Install from Downloads** in Create. No chat pack is required.
+The original BF16 option needs Linux app 2026.12.31.10 or newer.
+
 Qwen3.8 **Dense** 27B and Qwen3.8 **Flash Next** are different models.
 The dense download is not a substitute for a Flash Next pack.
 
@@ -84,8 +96,8 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**[Lokai for Linux 2026.12.31.2](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.2)
-includes DeepSeek.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
+**[Lokai for Linux 2026.12.31.10](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.10)
+includes the DeepSeek .9 runner.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
 with `mlf.index.json`. After the one-time file check, refresh **Model Workshop**
@@ -96,7 +108,7 @@ open a terminal in the **DeepSeek** folder and run
 `sh "Start DeepSeek.sh" "/path/to/model"`. CPU is the default. The app release
 includes instructions for NVIDIA. No extra runner download is needed.
 
-**Want the latest DeepSeek kernels?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.9/Lokai-DeepSeek-Linux-x86_64.zip)
+**Keeping the older Linux app?** [Download the optional Linux runner](https://github.com/Lokai-io/lokai-engine/releases/download/lokai-deepseek-linux-2026.12.31.9/Lokai-DeepSeek-Linux-x86_64.zip)
 and extract it separately. Set `LOKAI_APP_DIR` to the absolute path of the
 Linux app's **App** folder. In the new DeepSeek folder, run
 `sh "Start DeepSeek.sh" "/path/to/model"` to chat locally. This reuses the
@@ -116,10 +128,10 @@ for example `{"id":"first","prompt":"What is 17 + 25?"}`. Each reply has
 its request ID. The runner keeps weights loaded but starts each prompt
 without earlier messages. Close input to release it. For follow-up questions
 use normal chat instead. On compatible NVIDIA cards, `--cuda-attention` is
-an optional experiment, not the default. Version .8 includes the batched
-prompt attention from .7 and aligns rounding when experts move between
-CPU and GPU. Linux app 2026.12.31.2 includes .6. The optional .8 download
-does not replace Model Workshop.
+an optional experiment, not the default. Version .9 includes batched prompt
+attention and aligns rounding when experts move between CPU and GPU.
+Linux app 2026.12.31.2 includes .6. The standalone download doesn't update
+Model Workshop in that app.
 
 On the dual Xeon and RTX 3090 below, a warm dispatch run with the Q4 lookup
 pack took 58.02 seconds to decode 313 steps versus 58.84 seconds on the
