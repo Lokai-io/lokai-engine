@@ -70,7 +70,7 @@ generation, Model Workshop, and packs without a matching module in the app.
 
 ### Switch between Radeon and CPU
 
-In [Linux 2026.12.31.11](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.11),
+In [Linux 2026.12.31.12](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.12),
 open **Home > More tools > Local models** and install Compact Q4 once.
 Select **Choose processor** on that model, then **Check model** after
 switching. The choice applies to everyone using that installation.
@@ -78,9 +78,13 @@ switching. The choice applies to everyone using that installation.
 - **CPU** is the default. Use it for tools and longer conversations
   (up to 8,192 tokens for the prompt and reply together).
 - **Vulkan** is a chat-only trial for the AMD Radeon R9 200 / HD 7900
-  Series (RADV TAHITI) with room for a 2,650 MiB allocation. It uses a
-  2,048-token window. On our tower the model read 100.6 tokens/s and
-  generated 35.3 tokens/s on a short prompt. If the card, driver or
+  Series (RADV TAHITI) with room for a 2,650 MiB GPU allocation and
+  a 658 MiB system memory budget for the runner. Its **4,096-token**
+  window keeps 16-bit history on both the card and in system RAM.
+  On our tower it read 3,475 tokens at 53.2 tokens/s, retrieved a code,
+  and reused 3,481 rows to answer a follow-up. A separate 104-token
+  dispatch request ran at 95.6 tokens/s prefill and 32.9 tokens/s
+  decode over 359 steps. If the card, driver or
   available memory doesn't match, use CPU with the same files.
 
 These are the app's tested settings, not the model's maximum. For a
@@ -184,7 +188,7 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**[Lokai for Linux 2026.12.31.11](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.11)
+**[Lokai for Linux 2026.12.31.12](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.12)
 includes the DeepSeek runner.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
