@@ -6,7 +6,7 @@ mod template;
 use lokai_model_qwen3_cpu_module::{Qwen3CpuModelSession as Cpu, Qwen3CpuProjectionMode as Mode};
 use lokai_model_qwen3_vulkan::{
     verified::{open_pack, Q4_ID, Q8_ID},
-    Qwen3SourcePack, Session,
+    History, Qwen3SourcePack, Session,
 };
 use lokai_tokenizer::StreamingTokenDecoder;
 use std::{
@@ -35,9 +35,16 @@ fn cpu_mode() -> Mode {
 }
 
 impl Engine {
-    fn open(pack: Qwen3SourcePack, q4: bool, rows: usize, requested: &str) -> Result<Self> {
+    fn open(
+        pack: Qwen3SourcePack,
+        q4: bool,
+        rows: usize,
+        requested: &str,
+        gpu_limit: Option<u64>,
+        history: History,
+    ) -> Result<Self> {
         if requested != "cpu" {
-            let cards = match device::inventory() {
+            let mut cards = match device::inventory() {
                 Ok(c) => c,
                 Err(e) if requested == "auto" => {
                     eprintln!("Vulkan unavailable: {e}");
@@ -45,7 +52,12 @@ impl Engine {
                 }
                 Err(e) => return Err(e),
             };
-            for route in device::routes(&cards, q4, rows, requested) {
+            if let Some(limit) = gpu_limit {
+                for card in &mut cards {
+                    card.budget = card.budget.min(limit);
+                }
+            }
+            for route in device::routes(&cards, q4, rows, requested, history) {
                 let first = &route.first.name;
                 let trial = match route.second {
                     Some(b) => Session::open_split_fit(
@@ -67,8 +79,25 @@ impl Engine {
                                 b.name,
                                 gpu.receipt()["split_after_layers"]
                             );
+                        } else {
+                            let stats = gpu.receipt();
+                            if let (Some(layers), Some(device)) = (
+                                stats["layer_span"][1].as_u64(),
+                                stats["kv_device_layers"].as_u64(),
+                            ) {
+                                eprint!(" | History: {device}/{layers} layers on GPU");
+                                if device < layers {
+                                    eprint!(
+                                        ", {} in system RAM (slower at long context)",
+                                        layers - device
+                                    );
+                                }
+                            }
                         }
-                        eprintln!();
+                        eprintln!(
+                            " | {}",
+                            gpu.receipt()["kv_storage"].as_str().unwrap_or("unknown")
+                        );
                         return Ok(Self::Vulkan(Box::new(gpu)));
                     }
                     Err(e) => eprintln!("Could not open Vulkan session on {first}: {e}"),
@@ -195,15 +224,16 @@ fn run() -> Result<()> {
         }
     };
     if input == "--help" {
-        eprintln!("Usage: lokai-qwen3 FOLDER [q4|q8] [auto|cpu|vulkan|DEVICE] [CONTEXT]\nChoose the extracted model folder or your app folder. Use --devices to list Vulkan cards.");
+        eprintln!("Usage: lokai-qwen3 FOLDER [q4|q8] [auto|cpu|vulkan|DEVICE] [CONTEXT] [GPU_MIB]\nChoose the extracted model folder or your app folder. Use --devices to list Vulkan cards.\nAn explicit context can place history in system RAM on dedicated GPUs. GPU_MIB lowers the per-card memory budget.\nFor experimental compressed Vulkan history use 8192:q8 instead of 8192. This can change answers, not model files.");
         return Ok(());
     };
     if input == "--devices" {
         for c in device::inventory()? {
             println!(
-                "{}: {} MiB budget{}",
+                "{}: {} MiB budget, {} MiB host budget{}",
                 c.name,
                 c.budget >> 20,
+                c.host_budget >> 20,
                 if c.shared {
                     " (integrated, opt in with vulkan)"
                 } else {
@@ -232,6 +262,23 @@ fn run() -> Result<()> {
     };
     let requested = option("auto")?;
     let rows = option("auto")?;
+    let (rows, history) = match rows.strip_suffix(":q8") {
+        Some(_) if requested == "cpu" => return Err("Compressed history needs Vulkan.".into()),
+        Some(n) if n != "auto" => (n, History::PagedQ8),
+        Some(_) => return Err("Use a context size such as 8192:q8.".into()),
+        None => (rows.as_str(), History::PagedF16),
+    };
+    let gpu_limit = match args.next() {
+        None => None,
+        Some(_) if requested == "cpu" => return Err("GPU_MIB does not apply to CPU.".into()),
+        Some(n) => Some(
+            n.to_str()
+                .and_then(|s| s.parse::<u64>().ok())
+                .and_then(|mib| mib.checked_mul(1 << 20))
+                .filter(|n| *n != 0)
+                .ok_or("GPU_MIB must be a positive whole number of MiB.")?,
+        ),
+    };
     if args.next().is_some() {
         return Err("unexpected extra arguments".into());
     }
@@ -269,7 +316,14 @@ fn run() -> Result<()> {
     }
     let tokenizer = path.join("tokenizer.json");
     let tokenizer = tokenizer.to_str().ok_or("expected UTF-8 model path")?;
-    let mut engine = Engine::open(pack, id == Q4_ID, requested_rows, &requested)?;
+    let mut engine = Engine::open(
+        pack,
+        id == Q4_ID,
+        requested_rows,
+        &requested,
+        gpu_limit,
+        history,
+    )?;
     let capacity = match &engine {
         Engine::Cpu(c) => c.context_capacity_rows(),
         Engine::Vulkan(g) => g.capacity(),

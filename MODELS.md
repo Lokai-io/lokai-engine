@@ -95,7 +95,7 @@ The dense download is not a substitute for a Flash Next pack.
 
 ## Portable Qwen3
 
-[Download the portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.1)
+[Download the portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.2)
 to chat in a terminal on a CPU or Vulkan graphics cards. No compiler, Python,
 server or cloud account required. This is a separate local text program,
 not an update to the desktop picker. Use the full app for tools, project
@@ -113,7 +113,7 @@ access, shared workspaces and governed actions.
    Type `/quit` to exit. The runner doesn't save chats or call the network.
    Your terminal can still keep scrollback.
 
-Auto tries a single dedicated GPU, then a pair if needed, then the CPU
+Auto prefers a single dedicated GPU, then a pair if needed, then the CPU
 with the **same weights**. It uses the driver budget and measured settings
 for the Radeon Tahiti and GTX 960, not a benchmark of every possible card.
 The opening line names the actual route. Integrated graphics share RAM
@@ -130,10 +130,28 @@ backend. To request a larger window, use e.g.
 demand. The GPU reserves it at startup. Model limits are not promises that
 a window fits in available memory. No answer moves between devices mid-turn.
 
+**Longer conversations on a small card.** In the portable runner, ask
+for a window explicitly to let a dedicated Vulkan card use system RAM
+for history. Lokai tries GPU-only options first. The weights still have
+to fit on the graphics card for this fallback. If the driver cannot
+report a separate RAM budget, use a smaller window or CPU.
+
+- `./lokai-qwen3 "/path/to/folder" q4 auto 8192` requests 8,192 tokens
+  including the answer. The normal 16-bit history needs 1,152 MiB.
+- `./lokai-qwen3 "/path/to/folder" q4 vulkan 8192:q8` tries the same
+  window with 594 MiB of history. This experimental setting can change
+  answers. It does not change the Q4 weights or require another download.
+- An optional last number, e.g. `8192:q8 2650`, limits each GPU to at
+  most 2,650 MiB for the runner's allocations. It cannot raise the
+  driver's budget. On Windows use `.\lokai-qwen3.exe` in PowerShell.
+
+The opening line shows the selected device and where history lives.
+Reading it from system RAM can be slower. If speed matters more than
+length, leave the window on Auto. These switches do not change the app.
+
 To build from this repo: `cargo build --locked --release --manifest-path portable_qwen3/Cargo.toml`.
-Use the runner download's `q4.json` and `q8.json` beside the binary or the
-matching installed identities under `public_runtime/runtime_bindings/identities`.
-The engine pins the identity hashes and checks the model files before use.
+Keep the download's `q4.json` and `q8.json` beside the binary, even with
+installed weights. The engine checks the exact file lists and model files.
 
 ### What about larger models?
 

@@ -64,9 +64,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "bytes": 14811,
+      "bytes": 16893,
       "path": "MODELS.md",
-      "sha256": "fa50fbad1bf8de75db810d41b68857759f9c81e66445d76e67b69bc6f599194d"
+      "sha256": "492e48d92695630853ebdfd43bbc4eb79cc4741328f914565de31d39d89e6c72"
     },
     {
       "bytes": 467,
@@ -76,7 +76,7 @@
     {
       "bytes": 13697,
       "path": "README.md",
-      "sha256": "8c6669370119f6a81499ac6d13d61a59e60ae72ea534e5b729ca5d247a7e36ea"
+      "sha256": "eb5f14d8dfe0e0fda6c5cb1de627208a9dd8ee6a130c12aaf5ce9ea9db8994d1"
     },
     {
       "bytes": 22208,
@@ -3299,14 +3299,14 @@
       "sha256": "49777ffa418d5b5d3583ec318eb6696f004c08b1a47ff68c079f9fd80c7a7a60"
     },
     {
-      "bytes": 8219,
+      "bytes": 12384,
       "path": "portable_qwen3/src/device.rs",
-      "sha256": "3e10d4c2df7dfd8ef562fdaea05c25dfcd71c07459c199eb54f102deb4bc4af7"
+      "sha256": "6f52a8a3d77f00bc435a8958f6fe3d849d5357e494778e8ed15ce97cd1b96fd4"
     },
     {
-      "bytes": 12151,
+      "bytes": 14513,
       "path": "portable_qwen3/src/main.rs",
-      "sha256": "934950fcf941b378e6ca0072ef46755808a87819c718a2c87cbdf02d52be9318"
+      "sha256": "536a960da2c08ca163c2bf92267cb305c12ae2db011c1f3be8c65d2152037c4a"
     },
     {
       "bytes": 3584,
@@ -3352,8 +3352,8 @@
     "native/lokai_runtime_python/src/lib.rs": "04d13f0923d0511d429a898fcfff3240f7e35f978742fc2fdab192c5a0acf956",
     "portable_qwen3/Cargo.lock": "382ee8d0a9c4ea991f99651ec1f16a86ae6c42319e424df5d119125f138f5f30",
     "portable_qwen3/Cargo.toml": "49777ffa418d5b5d3583ec318eb6696f004c08b1a47ff68c079f9fd80c7a7a60",
-    "portable_qwen3/src/device.rs": "3e10d4c2df7dfd8ef562fdaea05c25dfcd71c07459c199eb54f102deb4bc4af7",
-    "portable_qwen3/src/main.rs": "934950fcf941b378e6ca0072ef46755808a87819c718a2c87cbdf02d52be9318"
+    "portable_qwen3/src/device.rs": "6f52a8a3d77f00bc435a8958f6fe3d849d5357e494778e8ed15ce97cd1b96fd4",
+    "portable_qwen3/src/main.rs": "536a960da2c08ca163c2bf92267cb305c12ae2db011c1f3be8c65d2152037c4a"
   },
   "runtime_binaries_included": false,
   "runtime_source_included": true,

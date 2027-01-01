@@ -6,7 +6,7 @@
 needed for that path. [Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
 and [model/import guide](MODELS.md).
 
-**Try Qwen3 4B on your own hardware.** The [portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.1)
+**Try Qwen3 4B on your own hardware.** The [portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.2)
 uses a CPU, a Vulkan graphics card, or two cards together. It reuses the
 app's Compact Q4 and Q8 packs. [Setup and hardware choices](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#portable-qwen3).
 

@@ -5,11 +5,13 @@ use lokai_model_qwen3_vulkan::{History, Plan};
 use std::ffi::CStr;
 
 const MIB: u64 = 1 << 20;
+const STAGING_BUDGET: u64 = 64 * MIB;
 
 #[derive(Debug, Clone)]
 pub struct Card {
     pub name: String,
     pub budget: u64,
+    pub host_budget: u64,
     pub shared: bool,
 }
 
@@ -75,11 +77,42 @@ pub fn inventory() -> Result<Vec<Card>> {
                 })
                 .max()
                 .unwrap_or(0);
+            // Only spend a fraction of a real, nonlocal host-visible heap.
+            // Integrated GPUs and drivers without live budgets keep the old policy.
+            let host_budget = if has_budget && !shared {
+                memory.memory_types[..memory.memory_type_count as usize]
+                    .iter()
+                    .filter_map(|ty| {
+                        let i = ty.heap_index as usize;
+                        let heap = memory.memory_heaps[i];
+                        let f = ty.property_flags;
+                        use vk::MemoryPropertyFlags as Flags;
+                        if !f.contains(Flags::HOST_VISIBLE)
+                            || f.intersects(
+                                Flags::DEVICE_LOCAL | Flags::LAZILY_ALLOCATED | Flags::PROTECTED,
+                            )
+                            || heap.flags.contains(vk::MemoryHeapFlags::DEVICE_LOCAL)
+                        {
+                            return None;
+                        }
+                        Some(
+                            report.heap_budget[i]
+                                .saturating_sub(report.heap_usage[i])
+                                .min(heap.size)
+                                / 2,
+                        )
+                    })
+                    .max()
+                    .unwrap_or(0)
+            } else {
+                0
+            };
             if !name.is_empty() && !name.chars().any(char::is_control) {
                 cards.push(Card {
                     name,
                     shared,
                     budget,
+                    host_budget,
                 });
             }
         }
@@ -96,8 +129,15 @@ pub struct Route<'a> {
     pub plan: Plan,
 }
 
-pub fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> Vec<Route<'a>> {
+pub fn routes<'a>(
+    cards: &'a [Card],
+    q4: bool,
+    rows: usize,
+    requested: &str,
+    history: History,
+) -> Vec<Route<'a>> {
     let mut options = vec![];
+    let mut spill = vec![];
     let mut ranked: Vec<_> = cards
         .iter()
         .filter(|c| {
@@ -110,7 +150,6 @@ pub fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> 
     ranked.sort_by_key(|c| {
         std::cmp::Reverse((!c.shared, measured_pair.then(|| c.measured()), c.budget))
     });
-    let history = History::PagedF16;
     let weights = (if q4 { 2160 } else { 4076 }) * MIB;
     for (first, second) in ranked.iter().map(|&a| (a, None)).chain(
         ranked
@@ -142,18 +181,33 @@ pub fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> 
         } else {
             rows
         };
-        if capacity < 2
-            || available < capacity.next_multiple_of(128) as u64 * history.bytes_per_row() as u64
+        if !(2..=262144).contains(&capacity) {
+            continue;
+        }
+        let kv = capacity.next_multiple_of(128) as u64 * history.bytes_per_row() as u64;
+        let offload = available < kv;
+        // An explicit window can use host-backed KV, never host-backed weights.
+        // Keep full GPU fits (including a split across cards) ahead of PCIe reads.
+        let system_bytes = if rows != 0 && second.is_none() && !first.shared {
+            first
+                .host_budget
+                .min(kv + STAGING_BUDGET)
+                .max(STAGING_BUDGET)
+        } else {
+            STAGING_BUDGET
+        };
+        if offload && (available < STAGING_BUDGET || kv - available > system_bytes - STAGING_BUDGET)
         {
             continue;
         }
         let tahiti = first.name == "AMD Radeon R9 200 / HD 7900 Series (RADV TAHITI)";
-        options.push(Route {
+        let routes = if offload { &mut spill } else { &mut options };
+        routes.push(Route {
             first,
             second,
             plan: Plan {
                 local_bytes: first.budget,
-                system_bytes: 64 * MIB,
+                system_bytes,
                 capacity,
                 device_layers: None,
                 system_weight_layers: 0,
@@ -166,18 +220,58 @@ pub fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> 
             },
         });
     }
+    options.extend(spill);
     options
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> Vec<Route<'a>> {
+        super::routes(cards, q4, rows, requested, History::PagedF16)
+    }
+    #[test]
+    fn compressed_history_can_fit_without_changing_weights() {
+        let cards = [card("discrete", 2850)];
+        assert!(routes(&cards, true, 8192, "vulkan").is_empty());
+        let planned = super::routes(&cards, true, 8192, "vulkan", History::PagedQ8);
+        assert_eq!(planned[0].plan.capacity, 8192);
+        assert_eq!(planned[0].plan.history, History::PagedQ8);
+        assert_eq!(planned[0].plan.system_bytes, STAGING_BUDGET);
+        assert!(super::routes(&cards, false, 8192, "vulkan", History::PagedQ8).is_empty());
+    }
     fn card(name: &str, mib: u64) -> Card {
         Card {
             name: name.into(),
             shared: false,
             budget: mib * MIB,
+            host_budget: 0,
         }
+    }
+    #[test]
+    fn explicit_history_can_use_ram_after_resident_routes() {
+        let mut small = card("AMD Radeon R9 200 / HD 7900 Series (RADV TAHITI)", 2650);
+        small.host_budget = 2048 * MIB;
+        let cards = [small.clone(), card("NVIDIA GeForce GTX 960", 3650)];
+        let choices = routes(&cards, true, 8192, "auto");
+        assert_eq!(choices.len(), 3);
+        assert_eq!(choices[0].first.name, cards[1].name);
+        assert!(choices[1].second.is_some());
+        let last = &choices[2];
+        assert_eq!(last.first.name, small.name);
+        assert_eq!(last.plan.capacity, 8192);
+        assert_eq!(last.plan.system_bytes, (1152 + 64) * MIB);
+        assert_eq!(last.plan.system_weight_layers, 0);
+        let solo = std::slice::from_ref(&small);
+        assert_eq!(
+            routes(solo, true, 0, "auto")[0].plan.system_bytes,
+            STAGING_BUDGET
+        );
+        assert!(routes(solo, false, 8192, "vulkan").is_empty());
+        assert!(routes(solo, true, 32768, "auto").is_empty());
+        assert!(routes(solo, true, usize::MAX, "auto").is_empty());
+        small.shared = true;
+        assert!(routes(&[small], true, 8192, "vulkan").is_empty());
     }
     #[test]
     fn prefer_measured_single_then_split_then_cpu() {
