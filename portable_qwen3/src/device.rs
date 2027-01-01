@@ -157,10 +157,11 @@ pub fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> 
                 capacity,
                 device_layers: None,
                 system_weight_layers: 0,
-                tile: 16,
+                // Keep shared-memory submissions short on small integrated GPUs.
+                tile: if first.shared { 4 } else { 16 },
                 splits: if tahiti && q4 { 8 } else { 4 },
                 single_row_splits: Some(if tahiti { 8 } else { 4 }),
-                tail_tile: Some(4),
+                tail_tile: (!first.shared).then_some(4),
                 history,
             },
         });
@@ -202,7 +203,11 @@ mod tests {
         let mut gpu = card("shared", 8192);
         gpu.shared = true;
         assert!(routes(&[gpu.clone()], true, 1280, "auto").is_empty());
-        assert_eq!(routes(&[gpu.clone()], true, 1280, "vulkan").len(), 1);
+        let integrated = [gpu.clone()];
+        let plans = routes(&integrated, true, 1280, "vulkan");
+        assert_eq!(plans.len(), 1);
+        assert_eq!(plans[0].plan.tile, 4);
+        assert_eq!(plans[0].plan.tail_tile, None);
         assert!(routes(&[gpu.clone(), gpu], true, 1280, "vulkan").is_empty());
     }
 }

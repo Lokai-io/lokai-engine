@@ -99,6 +99,9 @@ with the **same weights**. It uses the driver budget and measured settings
 for the Radeon Tahiti and GTX 960, not a benchmark of every possible card.
 The opening line names the actual route. Integrated graphics share RAM
 with the CPU and are opt-in. Start with Q4 on a 3 or 4 GB card.
+We tested dedicated Vulkan cards on Linux. On a Windows N100, CPU chat
+worked but forcing Intel UHD timed out before the first answer. Leave
+that machine on Auto. The two driver names it reports are not two GPUs.
 
 From the runner directory, use `./lokai-qwen3 --devices` to see the choices.
 Try `./lokai-qwen3 "/path/to/folder" q4 cpu` or replace `cpu` with `vulkan`
