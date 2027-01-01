@@ -2444,19 +2444,19 @@
       "sha256": "6e7022eb1cf88acf8e9e708bb5f2db6580fc6e18f5921e2e0ae9db0760242c91"
     },
     {
-      "bytes": 3236,
+      "bytes": 3261,
       "path": "native/lokai_model_qwen3_vulkan_module/src/lib.rs",
-      "sha256": "4c56540256a5838204ad995079d973d919c104028dd43e27f923f1b3973fd920"
+      "sha256": "a076f734d430b0c65930297dc5cfc9aef57819f242bc66cc66224c40ea1cadcd"
     },
     {
-      "bytes": 11056,
+      "bytes": 12470,
       "path": "native/lokai_model_qwen3_vulkan_module/src/route.rs",
-      "sha256": "c9c1f4e4d3eeac61ccff3cc644a8e195856a09b304144d06fdb4318f1b82632c"
+      "sha256": "501e7bb26bba61a7178f2868ab4e247b1485a6e66a5490f20c901d7f6a33a599"
     },
     {
-      "bytes": 21465,
+      "bytes": 21560,
       "path": "native/lokai_model_qwen3_vulkan_module/src/runtime.rs",
-      "sha256": "5b095ad7789a6e67703d4fbb52b4d70f75e72e5c1efe4e6014197893f74378f7"
+      "sha256": "9ff4723e1a74d18bd596a372b736f63e3fb0be006bf72fff865bb67afea66f1e"
     },
     {
       "bytes": 2591,

@@ -54,7 +54,7 @@ fn manifest() -> &'static [u8] {
         "ownership":{
             "sealed_phase_a_activation":true,"per_work_phase_a_authority_reseal":true,
             "cross_request_kv_continuation":true,"vulkan_resident_graph":true,"phase_a_hardware_snapshot":true,
-            "numeric_literal_repetition":true,
+            "numeric_literal_repetition":true,"vulkan_q8_history":true,
             "mlf_catalog":true,"persistent_activation_owner":true,"reusable_sequential_owner":true,
             "independent_work_state_rearm":true,"persistent_kv":true,"native_token_feedback":true,
             "terminal_prompt_output_head_only":true,"native_stop_token_control":true,

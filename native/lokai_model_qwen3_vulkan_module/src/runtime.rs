@@ -355,6 +355,7 @@ impl Execution {
         warden["source_stop_reason"] = json!(stop);
         warden["source"] = json!("sealed_native_module_receipt");
         report["warden"] = warden;
+        let storage = self.launch["kv_storage"].as_str().ok_or(FAILED)?;
         let mut lifecycle = json!({
             "cache_rows_before":turn.rows_before,"cache_rows_after":turn.committed_rows,
             "rows_computed_before_commit":turn.rows_after,"context_capacity_rows":capacity,
@@ -367,7 +368,8 @@ impl Execution {
             "prompt_prefill_chunk_count":turn.prompt_tiles,"prompt_prefill_chunked":turn.prompt_tiles>1,
             "decode_steps_per_second":per_second(steps-1,turn.decode_us),
             "prompt_tokens_per_second":per_second(turn.prompt,turn.prompt_us),
-            "decode_projection_path":"resident_vulkan_packed","decode_attention_path":"resident_vulkan_paged_f16"
+            "decode_projection_path":"resident_vulkan_packed",
+            "decode_attention_path":format!("resident_vulkan_{storage}")
         });
         report
             .as_object_mut()

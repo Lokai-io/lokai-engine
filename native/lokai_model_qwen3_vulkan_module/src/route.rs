@@ -27,6 +27,29 @@ pub struct VulkanRoute {
     pub splits: usize,
     pub single_row_splits: Option<usize>,
     pub tail_tile: Option<usize>,
+    #[serde(default, skip_serializing_if = "HistoryFormat::is_default")]
+    pub kv_storage: HistoryFormat,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum HistoryFormat {
+    #[default]
+    PagedF16,
+    PagedQ8PerHead,
+}
+
+impl HistoryFormat {
+    fn is_default(&self) -> bool {
+        *self == Self::PagedF16
+    }
+
+    fn history(self) -> History {
+        match self {
+            Self::PagedF16 => History::PagedF16,
+            Self::PagedQ8PerHead => History::PagedQ8,
+        }
+    }
 }
 
 impl VulkanRoute {
@@ -173,7 +196,7 @@ impl Locator {
             splits: v.splits,
             tail_tile: v.tail_tile,
             single_row_splits: v.single_row_splits,
-            history: History::PagedF16,
+            history: v.kv_storage.history(),
         };
         let second = v
             .second
@@ -232,6 +255,24 @@ mod tests {
             splits: 4,
             single_row_splits: Some(8),
             tail_tile: Some(4),
+            kv_storage: HistoryFormat::default(),
+        }
+    }
+
+    #[test]
+    fn old_plans_keep_their_encoding_and_q8_is_explicit() {
+        let mut old = json!(route());
+        assert!(old.get("kv_storage").is_none());
+        let parsed: VulkanRoute = serde_json::from_value(old.clone()).unwrap();
+        assert_eq!(parsed.kv_storage.history(), History::PagedF16);
+        assert_eq!(json!(parsed), old);
+        old["kv_storage"] = json!("paged_q8_per_head");
+        let parsed: VulkanRoute = serde_json::from_value(old.clone()).unwrap();
+        assert_eq!(parsed.kv_storage.history(), History::PagedQ8);
+        assert_eq!(json!(parsed), old);
+        for bad in [json!("q4"), json!(null), json!(true)] {
+            old["kv_storage"] = bad;
+            assert!(serde_json::from_value::<VulkanRoute>(old.clone()).is_err());
         }
     }
 
