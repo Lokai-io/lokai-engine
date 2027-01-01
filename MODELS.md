@@ -63,9 +63,28 @@ generation, Model Workshop, and packs without a matching module in the app.
 | What you want to do | In the Linux app | Choose one pack |
 | --- | --- | --- |
 | Chat on CPU | Chat | Qwen3 4B Compact Q4 or Q8 |
+| Chat on a supported Radeon | Local models > Choose processor > Vulkan | Qwen3 4B Compact Q4 |
 | Ask about text or images on NVIDIA | Chat | Qwen4 35B A3B |
 | Make an image on NVIDIA | Create > Format > FLUX.1 Schnell | Mixed Q4/Q8 (20.48 GB), Q8 (22.63 GB) or Original BF16 (33.73 GB) |
 | Try DeepSeek on a large machine | Model Workshop | V4.1 Flash 1214 lookup Q4 or original, linked below |
+
+### Switch between Radeon and CPU
+
+In [Linux 2026.12.31.11](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.11),
+open **Home > More tools > Local models** and install Compact Q4 once.
+Select **Choose processor** on that model, then **Check model** after
+switching. The choice applies to everyone using that installation.
+
+- **CPU** is the default. Use it for tools and longer conversations
+  (up to 8,192 tokens for the prompt and reply together).
+- **Vulkan** is a chat-only trial for the AMD Radeon R9 200 / HD 7900
+  Series (RADV TAHITI) with room for a 2,650 MiB allocation. It uses a
+  2,048-token window. On our tower the model read 100.6 tokens/s and
+  generated 35.3 tokens/s on a short prompt. If the card, driver or
+  available memory doesn't match, use CPU with the same files.
+
+These are the app's tested settings, not the model's maximum. For a
+custom context or a different GPU, see [Portable Qwen3](#portable-qwen3).
 
 For FLUX, leave the [ZIP and matching manifest](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog#make-images-with-flux1-schnell)
 in Downloads and select **Install from Downloads** in Create. No chat pack is required.
@@ -147,8 +166,8 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**[Lokai for Linux 2026.12.31.10](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.10)
-includes the DeepSeek .9 runner.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
+**[Lokai for Linux 2026.12.31.11](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.11)
+includes the DeepSeek runner.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
 with `mlf.index.json`. After the one-time file check, refresh **Model Workshop**
