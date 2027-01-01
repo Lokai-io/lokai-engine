@@ -1,0 +1,18 @@
+[package]
+name = "lokai-qwen3"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ash = "=0.38.0"
+serde_json = "1"
+lokai_backend_vulkan = { path = "../native/lokai_backend_vulkan" }
+lokai_model_qwen3_cpu_module = { path = "../native/lokai_model_qwen3_cpu", features = ["optimized-x86"] }
+lokai_model_qwen3_vulkan = { path = "../native/lokai_model_qwen3_vulkan" }
+lokai_runtime_cpu_pool = { path = "../native/lokai_runtime_cpu_pool" }
+lokai_tokenizer = { path = "../native/lokai_tokenizer" }
+
+[profile.release]
+strip = true

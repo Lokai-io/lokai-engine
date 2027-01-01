@@ -6,9 +6,13 @@
 needed for that path. [Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
 and [model/import guide](MODELS.md).
 
-**New:** [Improve English voice typing on Android](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#voice-typing-on-android)
+**Try Qwen3 4B on your own hardware.** The [portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.1)
+uses a CPU, a Vulkan graphics card, or two cards together. It reuses the
+app's Compact Q4 and Q8 packs. [Setup and hardware choices](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#portable-qwen3).
+
+[Improve English voice typing on Android](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#voice-typing-on-android)
 or [run DeepSeek V4.1 Flash from mapped weights](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#deepseek-v41-flash).
-The first is an optional app feature. The second is a standalone text runner.
+The Linux app also includes a CPU-first DeepSeek runner in Model Workshop.
 
 **Build with us.** What can Lokai do on your hardware? Try the CPU example
 below without downloading a model, [tell us what worked or broke](https://github.com/Lokai-io/lokai-engine/issues/new),

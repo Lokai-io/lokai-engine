@@ -74,6 +74,54 @@ The original BF16 option needs Linux app 2026.12.31.10 or newer.
 Qwen3.8 **Dense** 27B and Qwen3.8 **Flash Next** are different models.
 The dense download is not a substitute for a Flash Next pack.
 
+## Portable Qwen3
+
+[Download the portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.1)
+to chat in a terminal on a CPU or Vulkan graphics cards. No compiler, Python,
+server or cloud account required. This is a separate local text program,
+not an update to the desktop picker. Use the full app for tools, project
+access, shared workspaces and governed actions.
+
+1. Extract the runner. Keep its two small JSON file lists with the program.
+2. Use your existing Lokai model folder, or extract one model ZIP:
+   [Compact Q4, 2.28 GB](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/c583164e5158559970f46393157680c3ac91068a/packs/qwen3_4b_instruct_2507_q4_0_all_rank2_candidate/lokai-q4-test.zip?download=true)
+   or [Q8, 4.30 GB](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog/resolve/8509e028596f7dd1b1c9986162a97124523cacbc/packs/qwen3_4b_instruct_2507_q8/qwen3_4b_instruct_2507_q8.public_runtime_pack.zip?download=true).
+   Keep each extracted pack in its own folder. The app still imports ZIPs.
+3. Run `lokai-qwen3` from a terminal. Enter the folder you extracted into
+   or the folder containing `public_runtime`. Press Enter for Q4 or type
+   `q8`. File checks on a hard drive can take a couple of minutes.
+4. Ask a question. Try a follow-up, then `/new` for a clean conversation.
+   Type `/quit` to exit. The runner doesn't save chats or call the network.
+   Your terminal can still keep scrollback.
+
+Auto tries a single dedicated GPU, then a pair if needed, then the CPU
+with the **same weights**. It uses the driver budget and measured settings
+for the Radeon Tahiti and GTX 960, not a benchmark of every possible card.
+The opening line names the actual route. Integrated graphics share RAM
+with the CPU and are opt-in. Start with Q4 on a 3 or 4 GB card.
+
+From the runner directory, use `./lokai-qwen3 --devices` to see the choices.
+Try `./lokai-qwen3 "/path/to/folder" q4 cpu` or replace `cpu` with `vulkan`
+or a quoted device name. An explicit choice won't switch to a different
+backend. To request a larger window, use e.g.
+`./lokai-qwen3 "/path/to/folder" q8 auto 16384`. The CPU grows history on
+demand. The GPU reserves it at startup. Model limits are not promises that
+a window fits in available memory. No answer moves between devices mid-turn.
+
+To build from this repo: `cargo build --locked --release --manifest-path portable_qwen3/Cargo.toml`.
+Use the runner download's `q4.json` and `q8.json` beside the binary or the
+matching installed identities under `public_runtime/runtime_bindings/identities`.
+The engine pins the identity hashes and checks the model files before use.
+
+### What about larger models?
+
+DeepSeek in the Linux app runs on CPU by default; see the requirements
+below. Qwen4 35B chat in that app requires NVIDIA. For the original
+Bonsai 27B Q1 pack, [the CUDA source example](HARDWARE.md) is separate from
+the app. Earlier Bonsai tests on an Intel mini PC and an Android phone used
+CPU execution and Vulkan for parts of prompt processing. They are not
+Bonsai options in this runner or the current Android app.
+
 ## Voice Typing On Android
 
 The [Lokai Android app](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-android-2026.12.30.2)

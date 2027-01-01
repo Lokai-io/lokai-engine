@@ -64,9 +64,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "bytes": 6739,
+      "bytes": 14598,
       "path": "MODELS.md",
-      "sha256": "4735a2c6f3fa80a0a1b788768f537028004661fa98431730728d91b93bea1f97"
+      "sha256": "8c526cc8425338202d405644d1b839f77d209a0dfaf604a8bc5d8c814b056b66"
     },
     {
       "bytes": 467,
@@ -74,9 +74,9 @@
       "sha256": "7db175fa008cb1e3d62dc397e4547b73a39e47f52b256480fed10db3f8d3b866"
     },
     {
-      "bytes": 13347,
+      "bytes": 13697,
       "path": "README.md",
-      "sha256": "b7e2164b324c001627dbadccecc1295912f5b101b8348f90fe3321f587c97531"
+      "sha256": "8c6669370119f6a81499ac6d13d61a59e60ae72ea534e5b729ca5d247a7e36ea"
     },
     {
       "bytes": 22208,
@@ -3289,6 +3289,26 @@
       "sha256": "ef470b05dde1bd59168dad048fb3325f13532da28c24dc7f5009482899af5b06"
     },
     {
+      "bytes": 17906,
+      "path": "portable_qwen3/Cargo.lock",
+      "sha256": "382ee8d0a9c4ea991f99651ec1f16a86ae6c42319e424df5d119125f138f5f30"
+    },
+    {
+      "bytes": 562,
+      "path": "portable_qwen3/Cargo.toml",
+      "sha256": "49777ffa418d5b5d3583ec318eb6696f004c08b1a47ff68c079f9fd80c7a7a60"
+    },
+    {
+      "bytes": 7927,
+      "path": "portable_qwen3/src/device.rs",
+      "sha256": "87871b2de067698e305036c2bbe7203663b8433201e384b09b5bc960c1ed9e6c"
+    },
+    {
+      "bytes": 12151,
+      "path": "portable_qwen3/src/main.rs",
+      "sha256": "934950fcf941b378e6ca0072ef46755808a87819c718a2c87cbdf02d52be9318"
+    },
+    {
       "bytes": 3584,
       "path": "projects/lokai_runtime_checks/fixtures/qwen4_35b_a3b_config.json",
       "sha256": "5bbb783268f9bde0ee8e8cb732e0be8b9815c6629213ebb341ca56e9dd016003"
@@ -3304,9 +3324,9 @@
       "sha256": "53bb711ad193c5339ee85c3373b766c8de5ff5636f36e6f15434d46512bb543b"
     },
     {
-      "bytes": 4368,
+      "bytes": 4843,
       "path": "updates/COMPACT_AND_FLASH.md",
-      "sha256": "b3838e90a33cd639344f70cabffc7875116a144d0ebab80782f37fa7085af00d"
+      "sha256": "8eb9c2e68b44d26322bbd17814afd141df1262af7ae04ba214a16d87c9f01611"
     },
     {
       "bytes": 2816,
@@ -3329,7 +3349,11 @@
   "reviewed_source_additions": {
     "native/lokai_runtime_python/Cargo.lock": "8945bcb35ea633ca1fcfc6807a157bfe6b74630e451ca64ec58cb56ac82dc67c",
     "native/lokai_runtime_python/Cargo.toml": "3b1c686fea739c5c3571282ac89bde1ab0c8b4008af4642db6bfabcd73eb22b4",
-    "native/lokai_runtime_python/src/lib.rs": "04d13f0923d0511d429a898fcfff3240f7e35f978742fc2fdab192c5a0acf956"
+    "native/lokai_runtime_python/src/lib.rs": "04d13f0923d0511d429a898fcfff3240f7e35f978742fc2fdab192c5a0acf956",
+    "portable_qwen3/Cargo.lock": "382ee8d0a9c4ea991f99651ec1f16a86ae6c42319e424df5d119125f138f5f30",
+    "portable_qwen3/Cargo.toml": "49777ffa418d5b5d3583ec318eb6696f004c08b1a47ff68c079f9fd80c7a7a60",
+    "portable_qwen3/src/device.rs": "87871b2de067698e305036c2bbe7203663b8433201e384b09b5bc960c1ed9e6c",
+    "portable_qwen3/src/main.rs": "934950fcf941b378e6ca0072ef46755808a87819c718a2c87cbdf02d52be9318"
   },
   "runtime_binaries_included": false,
   "runtime_source_included": true,
