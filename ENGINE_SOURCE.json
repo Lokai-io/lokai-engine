@@ -2319,14 +2319,14 @@
       "sha256": "325f67c51fc2e6c52d87c167de1795585a496f2442f04b934f5fd221af0c5b61"
     },
     {
-      "bytes": 398,
+      "bytes": 426,
       "path": "native/lokai_model_qwen3_vulkan/examples/attention_check.rs",
-      "sha256": "b687054acf4773688ce9f62c3d90a6968ab79a5d675f1dfd4192cfabd60073c6"
+      "sha256": "43ad75507b4d1d66b036c0dab3c2b1206fb4f1cdcc22b5eb8a671fac0fb9fde6"
     },
     {
-      "bytes": 20343,
+      "bytes": 20469,
       "path": "native/lokai_model_qwen3_vulkan/examples/runner/mod.rs",
-      "sha256": "5729bba55ddb170f978403cd70453fa76a00242cf7d2be9d2e2659eff57e1ed4"
+      "sha256": "988f827912ffa703624f2b26c7a3a362e53bca044c4f6e215e8c7ae57848dcb2"
     },
     {
       "bytes": 1291,
@@ -2339,9 +2339,9 @@
       "sha256": "12e4b2ecec88bf6cf3f2b60e7d02ea7c63f8cae75c4f6dc1cb9574623bd4b377"
     },
     {
-      "bytes": 6963,
+      "bytes": 7864,
       "path": "native/lokai_model_qwen3_vulkan/src/attention_check.rs",
-      "sha256": "8b00211b639ed1d83b43d9ad130dd52ddf430c0978cc1c225f34535d67ae9194"
+      "sha256": "2df58da6bd58cf766230dfa76afb059f0933d5629ae6105245a42bf83819e31a"
     },
     {
       "bytes": 9298,
@@ -2349,9 +2349,9 @@
       "sha256": "3dee5f16917f3786766c299e4198a1a09b08241b1978fe0ebe86d942eebd058b"
     },
     {
-      "bytes": 55720,
+      "bytes": 62273,
       "path": "native/lokai_model_qwen3_vulkan/src/lib.rs",
-      "sha256": "752f9ea209ad14238d1ea600f90fc2800809b6e99413767902df8419630c12d2"
+      "sha256": "58eedcd1ee6d4dba9a695bcc9496d8258fff2c9d48cdab95f2d1687c176742a5"
     },
     {
       "bytes": 14241,
@@ -2379,14 +2379,14 @@
       "sha256": "232c72463c30b4797ca0362fe780c54331566a11f738904f0bab84487b5a57c2"
     },
     {
-      "bytes": 1992,
+      "bytes": 2000,
       "path": "native/lokai_model_qwen3_vulkan/src/vulkan/grouped.wgsl",
-      "sha256": "5bb4ea2ce3a9e14ee70b43a360baf204b4e390456065c114fc4fdad10dffb605"
+      "sha256": "90334646ab08b347a880239c8ad84a5c55e3552550e905a5a70d682955787dc8"
     },
     {
-      "bytes": 356,
+      "bytes": 327,
       "path": "native/lokai_model_qwen3_vulkan/src/vulkan/keys_f16.wgsl",
-      "sha256": "dbe69c87c1faf11f6b9bdc7bbcbb4944580a4e1f8eb783a04c65fc68cdb9c905"
+      "sha256": "4a4729e31d7d6ce6302e640ab96da5b3d77a3b210123c2fcf2255d5c3d0ae2b8"
     },
     {
       "bytes": 919,
@@ -2409,9 +2409,9 @@
       "sha256": "d1e7ba4652c18c9fdd75ecc3788ad07928b3d1a79318ac8bf577efdbe9d6da68"
     },
     {
-      "bytes": 450,
+      "bytes": 413,
       "path": "native/lokai_model_qwen3_vulkan/src/vulkan/write_f16.wgsl",
-      "sha256": "627a9b5d167ee018cf847a0c2f6ddd7c5a308bb1ad79e7757d99a0ae657bd170"
+      "sha256": "49da5a8c8116d5815fda5c684edbc4f021c68d26b165227673da128670f78e45"
     },
     {
       "bytes": 1127,
@@ -2449,9 +2449,9 @@
       "sha256": "a076f734d430b0c65930297dc5cfc9aef57819f242bc66cc66224c40ea1cadcd"
     },
     {
-      "bytes": 12470,
+      "bytes": 13038,
       "path": "native/lokai_model_qwen3_vulkan_module/src/route.rs",
-      "sha256": "501e7bb26bba61a7178f2868ab4e247b1485a6e66a5490f20c901d7f6a33a599"
+      "sha256": "6df1432297df4c29073f815759a7bf597a7fb7b988fef23f189dfb93b5cfd686"
     },
     {
       "bytes": 21560,
@@ -3299,14 +3299,14 @@
       "sha256": "49777ffa418d5b5d3583ec318eb6696f004c08b1a47ff68c079f9fd80c7a7a60"
     },
     {
-      "bytes": 12384,
+      "bytes": 13069,
       "path": "portable_qwen3/src/device.rs",
-      "sha256": "6f52a8a3d77f00bc435a8958f6fe3d849d5357e494778e8ed15ce97cd1b96fd4"
+      "sha256": "22ac0c4ab93dd413966a0b19c3c44a7402172297e8fe80b1071bcc3b9593898a"
     },
     {
-      "bytes": 14513,
+      "bytes": 14851,
       "path": "portable_qwen3/src/main.rs",
-      "sha256": "536a960da2c08ca163c2bf92267cb305c12ae2db011c1f3be8c65d2152037c4a"
+      "sha256": "a9a6964c01a3dd6426866e4ac8075d1186c88c1063fabf7df83d71fabad1104a"
     },
     {
       "bytes": 3584,

@@ -3,7 +3,6 @@
 use super::*;
 
 const TILE: usize = 4;
-const PAGES: usize = 2;
 const D: usize = 128;
 const HEADS: usize = 32;
 const KD: usize = 8 * D;
@@ -57,10 +56,15 @@ fn reference(history: History, rows: &[usize], head: usize) -> [f64; D] {
     let query = rotate(*rows.last().unwrap(), head * D, 0);
     let mut scores = Vec::new();
     let mut values = Vec::new();
-    for &row in rows {
-        let key = stored(history, rotate(row, QD + kh, D));
+    for (index, &row) in rows.iter().enumerate() {
+        let format = match history {
+            History::RecentF16 if index / 128 + 1 >= (rows.len() - 1) / 128 => History::PagedF16,
+            History::RecentF16 => History::PagedQ8,
+            _ => history,
+        };
+        let key = stored(format, rotate(row, QD + kh, D));
         let val = stored(
-            history,
+            format,
             std::array::from_fn(|i| sample(row, QD + KD + kh + i) as f64),
         );
         let dot = query.iter().zip(key).map(|(q, k)| q * k).sum::<f64>();
@@ -81,9 +85,10 @@ fn reference(history: History, rows: &[usize], head: usize) -> [f64; D] {
 }
 
 pub(super) fn check(gpu: &mut Arena, history: History) -> Result<Value> {
-    let pages = if history.paged() { PAGES } else { 0 };
-    let size = PAGES * 128 * history.layer_row_bytes();
-    let p = gpu.allocate((2 + TILE * 129) * 4, Placement::Mailbox)?;
+    let capacity_pages = if history == History::RecentF16 { 7 } else { 2 };
+    let pages = if history.paged() { capacity_pages } else { 0 };
+    let size = history.layer_bytes(capacity_pages * 128);
+    let p = gpu.allocate(history.param_words(TILE) * 4, Placement::Mailbox)?;
     let qkv = gpu.allocate(TILE * WIDTH * 4, Placement::Mailbox)?;
     let scale = gpu.allocate(2 * D * 4, Placement::Mailbox)?;
     gpu.write(
@@ -98,8 +103,8 @@ pub(super) fn check(gpu: &mut Arena, history: History) -> Result<Value> {
     let seed = unsafe { gpu.record(&[store()])? };
     let mut cmds = vec![store()];
     if history.paged() {
-        let scratch = gpu.allocate(TILE * 8 * PAGES * 130 * 16, Placement::Device)?;
-        let att = kernel(gpu, &grouped_attention(history, pages))?;
+        let scratch = gpu.allocate(TILE * 8 * pages * 130 * 16, Placement::Device)?;
+        let att = kernel(gpu, &grouped_attention(history, pages, TILE))?;
         let reduce = kernel(
             gpu,
             &paged_source(include_str!("vulkan/combine.wgsl"), pages),
@@ -117,13 +122,25 @@ pub(super) fn check(gpu: &mut Arena, history: History) -> Result<Value> {
     let mut logical = Vec::new();
     // Seed the first page, then span the boundary in one partial tile.
     // The final two submissions overwrite a live suffix and leave stale rows after it.
-    let spans = (0..124).step_by(TILE).map(|i| (i, TILE, i, i == 0)).chain([
-        (124, 2, 124, false),
-        (126, 3, 126, true),
-        (129, 1, 129, true),
-        (127, 2, 271, true),
-        (1, 1, 389, true),
-    ]);
+    let mut hot = HotPages::default();
+    let mut spans: Vec<_> = (0..124)
+        .step_by(TILE)
+        .map(|i| (i, TILE, i, i == 0))
+        .chain([
+            (124, 2, 124, false),
+            (126, 3, 126, true),
+            (129, 1, 129, true),
+        ])
+        .collect();
+    if history == History::RecentF16 {
+        spans.extend(
+            (130..770)
+                .step_by(TILE)
+                .map(|i| (i, TILE, i, i == 254 || i == 766)),
+        );
+        spans.push((130, 2, 777, true));
+    }
+    spans.extend([(127, 2, 271, true), (1, 1, 389, true)]);
     for (start, count, seq, test) in spans {
         logical.truncate(start);
         let mut params = vec![start as u32, count as u32];
@@ -136,6 +153,12 @@ pub(super) fn check(gpu: &mut Arena, history: History) -> Result<Value> {
                 let (sn, cs) = rotation(row, c);
                 params.extend([sn.to_bits(), cs.to_bits()]);
             }
+        }
+        if history == History::RecentF16 {
+            if start == 130 || seq != start {
+                hot.retain(start)?;
+            }
+            params.extend(hot.tile(start, count));
         }
         gpu.write(qkv, &src)?;
         gpu.write(p, &params)?;
@@ -173,7 +196,7 @@ pub(super) fn check(gpu: &mut Arena, history: History) -> Result<Value> {
     }
     // Quantizer tie-breaking at a bin boundary can differ from f64 by one bin.
     let tolerance = match history {
-        History::PagedQ8 => 0.011,
+        History::PagedQ8 | History::RecentF16 => 0.011,
         History::PagedF16 => 0.0015,
         _ => 0.00003,
     };

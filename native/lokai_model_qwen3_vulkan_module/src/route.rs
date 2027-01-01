@@ -37,6 +37,7 @@ pub enum HistoryFormat {
     #[default]
     PagedF16,
     PagedQ8PerHead,
+    PagedQ8RecentF16,
 }
 
 impl HistoryFormat {
@@ -48,6 +49,7 @@ impl HistoryFormat {
         match self {
             Self::PagedF16 => History::PagedF16,
             Self::PagedQ8PerHead => History::PagedQ8,
+            Self::PagedQ8RecentF16 => History::RecentF16,
         }
     }
 }
@@ -221,7 +223,7 @@ impl Locator {
             "arena":s["arena"],"layer_span":s["layer_span"],"kv_device_layers":s["kv_device_layers"],
             "reader_wait_us":s["reader_wait_us"],"check_ms":s["check_ms"],"upload_and_pack_ms":s["upload_and_pack_ms"],"record_ms":s["record_ms"]
         })).collect::<Vec<_>>();
-        let launch = json!({
+        let mut launch = json!({
             "device_identity_sha256":hex(&hw.device_identity_sha256),"hardware_snapshot_sha256":expected,
             "source_identity_sha256":audit["identity"],"identity_manifest_sha256":IDENTITY,
             "startup_us":start.elapsed().as_micros() as u64,"verified_us":verified_us,
@@ -231,6 +233,10 @@ impl Locator {
             "splits":audit["splits"],"single_row_splits":audit["single_row_splits"],
             "kv_row_bytes":audit["kv_row_bytes"],"cpu_token_projections":0
         });
+        if v.kv_storage == HistoryFormat::PagedQ8RecentF16 {
+            launch["kv_recent_pages"] = audit["kv_recent_pages"].clone();
+            launch["kv_extra_bytes_per_layer"] = audit["kv_extra_bytes_per_layer"].clone();
+        }
         Ok((Conversation::new(session)?, launch))
     }
 }
@@ -269,6 +275,10 @@ mod tests {
         old["kv_storage"] = json!("paged_q8_per_head");
         let parsed: VulkanRoute = serde_json::from_value(old.clone()).unwrap();
         assert_eq!(parsed.kv_storage.history(), History::PagedQ8);
+        assert_eq!(json!(parsed), old);
+        old["kv_storage"] = json!("paged_q8_recent_f16");
+        let parsed: VulkanRoute = serde_json::from_value(old.clone()).unwrap();
+        assert_eq!(parsed.kv_storage.history(), History::RecentF16);
         assert_eq!(json!(parsed), old);
         for bad in [json!("q4"), json!(null), json!(true)] {
             old["kv_storage"] = bad;

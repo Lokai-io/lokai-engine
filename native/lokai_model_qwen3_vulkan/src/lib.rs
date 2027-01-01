@@ -27,19 +27,95 @@ pub enum History {
     PagedF32,
     PagedF16,
     PagedQ8,
+    /// Experimental: Q8 backing with two recent pages read at FP16.
+    RecentF16,
+}
+
+const HOT_SLOTS: usize = 5;
+
+#[derive(Clone, Copy, Default)]
+struct HotPages {
+    pages: [Option<usize>; HOT_SLOTS],
+    pinned: [bool; HOT_SLOTS],
+}
+
+impl HotPages {
+    // Preserve the committed turn across arbitrary speculative appends. Within
+    // a partially filled page, new writes only touch the uncommitted suffix.
+    fn retain(&mut self, rows: usize) -> Result<()> {
+        let end = rows.div_ceil(128);
+        let mut pinned = [false; HOT_SLOTS];
+        for page in end.saturating_sub(2)..end {
+            let slot = self
+                .pages
+                .iter()
+                .position(|p| *p == Some(page))
+                .ok_or("FP16 history no longer available for this rewind")?;
+            pinned[slot] = true;
+        }
+        self.pinned = pinned;
+        for (page, keep) in self.pages.iter_mut().zip(pinned) {
+            if !keep {
+                *page = None;
+            }
+        }
+        Ok(())
+    }
+
+    fn tile(&mut self, start: usize, count: usize) -> [u32; 3] {
+        // A <=32-row tile needs its first page, its predecessor and possibly
+        // its successor. Two other slots may be reserved for rollback.
+        let first = (start / 128).saturating_sub(1);
+        let live = first..=(start + count - 1) / 128;
+        let mut slots = [0; 3];
+        for page in live.clone() {
+            let slot = self
+                .pages
+                .iter()
+                .position(|p| *p == Some(page))
+                .unwrap_or_else(|| {
+                    (0..HOT_SLOTS)
+                        .find(|&i| {
+                            !self.pinned[i] && !self.pages[i].is_some_and(|p| live.contains(&p))
+                        })
+                        .unwrap()
+                });
+            self.pages[slot] = Some(page);
+            slots[page - first] = slot as u32;
+        }
+        slots
+    }
 }
 
 impl History {
+    /// Backing storage only. Add fixed_bytes once per complete model.
     pub fn bytes_per_row(self) -> usize {
         LAYERS * self.layer_row_bytes()
+    }
+
+    pub fn fixed_bytes(self) -> usize {
+        LAYERS * self.layer_bytes(0)
     }
 
     fn layer_row_bytes(self) -> usize {
         match self {
             Self::LinearF32 | Self::PagedF32 => 8 * 2 * 128 * 4,
             Self::PagedF16 => 8 * 2 * 128 * 2,
-            Self::PagedQ8 => 8 * 2 * (128 + 4),
+            Self::PagedQ8 | Self::RecentF16 => 8 * 2 * (128 + 4),
         }
+    }
+
+    fn layer_bytes(self, physical: usize) -> usize {
+        let extra = if self == Self::RecentF16 {
+            HOT_SLOTS * 128 * Self::PagedF16.layer_row_bytes()
+        } else {
+            0
+        };
+        physical * self.layer_row_bytes() + extra
+    }
+
+    fn param_words(self, tile: usize) -> usize {
+        2 + tile * 129 + if self == Self::RecentF16 { 3 } else { 0 }
     }
 
     fn paged(self) -> bool {
@@ -52,6 +128,7 @@ impl History {
             Self::PagedF32 => "paged_f32",
             Self::PagedF16 => "paged_f16",
             Self::PagedQ8 => "paged_q8_per_head",
+            Self::RecentF16 => "paged_q8_recent_f16",
         }
     }
 }
@@ -214,24 +291,55 @@ fn positions(tile: usize, pages: usize, history: History) -> String {
         cache[value + 64u] = qkv[offset + 1088u];"
         }
         History::PagedF16 => include_str!("vulkan/write_f16.wgsl"),
-        History::PagedQ8 => include_str!("vulkan/write_q8.wgsl"),
+        History::PagedQ8 | History::RecentF16 => include_str!("vulkan/write_q8.wgsl"),
     };
-    let packed = matches!(history, History::PagedF16 | History::PagedQ8);
-    let shared = if history == History::PagedQ8 {
+    let packed = matches!(
+        history,
+        History::PagedF16 | History::PagedQ8 | History::RecentF16
+    );
+    let shared = if matches!(history, History::PagedQ8 | History::RecentF16) {
         "var<workgroup> pairs: array<vec4<f32>, 64>;
          var<workgroup> limits: array<vec2<f32>, 64>;"
     } else {
         ""
     };
-    include_str!("vulkan/rope.wgsl")
+    let recent = history == History::RecentF16;
+    let f16_base = if recent {
+        "$PAGESu * 8u * 8448u + ((head - 32u) * $SLOTSu + hot_slot(pos / 128u)) * 16384u"
+    } else {
+        "((head - 32u) * $PAGESu + pos / 128u) * 16384u"
+    };
+    let combined;
+    let write = if recent {
+        combined = format!("{write}\n{}", include_str!("vulkan/write_f16.wgsl"));
+        &combined
+    } else {
+        write
+    };
+    hot_source(include_str!("vulkan/rope.wgsl"), history, tile)
         .replace("$SHARED", shared)
         .replace("$WORD", if packed { "u32" } else { "f32" })
         .replace("$WRITE", write)
+        .replace("$F16_BASE", f16_base)
+        .replace("$SLOTS", &HOT_SLOTS.to_string())
         .replace("$PAGES", &pages.to_string())
         .replace("$TILE", &tile.to_string())
 }
 
-fn grouped_attention(history: History, pages: usize) -> String {
+fn hot_source(source: &str, history: History, tile: usize) -> String {
+    if history != History::RecentF16 {
+        return source.to_owned();
+    }
+    format!(
+        "{source}\nfn hot_slot(page_id: u32) -> u32 {{
+    let first = max(1u, params[0] / 128u) - 1u;
+    return params[{}u + params[1] * 128u + (page_id - first)];
+}}",
+        2 + tile
+    )
+}
+
+fn grouped_attention(history: History, pages: usize, tile: usize) -> String {
     let (word, stride, keys, value) = match history {
         History::PagedF32 => (
             "vec4<f32>",
@@ -247,7 +355,7 @@ fn grouped_attention(history: History, pages: usize) -> String {
             include_str!("vulkan/keys_f16.wgsl"),
             "unpack2x16float(cache[base + 2048u + j * 16u + (i % 64u) / 4u][i % 4u])[i / 64u]",
         ),
-        History::PagedQ8 => (
+        History::PagedQ8 | History::RecentF16 => (
             "u32",
             8448,
             "for (var j = 0u; j < 32u; j++) {
@@ -259,10 +367,32 @@ total *= bitcast<f32>(cache[base + 8192u + i]);",
         ),
         History::LinearF32 => unreachable!("linear kernel does not use page reduction"),
     };
-    paged_source(include_str!("vulkan/grouped.wgsl"), pages)
+    let mut shader = hot_source(include_str!("vulkan/grouped.wgsl"), history, tile);
+    if history == History::RecentF16 {
+        let f16 = include_str!("vulkan/keys_f16.wgsl").replace(
+            "$F16_LOAD",
+            "let addr = hot + j * 512u + i * 4u;
+             let word = vec4<u32>(cache[addr], cache[addr+1u], cache[addr+2u], cache[addr+3u]);",
+        );
+        shader = shader.replace("$PAGE_SETUP", &format!(
+            "let recent = page + 1u >= (count - 1u) / 128u;
+             var hot = 0u;
+             if recent {{ hot = pages * 8u * 8448u + ((head % 8u) * {HOT_SLOTS}u + hot_slot(page)) * 16384u; }}"))
+            .replace("$KEYS", &format!("if recent {{ {f16} }} else {{ $KEYS }}"))
+            .replace("$READ_VALUE", "var value: f32;
+                if recent {
+                    value = unpack2x16float(cache[hot + 8192u + j * 64u + i % 64u])[i / 64u];
+                } else { value = $VALUE; }");
+    } else {
+        shader = shader
+            .replace("$PAGE_SETUP", "")
+            .replace("$READ_VALUE", "let value = $VALUE;");
+    }
+    paged_source(&shader, pages)
         .replace("$WORD", word)
         .replace("$STRIDE", &stride.to_string())
         .replace("$KEYS", keys)
+        .replace("$F16_LOAD", "let word = cache[base + j * 128u + i];")
         .replace("$VALUE", value)
 }
 
@@ -284,9 +414,11 @@ fn compile_execution_variants() {
         &positions(4, 10, History::PagedF32),
         &positions(4, 10, History::PagedF16),
         &positions(4, 10, History::PagedQ8),
-        &grouped_attention(History::PagedF32, 10),
-        &grouped_attention(History::PagedF16, 10),
-        &grouped_attention(History::PagedQ8, 10),
+        &positions(4, 10, History::RecentF16),
+        &grouped_attention(History::PagedF32, 10, 4),
+        &grouped_attention(History::PagedF16, 10, 4),
+        &grouped_attention(History::PagedQ8, 10, 4),
+        &grouped_attention(History::RecentF16, 10, 4),
         &paged_source(include_str!("vulkan/combine.wgsl"), 10),
         &WeightPlanes::Q4.split_projection(DIM, VOCAB, 1, false, true, 4),
         &WeightPlanes::Q4.split_projection(DIM, FF * 2, 4, false, false, 8),
@@ -558,7 +690,7 @@ impl State {
             format,
             head,
             norm,
-            params: gpu.allocate((2 + tile * 129) * 4, Placement::Mailbox)?,
+            params: gpu.allocate(history.param_words(tile) * 4, Placement::Mailbox)?,
             result: gpu.allocate(12, Placement::Mailbox)?,
             x: gpu.allocate(tile * DIM * 4, Placement::Device)?,
             n: gpu.allocate(tile * DIM * 4, Placement::Device)?,
@@ -578,7 +710,7 @@ impl State {
         };
         // The pack, graph scratch, staging and mailboxes now have real allocations.
         // Only place KV in the remaining budgets. Never reduce requested history.
-        let bytes = physical * history.layer_row_bytes();
+        let bytes = history.layer_bytes(physical);
         let local = gpu.fit(bytes, Placement::Device)?.min(count);
         let system = if device_layers.unwrap_or(local) < count {
             gpu.fit(bytes, Placement::System)?
@@ -617,7 +749,7 @@ impl State {
         let qkv = kernel(gpu, &make(DIM, 6144, batch, false, false))?;
         let rope = kernel(gpu, &positions(tile, self.pages, self.history))?;
         let (attend, reduce) = if let Some(buffer) = self.partials {
-            let a = kernel(gpu, &grouped_attention(self.history, self.pages))?;
+            let a = kernel(gpu, &grouped_attention(self.history, self.pages, tile))?;
             let b = kernel(
                 gpu,
                 &paged_source(include_str!("vulkan/combine.wgsl"), self.pages),
@@ -708,6 +840,7 @@ pub struct Session {
     stop_tokens: Vec<u32>,
     capacity: usize,
     retained: usize,
+    hot: Option<HotPages>,
     tile: usize,
     params: Vec<u32>,
     inverse: [f32; 64],
@@ -791,7 +924,10 @@ impl Plan {
         } else {
             self.capacity
         };
-        let per_layer = (physical * self.history.layer_row_bytes()) as u64;
+        let per_layer = self.history.layer_bytes(physical) as u64;
+        if per_layer > u32::MAX as u64 {
+            return Err("Vulkan KV buffer too large".into());
+        }
         if self.device_layers.is_some_and(|layers| {
             per_layer * layers as u64 >= self.local_bytes
                 || per_layer * (total - layers) as u64 > self.system_bytes
@@ -910,7 +1046,7 @@ impl Segment {
         } else {
             state.record(&mut gpu, tile, 1, plan.single_splits())?.1
         };
-        let audit = json!({"phase":"loaded","identity":pack.stable_source_identity_sha256(),
+        let mut audit = json!({"phase":"loaded","identity":pack.stable_source_identity_sha256(),
             "device_profile":gpu.device_profile()?,
             "layout":state.format.layout(),"arena":gpu.stats(),"numeric_check":check,
             "layer_span":[boundary.range().start, boundary.range().end],
@@ -926,6 +1062,10 @@ impl Segment {
             "kv_placement":if device_layers.is_some() { "fixed" } else { "fit_after_allocations" },
             "kv_row_bytes":history.bytes_per_row(),
             "experimental":true,"cpu_token_projections":0});
+        if history == History::RecentF16 {
+            audit["kv_recent_pages"] = json!(2);
+            audit["kv_extra_bytes_per_layer"] = json!(history.layer_bytes(0));
+        }
         Ok((
             Self {
                 gpu,
@@ -961,7 +1101,7 @@ fn split_capacity(pack: &Qwen3SourcePack, plan: Plan, name: &str) -> Result<usiz
         matrix(VOCAB, DIM),
         (DIM * 4, Device),
         (tile * DIM * 4, Mailbox),
-        ((2 + tile * 129) * 4, Mailbox),
+        (plan.history.param_words(tile) * 4, Mailbox),
         (12, Mailbox),
         (tile * DIM * 4, Device),
         (tile * DIM * 4, Device),
@@ -987,7 +1127,7 @@ fn split_capacity(pack: &Qwen3SourcePack, plan: Plan, name: &str) -> Result<usiz
         (DIM * 4, Device),
         matrix(FF * 2, DIM),
         matrix(DIM, FF),
-        (rows * plan.history.layer_row_bytes(), Device),
+        (plan.history.layer_bytes(rows), Device),
     ];
     gpu.fit_groups(&fixed, &layer)
 }
@@ -1163,7 +1303,8 @@ impl Session {
             audit,
             stop_tokens,
             retained: 0,
-            params: vec![0; 2 + 129 * tile],
+            hot: (plan.history == History::RecentF16).then(HotPages::default),
+            params: vec![0; plan.history.param_words(tile)],
             inverse: std::array::from_fn(|j| 1.0 / 5_000_000f32.powf(j as f32 / 64.0)),
         }
     }
@@ -1190,9 +1331,14 @@ impl Session {
     }
 
     /// Invalidate the tail; subsequent writes overwrite the cache in causal order.
+    /// RecentF16 callers must pin the current prefix here before a speculative
+    /// turn. Older arbitrary rewinds may no longer have their FP16 pages.
     pub fn retain_prefix(&mut self, rows: usize) -> Result<()> {
         if rows > self.retained {
             return Err("cannot extend retained context".into());
+        }
+        if let Some(hot) = &mut self.hot {
+            hot.retain(rows)?;
         }
         self.retained = rows;
         Ok(())
@@ -1226,6 +1372,11 @@ impl Session {
                 self.params[offset + 1] = c.to_bits();
                 offset += 2;
             }
+        }
+        if let Some(hot) = &mut self.hot {
+            let slots = hot.tile(self.retained, tokens.len());
+            self.params[offset..offset + slots.len()].copy_from_slice(&slots);
+            offset += slots.len();
         }
         let params = &self.params[..offset];
         let dest = &mut self.final_segment;
@@ -1484,6 +1635,33 @@ fn automatic_split_keeps_all_layers_local_and_both_devices_active() {
     assert!(fit_cut(0, 36).is_err());
     assert!(fit_cut(36, 0).is_err());
     assert!(fit_cut(17, 18).is_err());
+}
+
+#[test]
+fn protected_pages_survive_long_failed_append_and_partial_retry() {
+    let mut hot = HotPages::default();
+    for first in (0..240).step_by(16) {
+        hot.tile(first, 16);
+    }
+    let parent = hot.tile(240, 15);
+    hot.retain(255).unwrap();
+    for first in (255..4096).step_by(32) {
+        let slots = hot.tile(first, 32);
+        assert_ne!(slots[0], slots[1]);
+        if first % 128 + 32 > 128 {
+            assert_ne!(slots[1], slots[2]);
+            assert_ne!(slots[0], slots[2]);
+        }
+    }
+    assert!(hot.retain(768).is_err());
+    hot.retain(255).unwrap();
+    assert_eq!(&hot.tile(255, 32)[..2], &parent[..2]);
+    hot.retain(0).unwrap();
+    assert_eq!(hot.pages, [None; HOT_SLOTS]);
+    assert_eq!(
+        History::RecentF16.layer_bytes(4096),
+        4096 * 2112 + 5 * 128 * 4096
+    );
 }
 
 #[test]

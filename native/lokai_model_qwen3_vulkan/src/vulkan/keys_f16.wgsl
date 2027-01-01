@@ -1,5 +1,5 @@
 for (var j = 0u; j < 16u; j++) {
-    let word = cache[base + j * 128u + i];
+    $F16_LOAD
     let a = unpack2x16float(word.x);
     let b = unpack2x16float(word.y);
     let c = unpack2x16float(word.z);

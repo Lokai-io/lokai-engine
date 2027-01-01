@@ -224,7 +224,7 @@ fn run() -> Result<()> {
         }
     };
     if input == "--help" {
-        eprintln!("Usage: lokai-qwen3 FOLDER [q4|q8] [auto|cpu|vulkan|DEVICE] [CONTEXT] [GPU_MIB]\nChoose the extracted model folder or your app folder. Use --devices to list Vulkan cards.\nAn explicit context can place history in system RAM on dedicated GPUs. GPU_MIB lowers the per-card memory budget.\nFor experimental compressed Vulkan history use 8192:q8 instead of 8192. This can change answers, not model files.");
+        eprintln!("Usage: lokai-qwen3 FOLDER [q4|q8] [auto|cpu|vulkan|DEVICE] [CONTEXT] [GPU_MIB]\nChoose the extracted model folder or your app folder. Use --devices to list Vulkan cards.\nAn explicit context can place history in system RAM on dedicated GPUs. GPU_MIB lowers the per-card memory budget.\nExperimental Vulkan history: 8192:recent keeps recent pages at 16 bits and older pages at 8 bits. 8192:q8 uses 8 bits throughout. Either can change answers, not model files.");
         return Ok(());
     };
     if input == "--devices" {
@@ -262,10 +262,11 @@ fn run() -> Result<()> {
     };
     let requested = option("auto")?;
     let rows = option("auto")?;
-    let (rows, history) = match rows.strip_suffix(":q8") {
+    let (rows, history) = match rows.split_once(':') {
         Some(_) if requested == "cpu" => return Err("Compressed history needs Vulkan.".into()),
-        Some(n) if n != "auto" => (n, History::PagedQ8),
-        Some(_) => return Err("Use a context size such as 8192:q8.".into()),
+        Some((n, "q8")) if n != "auto" => (n, History::PagedQ8),
+        Some((n, "recent")) if n != "auto" => (n, History::RecentF16),
+        Some(_) => return Err("Use a context size such as 8192, 8192:recent or 8192:q8.".into()),
         None => (rows.as_str(), History::PagedF16),
     };
     let gpu_limit = match args.next() {
@@ -358,6 +359,10 @@ fn run() -> Result<()> {
             continue;
         }
         let mut decoder = StreamingTokenDecoder::new(tokenizer)?;
+        if let Engine::Vulkan(g) = &mut engine {
+            // Keep the committed FP16 pages available if this turn runs out of room.
+            g.retain_prefix(prior)?;
+        }
         let start = Instant::now();
         let mut token = engine.predict(&ids)?;
         let prefill = start.elapsed().as_secs_f64();

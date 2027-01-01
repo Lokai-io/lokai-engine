@@ -7,6 +7,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         History::PagedF32,
         History::PagedF16,
         History::PagedQ8,
+        History::RecentF16,
     ] {
         println!("{}", check_attention(storage)?);
     }

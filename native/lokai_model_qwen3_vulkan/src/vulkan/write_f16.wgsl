@@ -1,7 +1,7 @@
 // Neighboring lanes write the low and high halves of a head together.
 // No arithmetic is performed at half precision.
 let pos = params[0] + t;
-let base = ((head - 32u) * $PAGESu + pos / 128u) * 16384u;
+let base = $F16_BASE;
 let row = pos % 128u;
 let key = base + (i / 4u) * 512u + row * 4u + (i % 4u);
 let value = base + 8192u + row * 64u + i;

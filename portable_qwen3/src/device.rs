@@ -175,7 +175,8 @@ pub fn routes<'a>(
         let available = total.saturating_sub(weights);
         let capacity = if rows == 0 {
             let reserve = if second.is_some() { 256 } else { 64 };
-            let pages = available.saturating_sub(reserve * MIB) / 4 * 3
+            let pages = available.saturating_sub(reserve * MIB + history.fixed_bytes() as u64) / 4
+                * 3
                 / (128 * history.bytes_per_row() as u64);
             (pages as usize * 128).min(262144)
         } else {
@@ -184,7 +185,8 @@ pub fn routes<'a>(
         if !(2..=262144).contains(&capacity) {
             continue;
         }
-        let kv = capacity.next_multiple_of(128) as u64 * history.bytes_per_row() as u64;
+        let kv = capacity.next_multiple_of(128) as u64 * history.bytes_per_row() as u64
+            + history.fixed_bytes() as u64;
         let offload = available < kv;
         // An explicit window can use host-backed KV, never host-backed weights.
         // Keep full GPU fits (including a split across cards) ahead of PCIe reads.
@@ -229,6 +231,16 @@ mod tests {
     use super::*;
     fn routes<'a>(cards: &'a [Card], q4: bool, rows: usize, requested: &str) -> Vec<Route<'a>> {
         super::routes(cards, q4, rows, requested, History::PagedF16)
+    }
+    #[test]
+    fn recent_pages_count_against_the_gpu_and_spill_budget() {
+        let mut cards = [card("discrete", 2800)];
+        assert_eq!(History::RecentF16.fixed_bytes() as u64, 90 * MIB);
+        assert!(super::routes(&cards, true, 8192, "vulkan", History::RecentF16).is_empty());
+        assert!(!super::routes(&cards, true, 8192, "vulkan", History::PagedQ8).is_empty());
+        cards[0].host_budget = 1024 * MIB;
+        let planned = super::routes(&cards, true, 8192, "vulkan", History::RecentF16);
+        assert_eq!(planned[0].plan.system_bytes, 684 * MIB + STAGING_BUDGET);
     }
     #[test]
     fn compressed_history_can_fit_without_changing_weights() {

@@ -24,6 +24,7 @@ fn main(@builtin(workgroup_id) g: vec3<u32>, @builtin(local_invocation_index) i:
     if t >= params[1] || first >= count { return; }
     let rows = min(128u, count - first);
     let base = ((head % 8u) * pages + page) * $STRIDEu;
+    $PAGE_SETUP
     let dst = g.x * 130u;
     q[i] = query[head * 128u + i];
     workgroupBarrier();
@@ -46,7 +47,7 @@ fn main(@builtin(workgroup_id) g: vec3<u32>, @builtin(local_invocation_index) i:
     var weighted = vec4<f32>(0.0);
     var denom = vec4<f32>(0.0);
     for (var j = 0u; j < rows; j++) {
-        let value = $VALUE;
+        $READ_VALUE
         denom += scores[j];
         weighted = fma(scores[j], vec4<f32>(value), weighted);
     }

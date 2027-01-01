@@ -366,10 +366,15 @@ pub fn run(encode: Prompt, template: &str) -> Result<()> {
         history: match env::var("LOKAI_TEST_VK_HISTORY").as_deref() {
             Ok("f16") => History::PagedF16,
             Ok("q8") => History::PagedQ8,
+            Ok("recent") => History::RecentF16,
             Ok("f32") => History::PagedF32,
             Ok("linear") => History::LinearF32,
             Err(env::VarError::NotPresent) => History::LinearF32,
-            _ => return Err("choose linear, f32, f16 or q8 for LOKAI_TEST_VK_HISTORY".into()),
+            _ => {
+                return Err(
+                    "choose linear, f32, f16, q8 or recent for LOKAI_TEST_VK_HISTORY".into(),
+                )
+            }
         },
     };
     let start = Instant::now();
