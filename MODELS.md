@@ -99,7 +99,7 @@ The dense download is not a substitute for a Flash Next pack.
 
 ## Portable Qwen3
 
-[Download the portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.2)
+[Download the portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.3)
 to chat in a terminal on a CPU or Vulkan graphics cards. No compiler, Python,
 server or cloud account required. This is a separate local text program,
 not an update to the desktop picker. Use the full app for tools, project
@@ -142,9 +142,14 @@ report a separate RAM budget, use a smaller window or CPU.
 
 - `./lokai-qwen3 "/path/to/folder" q4 auto 8192` requests 8,192 tokens
   including the answer. The normal 16-bit history needs 1,152 MiB.
-- `./lokai-qwen3 "/path/to/folder" q4 vulkan 8192:q8` tries the same
-  window with 594 MiB of history. This experimental setting can change
-  answers. It does not change the Q4 weights or require another download.
+- `./lokai-qwen3 "/path/to/folder" q4 vulkan 8192:recent` keeps the current
+  and preceding pages at 16 bits and reads older history at 8 bits. It needs
+  **684 MiB** for history, including space to undo an unfinished answer.
+  At `4096:recent` that drops to **387 MiB**.
+- `./lokai-qwen3 "/path/to/folder" q4 vulkan 8192:q8` uses 8 bits throughout
+  and needs 594 MiB for history. Both compressed settings are experimental.
+  They can change answers, not model weights. Start without a suffix if
+  accuracy matters most. Neither option requires a different model download.
 - An optional last number, e.g. `8192:q8 2650`, limits each GPU to at
   most 2,650 MiB for the runner's allocations. It cannot raise the
   driver's budget. On Windows use `.\lokai-qwen3.exe` in PowerShell.
