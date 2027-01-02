@@ -20,6 +20,33 @@ NVIDIA Linux machine. Skip **Bring a model from another device** unless you
 already have a copy. When you see **Local answer verified**, choose **Open
 chat**. **Partner** is where you talk to Lokai and follow the work.
 
+## Update Lokai
+
+On the computer running your workspace, open **App updates > Check for
+updates** if you have it. You can read the release notes before deciding.
+Daily checks are optional and run in that browser while the workspace is
+visible. They never install anything. Older versions do not send alerts:
+choose your platform on [Downloads](https://lokai.io/#download) instead.
+
+**Windows or Linux**: You need the app, not a fresh copy of every model.
+
+1. In the old workspace, open **Local models**. For each model, choose
+   **Save model location** or **Where are my files? > Remember for future
+   installs** if available.
+2. Close the old app. Extract the new app into a **different folder**.
+   Keep the old folder. This does not move your chats, projects or settings.
+3. Under the same computer account, open **Local models** in the new app.
+   Choose **Use saved model** or **Use existing files** and select the
+   previous Lokai folder. Lokai checks that the files match the model.
+   Keep the original files in place: the new app uses them directly.
+4. Choose **Check model**. If the option to reuse files is missing, check
+   the model version and platform before starting another large download.
+
+**Android**: The separate phone download can be newer than the copy inside
+the offline kit. Open the latest APK and choose **Update**. If Android
+does not offer Update, keep your existing app. Uninstalling it can remove
+your chats and settings.
+
 ## Start With A Goal
 
 In the Linux workspace, type a goal on **Home**. Choose **Guide me through
@@ -95,11 +122,18 @@ switching. The choice applies to everyone using that installation.
   available memory doesn't match, use CPU with the same files.
 
 These are the app's tested settings, not the model's maximum. For a
-custom context or a different GPU, see [Portable Qwen3](#portable-qwen3).
+custom context or a different GPU, see [Portable Qwen3](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#portable-qwen3).
 
 For FLUX, leave the [ZIP and matching manifest](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog#make-images-with-flux1-schnell)
 in Downloads and select **Install from Downloads** in Create. No chat pack is required.
 The original BF16 option needs Linux app 2026.12.31.10 or newer.
+
+On one RTX 3090, Studio reported 18.210 seconds for the first image
+and 2.943 seconds for a second image with the same worker. Both used
+the mixed Q4/Q8 pack at 512 x 512 and four steps. For a first comparison,
+keep the model loaded and record both times, not just the faster one.
+You can save the picture and open it in a vision chat for a second opinion;
+the image generator does not need access to your accounts to make a draft.
 
 Qwen3.8 **Dense** 27B and Qwen3.8 **Flash Next** are different models.
 The dense download is not a substitute for a Flash Next pack.
