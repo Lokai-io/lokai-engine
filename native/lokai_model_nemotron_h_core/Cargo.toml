@@ -1,0 +1,14 @@
+[package]
+name = "lokai_model_nemotron_h_core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Planning-only Nemotron-H architecture contract: 42-layer Mamba2/Attention/MLP hybrid descriptor"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+serde_json = "1.0"
+
+[dev-dependencies]

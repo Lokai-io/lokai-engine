@@ -64,9 +64,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
-      "bytes": 17502,
+      "bytes": 18766,
       "path": "MODELS.md",
-      "sha256": "edbc4d44a28ca93265f6a0b5abb109ab0bf4c2cd45b86d1e04fcde09e7b9fae4"
+      "sha256": "9210cc0c487f6e06b4026c3b01d7b4dd2a51e374b34fe96e05e4ca79f02d3509"
     },
     {
       "bytes": 467,
@@ -1619,6 +1619,181 @@
       "sha256": "6e695aa3ec912ee841c6f7c8ed14023a4288cdc30efe3e3ed54cfe4d1b0c2ba6"
     },
     {
+      "bytes": 9826,
+      "path": "native/lokai_model_gemma4/Cargo.lock",
+      "sha256": "844de8889aa044a09770d56c84c89733476975066d098c6035fede181fbb519f"
+    },
+    {
+      "bytes": 634,
+      "path": "native/lokai_model_gemma4/Cargo.toml",
+      "sha256": "319d469ced951331a3f61594fa834cc0006e03d3a757c0abf07b414883bcbda9"
+    },
+    {
+      "bytes": 10997,
+      "path": "native/lokai_model_gemma4/examples/audit_cached_decode.rs",
+      "sha256": "4a90b267ec2b10ca5630a2d613792d38eec14aff7bc86d130bfc96eebf3a61d0"
+    },
+    {
+      "bytes": 6268,
+      "path": "native/lokai_model_gemma4/examples/audit_decoder_layer.rs",
+      "sha256": "b34e3bb62e2da002cdd722978b4295d1131330d3ec9bfdcbb3b752170b2d60c1"
+    },
+    {
+      "bytes": 4320,
+      "path": "native/lokai_model_gemma4/examples/audit_output_head.rs",
+      "sha256": "3f014fdc1090ac4d2a2a619e63e135eecd3933929a331fdf3d59d9dd418843c2"
+    },
+    {
+      "bytes": 8355,
+      "path": "native/lokai_model_gemma4/examples/audit_prepared_text_session.rs",
+      "sha256": "49e726e21065f1bfd6547d8189a2075f461798d04493005e65dc3e06e019b9a8"
+    },
+    {
+      "bytes": 6783,
+      "path": "native/lokai_model_gemma4/examples/audit_text_stack.rs",
+      "sha256": "b2a058196bcd8091fb69304937f3de6df8952aefd5b24b72d1bbf0a7f357e961"
+    },
+    {
+      "bytes": 9254,
+      "path": "native/lokai_model_gemma4/examples/audit_token_text_session.rs",
+      "sha256": "2d18f3f515f99ce8ba83bfbbfef912b2473e49213977b5abae7a371f31fcabba"
+    },
+    {
+      "bytes": 7971,
+      "path": "native/lokai_model_gemma4/examples/probe_cached_decode.rs",
+      "sha256": "2231426458095b83508498c8aa2ee43f918e3579c70a8d1181f5bca7dabd91e0"
+    },
+    {
+      "bytes": 87905,
+      "path": "native/lokai_model_gemma4/src/decoder_layer.rs",
+      "sha256": "2cfdf77928bc039e38b0ea7c9979a34ba5e1bb3c8c90f576b58537998abccdaa"
+    },
+    {
+      "bytes": 4653,
+      "path": "native/lokai_model_gemma4/src/final_norm.rs",
+      "sha256": "4476dbc5c38b97d8644e47ecadcf14e942156bc5affcffa362b09766bcebca69"
+    },
+    {
+      "bytes": 24512,
+      "path": "native/lokai_model_gemma4/src/input_preparer.rs",
+      "sha256": "30ef0106d4e57a6bc239ce5541b4461423edf4b72a8a66584b7bb91e523b6836"
+    },
+    {
+      "bytes": 1243,
+      "path": "native/lokai_model_gemma4/src/lib.rs",
+      "sha256": "432629efcb0c8b445c724e7d81c06833796ee97c0be1136e8da6310b67476979"
+    },
+    {
+      "bytes": 24996,
+      "path": "native/lokai_model_gemma4/src/output_head.rs",
+      "sha256": "eed62f497925fc316640eff7cce89b67681e8830c72eddcec82677ef2ef108e2"
+    },
+    {
+      "bytes": 24729,
+      "path": "native/lokai_model_gemma4/src/text_session.rs",
+      "sha256": "27bcfcd427c02b966081733e3f9b8b31b4db8100cf56c91788451f212a1e4844"
+    },
+    {
+      "bytes": 44654,
+      "path": "native/lokai_model_gemma4/src/text_stack.rs",
+      "sha256": "7be6a4acad18d3e7efa4cfb2a2d8937963e62d344254571e96f72b065a2dcdd2"
+    },
+    {
+      "bytes": 18920,
+      "path": "native/lokai_model_gemma4/src/vision.rs",
+      "sha256": "ac7e5167d849a6d5905f2e20f693428e80d49aa3ec2de5657a5b26017e841327"
+    },
+    {
+      "bytes": 2680,
+      "path": "native/lokai_model_gemma4_core/Cargo.lock",
+      "sha256": "d635861716a3a8a1d18238bb1e86528a84da6aac80ea2183948cc074ecdd899b"
+    },
+    {
+      "bytes": 316,
+      "path": "native/lokai_model_gemma4_core/Cargo.toml",
+      "sha256": "79fe24b083bfdfad5f62a7c3394002e1e1466e64649dbda0aa3832116c42ff4d"
+    },
+    {
+      "bytes": 3240,
+      "path": "native/lokai_model_gemma4_core/examples/audit_source_contract.rs",
+      "sha256": "c6ea742a04fd4c7e9c415cf9610313e3c5dd4d3f3a97669aeeb4b7a46ae52dcd"
+    },
+    {
+      "bytes": 26301,
+      "path": "native/lokai_model_gemma4_core/src/lib.rs",
+      "sha256": "4fcf458476e5dfa6c22d8cb65a0dc2d5c32a9f07f4ab9524c1a99d816c6c6e1a"
+    },
+    {
+      "bytes": 10633,
+      "path": "native/lokai_model_gemma4_cpu_module/Cargo.lock",
+      "sha256": "c58926c8c16dfd8ec50d24fc24e4cd8a29bb5e0621a70cb5c5c14f3267a4c59d"
+    },
+    {
+      "bytes": 675,
+      "path": "native/lokai_model_gemma4_cpu_module/Cargo.toml",
+      "sha256": "731d8d172e35217e6c2c1854f58ee11e2f6494b5adc22daa994b2a913cf07900"
+    },
+    {
+      "bytes": 9257,
+      "path": "native/lokai_model_gemma4_cpu_module/build.rs",
+      "sha256": "80187f8cac7f6da558031db1ab21fcd1ed9294da913550293e3f89b14dba7b1e"
+    },
+    {
+      "bytes": 20921,
+      "path": "native/lokai_model_gemma4_cpu_module/examples/audit_runtime_module.rs",
+      "sha256": "7c21e7321c3b091f0d0769500150b566e5b0ed379b0fe0f692e9d538bfbf194b"
+    },
+    {
+      "bytes": 15676,
+      "path": "native/lokai_model_gemma4_cpu_module/src/execution_trace.rs",
+      "sha256": "efc2ed3b988479ee59c1723da256e90427e7fb02be2cf68f1ca25da7cba48958"
+    },
+    {
+      "bytes": 585,
+      "path": "native/lokai_model_gemma4_cpu_module/src/lib.rs",
+      "sha256": "337052e0688263bfe7cd36d3b2c1992881de223cca167337ad56ae7793508b03"
+    },
+    {
+      "bytes": 39614,
+      "path": "native/lokai_model_gemma4_cpu_module/src/runtime.rs",
+      "sha256": "884a2dcdf9417b3598b7b0a4d00658048c7ca72a4a9440830c34e87920495850"
+    },
+    {
+      "bytes": 2657,
+      "path": "native/lokai_model_nemotron_h_core/Cargo.lock",
+      "sha256": "caf724124548ba68bdf3fdd4b2aeb38f1a377d5230c1d0a1ff74466ac828629e"
+    },
+    {
+      "bytes": 301,
+      "path": "native/lokai_model_nemotron_h_core/Cargo.toml",
+      "sha256": "e3a4850c69ff5d0e7c511ed531bc036f8128e9aec8e366932d9430b81be9a99b"
+    },
+    {
+      "bytes": 6025,
+      "path": "native/lokai_model_nemotron_h_core/src/dimensions.rs",
+      "sha256": "8922648557704e3a53ee2382f3343734a07b6459edaf563e51bd5feba5e464c5"
+    },
+    {
+      "bytes": 682,
+      "path": "native/lokai_model_nemotron_h_core/src/lib.rs",
+      "sha256": "daf24c9c7df1c6f42b9179f3b8bb90e8c1854cd44561505fb2adf92e5df492f3"
+    },
+    {
+      "bytes": 3248,
+      "path": "native/lokai_model_nemotron_h_core/src/manifest.rs",
+      "sha256": "eeb06c2e7057381f3db229298bdf23a184c84d196a3e97adcace193351e4938a"
+    },
+    {
+      "bytes": 2338,
+      "path": "native/lokai_model_nemotron_h_core/src/pattern.rs",
+      "sha256": "dc7647f5d21d8ab03da22e8406a21a0414705ef8e66c73a4353fc1ff095560f4"
+    },
+    {
+      "bytes": 5463,
+      "path": "native/lokai_model_nemotron_h_core/src/tests.rs",
+      "sha256": "aa1eabe88b80ac8baa23416d17d4ca1dbfa5d91d6dea2508109d5a8465f67e00"
+    },
+    {
       "bytes": 6763,
       "path": "native/lokai_model_qwen3/Cargo.lock",
       "sha256": "53d49f02086306c80450a385c553e75266a98861a0f87f2277455c48c9774dcc"
@@ -3104,9 +3279,9 @@
       "sha256": "04d8f69bc53cde16fb342e5a324992f11b8f3720c8ab7125c7911678bf3a9c92"
     },
     {
-      "bytes": 4289,
+      "bytes": 4320,
       "path": "native/lokai_runtime_core/src/lib.rs",
-      "sha256": "6fad9e4fe51285e71a90d459370c8adb184437486faea32907e03de6471f256a"
+      "sha256": "ebb4a6da5a2f943424881b5d8e11d5bf28db469be9f08a7ed08479fe7abc3dc1"
     },
     {
       "bytes": 5891,
@@ -3134,9 +3309,9 @@
       "sha256": "5b3e0a642e45a503ee9eb951abfbdf02ee1837cc8c728ccea5b9af6d1222475b"
     },
     {
-      "bytes": 21453,
+      "bytes": 22590,
       "path": "native/lokai_runtime_core/src/source.rs",
-      "sha256": "d029a43be2b2ba0ab5e210606caa4ce6ef0203685ee16edd3da866fde227e926"
+      "sha256": "83ca340203ae7435da77874c2588d6d651a4a61826fa8980b21df3d0acbd3cbe"
     },
     {
       "bytes": 5424,

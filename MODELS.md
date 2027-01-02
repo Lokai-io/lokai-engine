@@ -271,6 +271,27 @@ The runner and weights each include their own license.
 
 ## Bring Or Extend A Model
 
+### Gemma and Nemotron
+
+These are engine development starting points, not installed chat options.
+The source tree does not include model weights.
+
+| Model | Where to start | What's missing from the app |
+| --- | --- | --- |
+| [Gemma 4 E2B IT](https://huggingface.co/google/gemma-4-E2B-it) | `native/lokai_model_gemma4_cpu_module` builds a BF16 or Q8 CPU text module. The image encoder is in `native/lokai_model_gemma4/src/vision.rs`. | An installable pack and runtime binding. The text module does not provide image or audio chat. |
+| [NVIDIA Nemotron 3 Nano 4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) | `native/lokai_model_nemotron_h_core` checks dimensions and the layer sequence. | The core is for planning. It does not generate tokens or run a conversation. |
+
+To exercise the code without downloading model weights, run these commands
+from the source root with Rust and Cargo installed:
+
+```sh
+cargo test --locked --lib --manifest-path native/lokai_model_gemma4_cpu_module/Cargo.toml
+cargo test --locked --lib --manifest-path native/lokai_model_gemma4_cpu_module/Cargo.toml --no-default-features --features q8_0_g32
+cargo test --locked --lib --manifest-path native/lokai_model_nemotron_h_core/Cargo.toml
+```
+
+### Import your own files
+
 Lokai's import tools accept Safetensors, GGUF and existing MLF packs. The model
 workshop connects those tools to a reviewable chat request. Describe the model
 or provide the files and explain what you want it to do; you do not need to

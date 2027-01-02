@@ -77,8 +77,8 @@ pub use scheduler::{
     WorkKind, WorkNode,
 };
 pub use source::{
-    parse_mlf_header_bytes, MlfPayloadSlice, MlfSourceCatalog, MlfSourceError, MlfSourceSpec,
-    MlfTensorCoordinate, MlfTensorHeader,
+    parse_mlf_header_bytes, parse_mlf_scalar_header_bytes, MlfPayloadSlice, MlfSourceCatalog,
+    MlfSourceError, MlfSourceSpec, MlfTensorCoordinate, MlfTensorHeader,
 };
 pub use stream::{
     live_token_stream_cancel_requested, live_token_stream_emit, live_token_stream_id,

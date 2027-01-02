@@ -347,6 +347,15 @@ fn read_header(
 /// Parse an MLF header from an already mapped or read byte range without
 /// touching payload bytes. This is shared by legacy paths during extraction.
 pub fn parse_mlf_header_bytes(bytes: &[u8]) -> Result<(MlfTensorHeader, u64), MlfSourceError> {
+    parse_header(bytes, false)
+}
+
+/// A scalar is rank zero, not a one-element vector. Matrix readers must still reject it.
+pub fn parse_mlf_scalar_header_bytes(bytes: &[u8]) -> Result<(MlfTensorHeader, u64), MlfSourceError> {
+    parse_header(bytes, true)
+}
+
+fn parse_header(bytes: &[u8], scalar: bool) -> Result<(MlfTensorHeader, u64), MlfSourceError> {
     if bytes.len() < MLF_FIXED_HEADER_BYTES {
         return Err(MlfSourceError::HeaderTooSmall {
             actual: bytes.len(),
@@ -366,7 +375,7 @@ pub fn parse_mlf_header_bytes(bytes: &[u8]) -> Result<(MlfTensorHeader, u64), Ml
     if name_len == 0 || name_len > MAX_TENSOR_NAME_BYTES {
         return Err(MlfSourceError::TensorNameTooLong(name_len));
     }
-    if shape_dims == 0 || shape_dims > MAX_SHAPE_DIMS {
+    if (shape_dims == 0) != scalar || shape_dims > MAX_SHAPE_DIMS {
         return Err(MlfSourceError::ShapeRankTooLarge(shape_dims));
     }
     let shape_bytes = shape_dims
@@ -608,6 +617,25 @@ mod tests {
             Err(MlfSourceError::PayloadOutOfBounds { .. })
         ));
         fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn scalar_header_is_explicit_and_never_a_vector() {
+        let mut bytes = [0u8; MLF_FIXED_HEADER_BYTES + 3];
+        bytes[..4].copy_from_slice(b"MLF1");
+        bytes[4] = 1;
+        bytes[6] = 1;
+        bytes[8] = 1;
+        bytes[22] = 2;
+        bytes[MLF_FIXED_HEADER_BYTES] = b'x';
+        assert!(parse_mlf_header_bytes(&bytes).is_err());
+        let (header, offset) = parse_mlf_scalar_header_bytes(&bytes).unwrap();
+        assert!(header.shape.is_empty());
+        assert_eq!(header.tensor_name, "x");
+        assert_eq!(offset + 2, bytes.len() as u64);
+        assert!(parse_mlf_scalar_header_bytes(&bytes[..MLF_FIXED_HEADER_BYTES]).is_err());
+        bytes[30] = 1;
+        assert!(parse_mlf_scalar_header_bytes(&bytes).is_err());
     }
 
     #[test]

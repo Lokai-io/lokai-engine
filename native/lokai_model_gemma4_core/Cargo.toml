@@ -1,0 +1,13 @@
+[package]
+name = "lokai_model_gemma4_core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Backend-free Gemma 4 architecture, source-role, and multimodal capability contracts"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
