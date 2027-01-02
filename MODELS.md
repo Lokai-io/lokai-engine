@@ -15,10 +15,18 @@ does not become a Linux or Android library by copying it.
 
 **First time here?** On Home, **Search the local library** works without a
 model or an internet connection. For chat and tasks, choose **Choose a local
-model**. Start with Compact Q4 on a CPU or Qwen4 for pictures on a supported
-NVIDIA Linux machine. Skip **Bring a model from another device** unless you
-already have a copy. When you see **Local answer verified**, choose **Open
-chat**. **Partner** is where you talk to Lokai and follow the work.
+model**. Skip **Bring a model from another device** unless you already have
+a copy. Pick the model for the app you're using:
+
+- **Windows desktop:** Choose Qwen3 4B Q8 (4.30 GB download). The CPU
+  check needs 5 GiB of free memory. If it reports low memory, close
+  unused apps and choose **Check model** again. Don't download it twice.
+  For Compact Q4 on Windows, use the separate [portable text runner](#portable-qwen3).
+- **Linux desktop:** Start with Qwen3 4B Compact Q4 on a CPU. For pictures
+  on a supported NVIDIA GPU, choose Qwen4.
+
+When you see **Local answer verified**, choose **Open chat**. **Partner**
+is where you talk to Lokai and follow the work.
 
 ## Update Lokai
 
@@ -29,6 +37,11 @@ visible. They never install anything. Older versions do not send alerts:
 choose your platform on [Downloads](https://lokai.io/#download) instead.
 
 **Windows or Linux**: You need the app, not a fresh copy of every model.
+
+If the new workspace looks empty, keep the original folder. A new install
+does not automatically move chats between folders. If you still have the
+old workspace, reopen it on the same computer with the same account to
+access saved work. Reusing model files is separate from restoring chats.
 
 1. In the old workspace, open **Local models**. For each model, choose
    **Save model location** or **Where are my files? > Remember for future
