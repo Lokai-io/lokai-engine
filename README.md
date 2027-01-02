@@ -1,21 +1,72 @@
 # Lokai Engine and Runtime
 
-**Want to use Lokai rather than build the engine?**
-[Get the complete app](https://lokai.io/#download), then choose a model in its
-**Models** screen. No Git, Cargo, development Python, or Hugging Face account is
-needed for that path. [Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
+Local AI on hardware you own. [Download the apps](https://lokai.io/#download)
+or [compare a first run](https://lokai.io/#first-run). The engine source is
+Apache-2.0. [Workspace pricing and licenses](https://lokai.io/#pricing) are separate.
+
+**418 GB of DeepSeek V4.1 Flash. One RTX 3090. 5.39 tok/s.**
+
+How do you run a model that's bigger than your GPU and system RAM combined?
+On our Linux server, two Xeon Platinum 8160s worked from files mapped on
+NVMe. Lokai kept frequently used experts in a 12 GiB cache on the 3090.
+The machine had 187 GiB of system RAM.
+
+We kept expert and attention weights at source precision. Only the two
+Engram lookup tables and their scales changed in the [418 GB pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/blob/lookup-q4/README.md).
+The [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF)
+is a separate download.
+
+**What we measured:** On a warm 100-token delivery prompt, Linux runner
+2026.12.31.5 took 16.20 seconds to the first token, then 58.02 seconds
+for 313 decode steps (including stop). Switching to a coding task dropped
+decode to 2.86 tok/s. Repeating it reached 4.90 tok/s.
+[See what changed on disk](https://github.com/Lokai-io/lokai.io/blob/main/benchmarks.md#deepseek-v41-flash)
+or [run DeepSeek on Linux](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#deepseek-v41-flash).
+
+## Start with the hardware you have
+
+**Make an image locally.** In Lokai Studio on Linux, one RTX 3090 rendered
+a 512 x 512 picture in 18.21 seconds and a second in **2.943 seconds** with
+the worker already loaded. We used four steps and the mixed Q4/Q8
+[FLUX.1 Schnell pack](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog#make-images-with-flux1-schnell).
+
+**Using the app?** Choose a model in **Models**. No Git, Cargo,
+development Python or Hugging Face account needed.
+[Model library](https://huggingface.co/Lokai-Sovereign/lokai-mlf-catalog)
 and [model/import guide](MODELS.md).
 
 **Try Qwen3 4B on your own hardware.** The [portable runner](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-qwen3-portable-2026.12.31.3)
 uses a CPU, a Vulkan graphics card, or two cards together. It reuses the
 app's Compact Q4 and Q8 packs. [Setup and hardware choices](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#portable-qwen3).
 
-[Improve English voice typing on Android](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#voice-typing-on-android)
-or [run DeepSeek V4.1 Flash from mapped weights](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#deepseek-v41-flash).
-The Linux app also includes a CPU-first DeepSeek runner in Model Workshop.
+<details>
+<summary>What changed on a 3 GB Radeon? Try a smaller test.</summary>
 
-**Build with us.** What can Lokai do on your hardware? Try the CPU example
-below without downloading a model, [tell us what worked or broke](https://github.com/Lokai-io/lokai-engine/issues/new),
+We asked Qwen3 4B to plan deliveries.
+With 16-bit history it put six crates on one trip and eight on the other.
+With 8-bit history it put **eleven crates on a ten-crate truck**. Same
+weights, same question. Keeping recent history at 16 bits brought back the
+original answer in this [Vulkan test](https://github.com/Lokai-io/lokai.io/blob/main/benchmarks.md#longer-chats-on-a-3-gb-radeon).
+That's one short example, not an accuracy score.
+
+Try a similar question:
+
+> My truck holds 10 crates. I have three orders: 6, 5 and 3 crates.
+> I can't split an order. What's the fewest trips? Show each load.
+
+Two trips work: 6 and (5 + 3), or (6 + 3) and 5. The order doesn't matter.
+Putting 6 and 5 together breaks the limit. For a fair comparison, use a
+fresh chat for each setting and keep the model and question the same.
+
+</details>
+
+[Improve English voice typing on Android](https://github.com/Lokai-io/lokai-engine/blob/main/MODELS.md#voice-typing-on-android)
+with an offline dictation pack.
+
+[Tell us what happened on your machine](https://github.com/Lokai-io/lokai-engine/issues/new?template=result.md).
+Didn't get to a first answer? Just tell us where you got stuck.
+
+**Build with us.** Try the CPU example below without downloading a model
 or [send a pull request](CONTRIBUTING.md). We'd especially like help bringing
 up Apple silicon and Metal on Mac, tuning older GPUs, and adding model formats.
 The [extension guide](EXTENDING.md) shows where your code fits.

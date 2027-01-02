@@ -1,13 +1,14 @@
 ---
 name: Share a result or report a problem
-about: Help someone reproduce what worked or what needs fixing
+about: A first result or the first place you got stuck is enough
 ---
 
-What did you want to do? What happened instead?
+What worked, or where did you get stuck?
 
-Which version, device and backend did you use?
+What device and operating system did you try?
 
-What is the smallest example someone else could try?
+Optional: Which app or runner version, model and CPU or GPU did you use?
+Is there a short example someone else can try?
 
 Please use invented examples. Leave out chats, model weights, private files,
 tokens and identifying details. This is a public issue.
