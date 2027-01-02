@@ -13,6 +13,13 @@ Use the download page for the packages actually published for each platform.
 Native libraries must match the operating system and backend; a Windows DLL
 does not become a Linux or Android library by copying it.
 
+**First time here?** On Home, **Search the local library** works without a
+model or an internet connection. For chat and tasks, choose **Choose a local
+model**. Start with Compact Q4 on a CPU or Qwen4 for pictures on a supported
+NVIDIA Linux machine. Skip **Bring a model from another device** unless you
+already have a copy. When you see **Local answer verified**, choose **Open
+chat**. **Partner** is where you talk to Lokai and follow the work.
+
 ## Start With A Goal
 
 In the Linux workspace, type a goal on **Home**. Choose **Guide me through
@@ -66,7 +73,7 @@ generation, Model Workshop, and packs without a matching module in the app.
 | Chat on a supported Radeon | Local models > Choose processor > Vulkan | Qwen3 4B Compact Q4 |
 | Ask about text or images on NVIDIA | Chat | Qwen4 35B A3B |
 | Make an image on NVIDIA | Create > Format > FLUX.1 Schnell | Mixed Q4/Q8 (20.48 GB), Q8 (22.63 GB) or Original BF16 (33.73 GB) |
-| Try DeepSeek on a large machine | Model Workshop | V4.1 Flash 1214 lookup Q4 or original, linked below |
+| Try DeepSeek on a large machine | Linux: chat model menu > More options > DeepSeek | V4.1 Flash 1214 lookup Q4 or original, linked below |
 
 ### Switch between Radeon and CPU
 
@@ -193,12 +200,15 @@ back. Android supplies the list of languages, not a quality guarantee.
 
 ## DeepSeek V4.1 Flash
 
-**[Lokai for Linux 2026.12.31.12](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2026.12.31.12)
+**[Lokai for Linux 2027.01.01.1](https://github.com/Lokai-io/lokai-engine/releases/tag/lokai-linux-2027.01.01.1)
 includes the DeepSeek runner.** Choose the [418 GB lookup pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 or [510 GB original](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF).
 Leave the volumes zipped. Open **Set up DeepSeek.sh** and choose the folder
-with `mlf.index.json`. After the one-time file check, refresh **Model Workshop**
-to try a question. Each question starts with fresh context. Within the same
+with `mlf.index.json`. After the one-time file check, refresh Models. In the
+chat model menu, choose **More options > DeepSeek V4.1 Flash** to try one
+question. On a paired workspace, the connected server must have the pack
+set up. This shortcut opens the same test as **Model Workshop**. Each question
+starts with fresh context. Within the same
 session, the app can keep the weights loaded for one minute between questions
 without changing your regular model. For a conversation with follow-ups,
 open a terminal in the **DeepSeek** folder and run
@@ -263,7 +273,8 @@ finished in 24.57 seconds versus 68.04 on the previous release, with the
 same answer and expert routes. That is one warm test, not cold startup.
 We used two Xeon Platinum 8160 CPUs, 187 GiB RAM, NVMe and one RTX 3090.
 See the release for settings and CPU-only instructions in the attached ZIP.
-It runs text, not images or draft prediction, and is not in the desktop picker.
+The runner handles text, not images or draft prediction. For a continuing
+conversation, use the terminal rather than the single-question shortcut.
 The [smaller pack](https://huggingface.co/Lokai-Sovereign/DeepSeek-V4.1-Flash-1214-MLF/tree/lookup-q4)
 uses Q4 for two lookup tables, not the whole model. Choose it for storage
 (418 GB instead of 510 GB), not a guaranteed speedup. It can change answers.
